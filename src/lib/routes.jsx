@@ -1,13 +1,14 @@
 /* eslint-disable react-refresh/only-export-components */
 import { createBrowserRouter } from "react-router-dom";
-import AboutUSPage from "../Pages/AboutUS.jsx";
-import BlogPage from "../Pages/Blog.jsx";
-import CartPage from "../Pages/Cart.jsx";
-import ContactUSPage from "../Pages/ContactUS.jsx";
-import HomePage from "../Pages/HomePage.jsx";
-import ProductPage from "../Pages/Product.jsx";
 
-import AppLayout from "../Components/Layouts/AppLayout.jsx";
+import AppLayout from "@/Components/Layouts/AppLayout.jsx";
+
+import AboutUSPage from "@/Pages/AboutUS.jsx";
+import BlogPage from "@/Pages/Blog.jsx";
+import CartPage from "@/Pages/Cart.jsx";
+import ContactUSPage from "@/Pages/ContactUS.jsx";
+import HomePage from "@/Pages/HomePage.jsx";
+import ProductPage from "@/Pages/Product.jsx";
 
 const router = createBrowserRouter([
   {
