@@ -1,18 +1,21 @@
-import React from "react";
-import SectionTitle from "../Components/Common/SectionTitle";
-import { LOREM_TEXT } from "../lib/constants.js";
-import Accordion from "../Components/Common/Accordion";
-import aboutUsData from "../Components/Templates/AboutUS/settings/data";
 import { Link } from "react-router";
 import { FaExternalLinkAlt } from "react-icons/fa";
+import React from "react";
+
+import { LOREM_TEXT } from "@/lib/constants.js";
+
+import SectionTitle from "@/Components/Common/SectionTitle";
+import Accordion from "@/Components/Common/Accordion";
+import aboutUsData from "@/Components/Templates/AboutUS/settings/data";
+
 
 const AboutUSPage = () => {
   return (
-    <main id="about-us" className="container my-10">
+    <main id="about-us" className="container my-[103px]">
       <SectionTitle text="ما کی هستیم؟" description={LOREM_TEXT} />
-      <div className="w-full mt-10 gap-10 grid grid-cols-2">
+      <div className="w-full mt-10 gap-10 grid grid-cols-1 md:grid-cols-2">
         <Accordion options={aboutUsData} />
-        <div>
+        <div className="flex items-center">
           <img src="/assets/static/about-us.png" />
         </div>
       </div>
