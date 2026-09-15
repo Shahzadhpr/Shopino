@@ -1,10 +1,62 @@
+import { useState } from "react";
 import { Link } from "react-router";
-import SectionTitle from "../Components/Common/SectionTitle";
-import InputField from "../Components/Templates/ContactUS/InputField";
+import { toast } from 'sonner'
+
+import SectionTitle from "@/Components/Common/SectionTitle";
+import InputField from "@/Components/Templates/ContactUS/InputField";
+import axios from "axios";
 
 const ContactUSPage = () => {
+
+  const [isSubmiting, setIsSubmiting] = useState(false)
+
+  const [form, setForm] = useState({
+    name: "",
+    phone: "",
+    subject: "",
+    content: "",
+  });
+
+  const onchangeHandler = (e) => {
+    setForm((prev) => ({
+      ...prev,
+      [e.target.name]: e.target.value,
+    }));
+  };
+
+  const submitHandler = (e) => {
+    e.preventDefault();
+
+    setIsSubmiting(true)
+
+    const response = axios.post(
+      "https://shopino.iran.liara.run/v1/contact-us",
+      form
+    );
+
+    toast.promise(response, {
+      loading: "در حال ارسال پیام",
+      success: () => {
+        setForm({
+          name: "",
+          phone: "",
+          subject: "",
+          content: "",
+        })
+
+        setIsSubmiting(false)
+
+        return 'پیام شما با موفقیت ارسال شد'
+      },
+      error: (error) => {
+        setIsSubmiting(false)
+        return error.response?.data?.message || "ارسال پیام با شکست مواجه شد"
+      }
+    })
+  };
+
   return (
-    <main className="my-20 container" id="contact-us">
+    <main className="container my-25 md:my-25" id="contact-us">
       <SectionTitle
         text="با ما تماس بگیرید"
         description="از طریق فرم زیر با ما تماس بگیرید و تیم فنی شاپینو در اسرع وقت به راهنمایی شما پاسخ خواهند داد."
@@ -12,31 +64,41 @@ const ContactUSPage = () => {
 
       <div
         id="contact-area"
-        className="grid grid-cols-2 gap-10 p-5 border rounded-3xl border-neutral-300 mt-10"
+        className="mt-6 grid grid-cols-1 gap-5 rounded-3xl border border-neutral-300 p-3 md:mt-10 md:gap-10 md:p-5 lg:grid-cols-2"
       >
         <div className="w-full">
-          <p className="mb-10 text-sm text-neutral-600">
-            کاربر محترم, برای پاسخگویی بهتر لطفا تمامی فیلد های زیر را تکمیل
+          <p className="mb-6 text-sm text-neutral-600 md:mb-10">
+            کاربر محترم، برای پاسخگویی بهتر لطفا تمامی فیلدهای زیر را تکمیل
             کنید.
           </p>
-          <div className="grid grid-cols-2 gap-5 **:w-full">
+
+          <div className="grid grid-cols-2 gap-3 sm:gap-5 **:w-full">
             <InputField
-              placeholder="مثال: امین سعیدی"
+              placeholder="مثال: شهزاد حسن‌پور"
               label="نام و نام خانوادگی"
+              value={form.name}
+              fullWidth
+              onChange={onchangeHandler}
+              name="name"
             />
-            <InputField placeholder="مثال: 09911871596" label="شماره موبایل" />
 
             <InputField
-              type="email"
-              placeholder="مثال: sabzshop@support.ir"
+              placeholder="مثال: 09112874119"
+              label="شماره موبایل"
               fullWidth
-              label="آدرس ایمیل"
+              value={form.phone}
+              onChange={onchangeHandler}
+              name="phone"
             />
+
             <InputField
               type="text"
               placeholder="مثال: مرجوع کردن محصول"
               fullWidth
               label="موضوع شما"
+              value={form.subject}
+              onChange={onchangeHandler}
+              name="subject"
             />
 
             <div className="col-span-2">
@@ -46,33 +108,47 @@ const ContactUSPage = () => {
               >
                 محتوا:
               </label>
+
               <textarea
                 id="contact-message"
-                className="h-10 rounded-md mt-2.5 border text-sm py-4 min-h-[140px] border-neutral-200 ring-offset-2 px-4 duration-150 focus-within:ring-4 ring-sky-400/40 focus-within:outline-none"
+                name="content"
+                value={form.content}
+                onChange={onchangeHandler}
+                className="mt-2.5 min-h-[140px] w-full rounded-md border border-neutral-200 px-4 py-4 text-sm ring-offset-2 duration-150 focus-within:ring-4 focus-within:outline-none focus-within:ring-sky-400/40"
                 placeholder="مثال: قصد مرجوعی محصول با شناسه #124214 را دارم"
-                name="contact-message"
-              ></textarea>
+              />
             </div>
           </div>
 
-          <div className="flex items-center text-sm mt-10 justify-end gap-3">
-            <Link to="/" className="text-red-600 px-4 underline cursor-pointer">
+          <div className="mt-8 flex items-center justify-end gap-3 text-sm md:mt-10">
+            <Link
+              to="/"
+              className="cursor-pointer px-4 text-red-600 underline"
+            >
               انصراف
             </Link>
 
-            <button className=" bg-linear-to-t from-blue-600 px-4 py-2.5 rounded-md text-white cursor-pointer hover:opacity-90 focus-within:ring-4 ring-sky-300/50 ring-offset-2 duration-150 to-blue-400 max-w-max ">
-              ثبت و ارسال
+            <button
+              onClick={submitHandler}
+              type="button"
+              className={`max-w-max cursor-pointer rounded-md bg-linear-to-t from-blue-600 to-blue-400 px-4 py-2.5 text-white duration-150 hover:opacity-90 focus-within:ring-4 focus-within:ring-sky-300/50 focus-within:ring-offset-2 ${isSubmiting ? 'opacity-55 cursor-not-allowed' : null}`}
+              disabled={isSubmiting}
+            >
+              {isSubmiting ? 'درحال ارسال...' : 'ثبت و ارسال'}
             </button>
           </div>
         </div>
+
         <div className="w-full">
           <img
-            className="object-cover scale-80"
+            className="w-full scale-80 object-cover"
             src="/assets/static/contact-us.png"
+            alt="تماس با ما"
           />
         </div>
       </div>
-      <div className="space-y-10 my-10">
+
+      <div className="my-10 space-y-10">
         <SectionTitle
           text="مراجعه حضوری"
           description="شما می‌توانید به صورت حضوری به یکی از دفاتر رسمی شاپینو مراجعه کنید و با همکاران ما در ارتباط باشید."
