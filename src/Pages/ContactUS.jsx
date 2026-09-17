@@ -1,66 +1,17 @@
-import { useState } from "react";
 import { Link } from "react-router";
-import { toast } from 'sonner'
-
-import axios from "axios";
 
 import SectionTitle from "@/Components/Common/SectionTitle";
 import InputField from "@/Components/Templates/ContactUS/InputField";
-import ContactUsSchema from "@/Validators/ContactUS";
-import { validate } from "@/Validators";
+import useContactUs from "@/lib/Hooks/useContactUs";
 
 const ContactUSPage = () => {
 
-  const [isSubmiting, setIsSubmiting] = useState(false)
-
-  const [form, setForm] = useState({
+  const { form, onchangeHandler, submitHandler, isSubmiting } = useContactUs({
     name: "",
     phone: "",
     subject: "",
     content: "",
   });
-
-  const onchangeHandler = (e) => {
-    setForm((prev) => ({
-      ...prev,
-      [e.target.name]: e.target.value,
-    }));
-  };
-
-  const submitHandler = (e) => {
-    e.preventDefault();
-
-    const isValid = validate(ContactUsSchema, form)
-
-    if (!isValid) return; 
-
-    setIsSubmiting(true)
-
-    const response = axios.post(
-      "https://shopino.iran.liara.run/v1/contact-us",
-      form
-    );
-
-    toast.promise(response, {
-      loading: "در حال ارسال پیام",
-      success: () => {
-        setForm({
-          name: "",
-          phone: "",
-          subject: "",
-          content: "",
-        })
-
-        setIsSubmiting(false)
-
-        return 'پیام شما با موفقیت ارسال شد'
-      },
-      error: (error) => {
-        setIsSubmiting(false)
-        return error.response?.data?.message || "ارسال پیام با شکست مواجه شد"
-      }
-    })
-  };
 
   return (
     <main className="container my-25 md:my-25" id="contact-us">
