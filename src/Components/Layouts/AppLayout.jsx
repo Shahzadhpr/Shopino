@@ -8,6 +8,7 @@ const AppLayout = () => {
     <>
       <Toaster 
         position="top-right" 
+        richColors
         toastOptions={
           {style: {
             fontFamily: "IRANSansX"

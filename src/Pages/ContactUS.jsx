@@ -2,9 +2,12 @@ import { useState } from "react";
 import { Link } from "react-router";
 import { toast } from 'sonner'
 
+import axios from "axios";
+
 import SectionTitle from "@/Components/Common/SectionTitle";
 import InputField from "@/Components/Templates/ContactUS/InputField";
-import axios from "axios";
+import ContactUsSchema from "@/Validators/ContactUS";
+import { validate } from "@/Validators";
 
 const ContactUSPage = () => {
 
@@ -26,6 +29,10 @@ const ContactUSPage = () => {
 
   const submitHandler = (e) => {
     e.preventDefault();
+
+    const isValid = validate(ContactUsSchema, form)
+
+    if (!isValid) return; 
 
     setIsSubmiting(true)
 
