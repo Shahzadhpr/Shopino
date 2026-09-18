@@ -1,13 +1,19 @@
-import axios from "axios"
+import axios from "axios";
 
 export const sendOtp = async (phone) => {
-    const {data} = await axios.post('https://shopino.iran.liara.run/v1/auth/send', {phone})
+  const { data } = await axios.post(
+    "https://shopino.iran.liara.run/v1/auth/send",
+    { phone },
+  );
 
-    return data;
-}
+  return data;
+};
 
 export const verifyOtp = async (phone, otp) => {
-    const {data} = await axios.post('https://shopino.iran.liara.run/v1/auth/verify', {phone, otp, isSeller: false})
+  const { data } = await axios.post(
+    "https://shopino.iran.liara.run/v1/auth/verify",
+    { phone, otp, isSeller: false },
+  );
 
-    return data;
-}
+  return data;
+};

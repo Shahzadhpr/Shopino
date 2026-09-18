@@ -1,15 +1,19 @@
-import { validate } from "@/Validators";
-import { sendOtpSchema } from "@/Validators/auth";
 import { useState } from "react";
 import { useNavigate } from "react-router";
-import * as authService from "@/services/auth.service";
 import { toast } from "sonner";
+
+import { validate } from "@/Validators";
+import { sendOtpSchema } from "@/Validators/auth";
+import * as authService from "@/services/auth.service";
+import useCountdown from "./useCountdown";
 
 export const useAuth = () => {
   const [phone, setPhone] = useState("");
   const [otp, setOtp] = useState("");
   const [isSentOtp, setIsSentOtp] = useState(false);
   const navigate = useNavigate();
+
+  const { getFormattedTime, isExpired, restart } = useCountdown(5);
 
   const handlePhoneChange = (e) => {
     setPhone(e.target.value);
@@ -21,14 +25,22 @@ export const useAuth = () => {
   const sendOtp = async () => {
     if (!validate(sendOtpSchema, { phone })) return;
     const data = await authService.sendOtp(phone);
-    console.log('sendOtp:',data);
+    console.log("sendOtp:", data);
     setIsSentOtp(true);
+    restart();
+  };
+
+  const resendOtp = async () => {
+    const data = await authService.sendOtp(phone);
+    console.log("resendOtp:", data);
+    restart();
+    toast.success("کد جدید ارسال شد");
   };
 
   const verifyOtp = async () => {
     if (!validate(verifyOtpSchema, { phone, otp })) return;
     const data = await authService.verifyOtp(phone, otp);
-    console.log('verifyOtp:',data);
+    console.log("verifyOtp:", data);
     return data;
   };
 
@@ -38,9 +50,9 @@ export const useAuth = () => {
 
     //sevetoken
 
-    toast.success('با موفقیت وارد شدید :)')
+    toast.success("با موفقیت وارد شدید :)");
 
-    navigate('/')
+    navigate("/");
   };
 
   const handleSubmit = async (e) => {
@@ -64,5 +76,8 @@ export const useAuth = () => {
     handlePhoneChange,
     handleOtpChange,
     handleSubmit,
+    getFormattedTime,
+    isExpired,
+    resendOtp,
   };
 };
