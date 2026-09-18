@@ -13,7 +13,7 @@ export const useAuth = () => {
   const [isSentOtp, setIsSentOtp] = useState(false);
   const navigate = useNavigate();
 
-  const { getFormattedTime, isExpired, restart } = useCountdown(5);
+  const { getFormattedTime, isExpired, restart } = useCountdown(120);
 
   const handlePhoneChange = (e) => {
     setPhone(e.target.value);
