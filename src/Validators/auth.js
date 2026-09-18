@@ -4,7 +4,7 @@ export const sendOtpSchema = z.object({
     phone: z
         .string()
         .trim()
-        .regex(/^09\{9}$/, {message: 'شماره موبایل معتبر نمی‌باشد'}),
+        .regex(/^09\d{9}$/, {message: 'شماره موبایل معتبر نمی‌باشد'}),
 
 })
 
@@ -12,7 +12,7 @@ export const verifyOtpSchema = z.object({
     phone: z
         .string()
         .trim()
-        .regex(/^09\{9}$/, {message: 'شماره موبایل معتبر نمی‌باشد'}),
+        .regex(/^09\d{9}$/, {message: 'شماره موبایل معتبر نمی‌باشد'}),
     otp: z
         .string()
         .trim()
