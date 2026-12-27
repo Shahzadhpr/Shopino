@@ -254,6 +254,10 @@ export default function Footer() {
             خرید آنلاین با اطمینان کامل | ارسال رایگان برای سفارش‌های بالای ۵۰۰
             هزار تومان | پشتیبانی ۲۴ ساعته
           </p>
+          {/* Developer credit line. */}
+          <p className="mt-2 text-center text-xs text-slate-400">
+            توسعه‌دهنده: <span className="font-bold text-sky-400">شهزاد حسن‌پور</span>
+          </p>
         </div>
       </div>
     </footer>

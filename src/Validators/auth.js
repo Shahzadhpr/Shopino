@@ -12,5 +12,5 @@ export const verifyOtpSchema = z.object({
     .string()
     .trim()
     .regex(/^09\d{9}$/, { message: "شماره موبایل معتبر نمی‌باشد" }),
-  otp: z.string().trim().length(4, { message: "کد تایید باید 4 رقمی باشد" }),
+  otp: z.string().trim().regex(/^\d{4}$/, { message: "کد تایید باید 4 رقمی باشد" }),
 });

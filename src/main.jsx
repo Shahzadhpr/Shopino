@@ -5,6 +5,7 @@ import { Toaster } from "sonner";
 
 import "./styles/index.css";
 import router from "./lib/routes.jsx";
+import AuthProvider from "./Context/authProvider.jsx";
 
 // Toaster lives at the root so every route (including auth) can toast.
 createRoot(document.getElementById("root")).render(
@@ -14,6 +15,8 @@ createRoot(document.getElementById("root")).render(
       richColors
       toastOptions={{ style: { fontFamily: "IRANSansX" } }}
     />
-    <RouterProvider router={router} />
+    <AuthProvider>
+      <RouterProvider router={router} />
+    </AuthProvider>
   </StrictMode>,
 );

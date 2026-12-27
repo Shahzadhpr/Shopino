@@ -4,6 +4,7 @@ import { createBrowserRouter } from "react-router";
 import AppLayout from "@/Components/Layouts/AppLayout.jsx";
 import AuthLayout from "@/Components/Layouts/AuthLayout.jsx";
 import Loading from "@/Components/Common/Loading.jsx";
+import RouteProtection from "@/Components/Common/RouteProtection.jsx";
 
 // Lazy pages keep the initial bundle small via route code-splitting.
 const HomePage = lazy(() => import("@/Pages/HomePage.jsx"));
@@ -13,6 +14,9 @@ const CartPage = lazy(() => import("@/Pages/Cart.jsx"));
 const ContactUSPage = lazy(() => import("@/Pages/ContactUS.jsx"));
 const ProductPage = lazy(() => import("@/Pages/Product.jsx"));
 const AuthPage = lazy(() => import("@/Pages/Auth.jsx"));
+const AdminPage = lazy(() => import("@/Pages/Admin.jsx"));
+const ForbiddenPage = lazy(() => import("@/Pages/Forbidden.jsx"));
+const NotFoundPage = lazy(() => import("@/Pages/NotFound.jsx"));
 
 // Wrap a lazy page with the shared loading fallback.
 const withSuspense = (element) => <Suspense fallback={<Loading />}>{element}</Suspense>;
@@ -29,11 +33,21 @@ const router = createBrowserRouter([
       { path: "product/:productID", element: withSuspense(<ProductPage />) },
       { path: "blog/:blogID", element: withSuspense(<BlogPage />) },
       {
-        path: "auth",
-        element: <AuthLayout />,
-        children: [{ index: true, element: withSuspense(<AuthPage />) }],
+        // Admin area requires an admin session; guests go to login.
+        path: "admin",
+        element: (
+          <RouteProtection roles={["admin"]}>{withSuspense(<AdminPage />)}</RouteProtection>
+        ),
       },
+      { path: "403", element: withSuspense(<ForbiddenPage />) },
+      { path: "*", element: withSuspense(<NotFoundPage />) },
     ],
+  },
+  {
+    // Auth stands alone (no storefront header/footer).
+    path: "/auth",
+    element: <AuthLayout />,
+    children: [{ index: true, element: withSuspense(<AuthPage />) }],
   },
 ]);
 
