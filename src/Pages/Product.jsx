@@ -123,13 +123,13 @@ const ProductPage = () => {
       </nav>
 
       <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-8">
-        <div className="space-y-5 lg:col-span-6">
+        <div className="min-w-0 space-y-5 lg:col-span-6">
           <HeroDetails product={product} />
           <Description product={product} />
-          <RelatedProducts products={related} />
           <ProductComments commentsState={commentsState} />
+          <RelatedProducts products={related} />
         </div>
-        <div className="lg:col-span-2">
+        <div className="min-w-0 lg:col-span-2">
           <Sidebar
             product={product}
             selectedSellerId={selectedSellerId}

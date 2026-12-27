@@ -22,12 +22,12 @@ const Sidebar = ({ product, selectedSellerId, onSelectSeller, onAddToCart, onBuy
   const maxQuantity = selected?.stock ?? 0;
 
   return (
-    <aside className="h-max space-y-4 rounded-3xl border border-line bg-surface p-5 shadow-soft lg:sticky lg:top-36">
+    <aside className="h-max w-full min-w-0 space-y-4 overflow-hidden rounded-3xl border border-line bg-surface p-4 shadow-soft sm:p-5 lg:sticky lg:top-36">
       <MiniProduct product={product} />
       <NoticeDescription />
 
       {offers.length ? (
-        <fieldset className="space-y-2">
+        <fieldset className="min-w-0 space-y-2">
           <legend className="mb-1 text-xs font-bold text-ink">
             فروشنده‌ها ({toFa(offers.length)})
           </legend>
@@ -37,7 +37,7 @@ const Sidebar = ({ product, selectedSellerId, onSelectSeller, onAddToCart, onBuy
             return (
               <label
                 key={offer.offerId ?? offer.sellerId}
-                className={`flex cursor-pointer items-center justify-between gap-3 rounded-2xl border p-3 transition ${
+                className={`flex w-full min-w-0 cursor-pointer flex-wrap items-center justify-between gap-x-3 gap-y-2 rounded-2xl border p-3 transition ${
                   isSelected
                     ? "border-brand-600 bg-brand-50 ring-2 ring-brand-600/15"
                     : "border-line hover:border-brand-300"
@@ -87,7 +87,7 @@ const Sidebar = ({ product, selectedSellerId, onSelectSeller, onAddToCart, onBuy
                     </span>
                   </span>
                 </span>
-                <span className="text-sm font-bold whitespace-nowrap text-ink">
+                <span className="shrink-0 text-sm font-bold whitespace-nowrap text-ink">
                   {formatPrice(discountedPrice(offer.price, product.discount))}
                   <span className="mr-1 text-[11px] font-medium text-muted">تومان</span>
                 </span>

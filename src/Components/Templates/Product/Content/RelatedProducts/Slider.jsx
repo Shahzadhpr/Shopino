@@ -7,7 +7,10 @@ import ProductCard from "@/Components/Common/Cards/ProductCard";
 const Slider = ({ products = [] }) => (
   <Swiper
     modules={[Autoplay]}
-    autoplay={{ delay: 3000, disableOnInteraction: true }}
+    autoplay={{ delay: 2800, disableOnInteraction: false, pauseOnMouseEnter: true }}
+    loop={products.length > 4}
+    speed={650}
+    slidesPerGroup={1}
     spaceBetween={14}
     slidesPerView={1.4}
     breakpoints={{
