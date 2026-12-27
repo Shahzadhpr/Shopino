@@ -158,7 +158,7 @@ export default function Footer() {
           {/* Developer credit line. */}
           <p>
             توسعه‌دهنده:{" "}
-            <a href="https://www.linkedin.com/in/shahzadhassanpour" target="_blank" rel="noreferrer" className="font-bold text-accent-400 underline-offset-4 transition-colors hover:text-accent-200 hover:underline">
+            <a href="https://www.linkedin.com/in/hassanpourshahzad/" target="_blank" rel="noreferrer" className="font-bold text-accent-400 underline-offset-4 transition-colors hover:text-accent-200 hover:underline">
               شهزاد حسن‌پور
             </a>
           </p>
