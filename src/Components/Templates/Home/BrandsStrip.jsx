@@ -9,12 +9,12 @@ const BrandsStrip = ({ products = [] }) => {
   const countFor = (brand) => products.filter((p) => p.brand === brand.nameFa).length;
   return (
     <section className="container my-14" aria-label="برندهای محبوب">
-      <SectionTitle text="برندهای محبوب" description="برندهایی که خریداران شاپینو بیشتر انتخاب می‌کنند" />
+      <SectionTitle text="برندهای محبوب" description="برندهایی که خریداران شاپینو بیشتر انتخاب می‌کنند" href="/products" linkText="همه محصولات" />
       <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
         {SAMPLE_BRANDS.map((brand) => (
           <li key={brand.id}>
             <Link
-              to={`/?q=${encodeURIComponent(brand.nameFa)}#products`}
+              to={`/products?brand=${encodeURIComponent(brand.nameFa)}`}
               className="group flex h-full flex-col gap-3 rounded-3xl border border-line bg-surface p-4 shadow-soft transition duration-300 hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-card"
             >
               <span className="flex items-center gap-3">

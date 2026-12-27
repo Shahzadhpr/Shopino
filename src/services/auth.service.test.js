@@ -1,8 +1,15 @@
-import { describe, expect, it } from "vitest";
-import { extractUser } from "./auth.service";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  DEMO_OTP_CODE,
+  extractUser,
+  getMe,
+  logout,
+  sendOtp,
+  verifyOtp,
+} from "./auth.service";
 
 describe("extractUser", () => {
-  it("unwraps the live API envelope so the role is readable", () => {
+  it("unwraps an API-style envelope down to the user", () => {
     const user = extractUser({ status: 200, success: true, data: { user: { role: "admin" } } });
     expect(user.role).toBe("admin");
   });
@@ -11,5 +18,49 @@ describe("extractUser", () => {
     expect(extractUser({ user: { role: "user" } }).role).toBe("user");
     expect(extractUser({ data: { role: "seller" } }).role).toBe("seller");
     expect(extractUser(null)).toBeNull();
+  });
+});
+
+// Demo auth: local sample-code flow, no SMS, no backend, role always "user".
+describe("demo auth service", () => {
+  let store;
+
+  beforeEach(() => {
+    store = new Map();
+    vi.stubGlobal("window", {
+      localStorage: {
+        getItem: (key) => store.get(key) ?? null,
+        setItem: (key, value) => store.set(key, value),
+        removeItem: (key) => store.delete(key),
+      },
+    });
+  });
+
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("sends the sample code only for a valid mobile", async () => {
+    await expect(sendOtp("09123456789")).resolves.toMatchObject({ demo: true, code: DEMO_OTP_CODE });
+    await expect(sendOtp("123")).rejects.toThrow();
+  });
+
+  it("rejects a wrong code and accepts the sample code", async () => {
+    await expect(verifyOtp("09123456789", "9999")).rejects.toThrow();
+    const user = await verifyOtp("09123456789", DEMO_OTP_CODE, { name: "سارا محمدی" });
+    expect(user).toMatchObject({ name: "سارا محمدی", phone: "09123456789", role: "user", isDemo: true });
+    await expect(getMe()).resolves.toMatchObject({ name: "سارا محمدی", role: "user" });
+    await logout();
+    await expect(getMe()).resolves.toBeNull();
+  });
+
+  it("never trusts a tampered stored role or phone", async () => {
+    store.set(
+      "shopino-demo-user",
+      JSON.stringify({ name: "مهاجم", phone: "09123456789", role: "admin" }),
+    );
+    await expect(getMe()).resolves.toMatchObject({ role: "user" });
+    store.set("shopino-demo-user", JSON.stringify({ name: "x", phone: "not-a-phone" }));
+    await expect(getMe()).resolves.toBeNull();
+    store.set("shopino-demo-user", "{broken json");
+    await expect(getMe()).resolves.toBeNull();
   });
 });

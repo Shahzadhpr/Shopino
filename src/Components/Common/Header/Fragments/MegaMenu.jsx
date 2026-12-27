@@ -5,7 +5,7 @@ import { CATEGORY_ICONS } from "@/Components/Common/categoryIcons";
 import useCategories from "@/lib/Hooks/useCategories";
 
 // Category link target: product listing filtered by that (sub)category.
-export const categoryHref = (category) => `/?subCategory=${encodeURIComponent(category.id)}#products`;
+export const categoryHref = (category) => `/products?category=${encodeURIComponent(category.id)}`;
 
 // Desktop mega menu over the full tree: roots, subs and leaf links.
 const MegaMenu = () => {

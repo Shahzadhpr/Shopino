@@ -9,7 +9,7 @@ const OfferProducts = ({ products = [], isLoading, ...rest }) => {
       variant="promo"
       title="منتخب فروشگاه؛ پیشنهادهای شگفت‌انگیز"
       description="بیشترین تخفیف‌های امروز، فقط تا پایان شب"
-      href="/?sort=discount#products"
+      href="/products?sort=discount&discount=1"
       products={products}
       isLoading={isLoading}
       {...rest}

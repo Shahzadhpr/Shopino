@@ -1,128 +1,237 @@
 import { useEffect } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router";
+import { TbInfoCircle, TbPhone, TbSparkles, TbUser } from "react-icons/tb";
 import { useAuth } from "@/lib/Hooks/useAuth";
 import { useAuthContext } from "@/Context/useAuthContext";
 import { safeRedirectPath } from "@/lib/safeRedirect";
+import { DEMO_OTP_CODE } from "@/services/auth.service";
 import Loading from "@/Components/Common/Loading.jsx";
 
-// OTP login page: phone step, then code step with countdown and resend.
-const Auth = () => {
+// Persian digits without thousand separators, for the sample code chip.
+const faDigits = (value) => String(value).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[d]);
+
+// Demo auth page (login/register): phone step, then sample-code step.
+const Auth = ({ mode = "login" }) => {
+  const isRegister = mode === "register";
   const {
+    name,
     phone,
     otp,
+    errors,
     isSentOtp,
     isSubmitting,
+    isLocked,
+    handleNameChange,
     handlePhoneChange,
     handleOtpChange,
+    fillDemoCode,
     handleSubmit,
     changePhone,
     getFormattedTime,
     isExpired,
     resendOtp,
-  } = useAuth();
+  } = useAuth(mode);
   const { user, isLoading } = useAuthContext();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
+  const redirect = searchParams.get("redirect");
+  const tabSuffix = redirect ? `?redirect=${encodeURIComponent(redirect)}` : "";
 
   // Already logged in: skip the form and honor only safe internal redirects.
   useEffect(() => {
     if (!isLoading && user) {
-      navigate(safeRedirectPath(searchParams.get("redirect")), { replace: true });
+      navigate(safeRedirectPath(redirect), { replace: true });
     }
-  }, [isLoading, user, navigate, searchParams]);
+  }, [isLoading, user, navigate, redirect]);
 
   if (isLoading) return <Loading />;
 
-  const submitDisabled = isSubmitting || (isSentOtp && isExpired);
+  const submitDisabled = isSubmitting || (isSentOtp && (isExpired || isLocked));
+  const errorText = (field) =>
+    errors[field] ? (
+      <p role="alert" className="mt-1.5 px-2 text-xs font-semibold text-accent-600">
+        {errors[field]}
+      </p>
+    ) : null;
 
   return (
-    <form className="space-y-6" onSubmit={handleSubmit} noValidate>
-      <header className="flex flex-col items-center justify-center gap-2 text-center">
-        <h1 className="text-xl font-bold text-zinc-800">خوش برگشتید</h1>
-        <p className="text-sm font-bold text-neutral-500">ثبت‌نام یا ورود</p>
+    <div>
+      <header className="text-center">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-accent-50 px-3.5 py-1.5 text-xs font-bold text-accent-600">
+          <TbSparkles aria-hidden="true" className="text-base" />
+          نسخه نمایشی فروشگاه
+        </span>
+        <h1 className="mt-4 text-[22px] font-bold text-ink">
+          {isRegister ? "ساخت حساب در شاپینو" : "خوش برگشتید"}
+        </h1>
+        <p className="mt-2 text-sm leading-7 text-muted">
+          {isRegister
+            ? "با نام و شماره موبایل، حساب نمایشی خود را بسازید."
+            : "با شماره موبایل و کد یک‌بارمصرف وارد حساب شوید."}
+        </p>
       </header>
 
-      <div className="space-y-3">
+      <nav
+        aria-label="ورود یا ثبت‌نام"
+        className="mt-6 grid grid-cols-2 gap-1 rounded-full border border-line bg-canvas p-1"
+      >
+        <Link
+          to={`/auth${tabSuffix}`}
+          aria-current={!isRegister ? "page" : undefined}
+          className={`flex min-h-11 items-center justify-center rounded-full text-sm font-bold transition-colors ${
+            isRegister ? "text-muted hover:text-brand-700" : "bg-brand-600 text-white shadow-soft"
+          }`}
+        >
+          ورود
+        </Link>
+        <Link
+          to={`/auth/register${tabSuffix}`}
+          aria-current={isRegister ? "page" : undefined}
+          className={`flex min-h-11 items-center justify-center rounded-full text-sm font-bold transition-colors ${
+            isRegister ? "bg-brand-600 text-white shadow-soft" : "text-muted hover:text-brand-700"
+          }`}
+        >
+          ثبت‌نام
+        </Link>
+      </nav>
+
+      <form className="mt-6 space-y-4" onSubmit={handleSubmit} noValidate>
         {isSentOtp ? (
-          <>
-            <label htmlFor="otp" className="block text-xs text-neutral-600">
-              کد تایید ارسال‌شده به <span dir="ltr">{phone}</span> را وارد کنید
+          <div>
+            <label htmlFor="otp" className="block px-2 text-[13px] font-semibold text-ink-soft">
+              کد تایید را وارد کنید
             </label>
+            <p className="mt-1 px-2 text-xs leading-6 text-muted">
+              برای شماره <span dir="ltr" className="font-semibold text-ink-soft">{phone}</span>
+            </p>
             <input
               id="otp"
               value={otp}
               onChange={handleOtpChange}
-              className="auth-input text-center tracking-[0.5em]"
+              className="auth-input text-center text-lg font-bold tracking-[0.55em]"
               type="text"
               inputMode="numeric"
               autoComplete="one-time-code"
               dir="ltr"
               placeholder="----"
+              aria-invalid={Boolean(errors.otp)}
               autoFocus
             />
-            <div className="mt-3 flex items-center justify-between text-xs">
+            {errorText("otp")}
+            <div className="mt-3 flex items-start gap-2.5 rounded-3xl border border-brand-100 bg-brand-50 px-4 py-3 text-[13px] leading-7 text-brand-800">
+              <TbInfoCircle aria-hidden="true" className="mt-1 shrink-0 text-lg text-brand-600" />
+              <p>
+                این نسخه <strong>نمایشی</strong> است و پیامکی ارسال نمی‌شود. کد نمونه:{" "}
+                <button
+                  type="button"
+                  onClick={fillDemoCode}
+                  className="rounded-full bg-white px-2.5 py-0.5 font-bold text-brand-700 shadow-soft transition-colors hover:bg-brand-600 hover:text-white"
+                  aria-label={`پر کردن کد نمونه ${faDigits(DEMO_OTP_CODE)}`}
+                >
+                  {faDigits(DEMO_OTP_CODE)}
+                </button>{" "}
+                (برای پر شدن خودکار روی کد بزنید)
+              </p>
+            </div>
+            <div className="mt-3 flex items-center justify-between px-1 text-[13px]">
               <button
                 type="button"
                 onClick={changePhone}
-                className="text-slate-500 hover:text-blue-600 hover:underline">
+                className="min-h-10 rounded-full px-2 font-semibold text-muted transition-colors hover:text-brand-700"
+              >
                 ویرایش شماره
               </button>
-              {isExpired ? (
+              {isExpired || isLocked ? (
                 <button
                   type="button"
                   onClick={resendOtp}
                   disabled={isSubmitting}
-                  className="font-bold text-blue-600 hover:underline">
-                  ارسال مجدد کد
+                  className="min-h-10 rounded-full px-2 font-bold text-accent-600 transition-colors hover:text-accent-700"
+                >
+                  دریافت کد جدید
                 </button>
               ) : (
-                <p className="text-neutral-500">
-                  اعتبار کد <span dir="ltr">{getFormattedTime()}</span>
+                <p className="text-muted">
+                  اعتبار کد <span dir="ltr" className="font-bold text-brand-700">{getFormattedTime()}</span>
                 </p>
               )}
             </div>
-          </>
+          </div>
         ) : (
           <>
-            <label htmlFor="phone" className="block text-xs text-neutral-600">
-              لطفا شماره موبایل خود را وارد کنید
-            </label>
-            <input
-              id="phone"
-              value={phone}
-              onChange={handlePhoneChange}
-              className="auth-input"
-              type="tel"
-              inputMode="numeric"
-              autoComplete="tel"
-              dir="ltr"
-              placeholder="09xxxxxxxxx"
-              autoFocus
-            />
+            {isRegister ? (
+              <div>
+                <label htmlFor="name" className="block px-2 text-[13px] font-semibold text-ink-soft">
+                  نام و نام خانوادگی
+                </label>
+                <div className="relative">
+                  <TbUser
+                    aria-hidden="true"
+                    className="pointer-events-none absolute top-1/2 right-4 -translate-y-1/2 text-lg text-muted"
+                  />
+                  <input
+                    id="name"
+                    value={name}
+                    onChange={handleNameChange}
+                    className="auth-input pr-11"
+                    type="text"
+                    autoComplete="name"
+                    placeholder="مثلاً سارا محمدی"
+                    aria-invalid={Boolean(errors.name)}
+                    autoFocus
+                  />
+                </div>
+                {errorText("name")}
+              </div>
+            ) : null}
+            <div>
+              <label htmlFor="phone" className="block px-2 text-[13px] font-semibold text-ink-soft">
+                شماره موبایل
+              </label>
+              <div className="relative">
+                <TbPhone
+                  aria-hidden="true"
+                  className="pointer-events-none absolute top-1/2 right-4 -translate-y-1/2 text-lg text-muted"
+                />
+                <input
+                  id="phone"
+                  value={phone}
+                  onChange={handlePhoneChange}
+                  className="auth-input pr-11 text-left font-semibold tracking-wider"
+                  type="tel"
+                  inputMode="numeric"
+                  autoComplete="tel"
+                  dir="ltr"
+                  placeholder="09xxxxxxxxx"
+                  aria-invalid={Boolean(errors.phone)}
+                  autoFocus={!isRegister}
+                />
+              </div>
+              {errorText("phone")}
+              <p className="mt-2 px-2 text-xs leading-6 text-muted">
+                در نسخه نمایشی پیامکی ارسال نمی‌شود و شماره‌ای ذخیره نمی‌شود؛ هر شماره
+                معتبر موبایل را می‌توانید وارد کنید.
+              </p>
+            </div>
           </>
         )}
-      </div>
 
-      <footer className="flex flex-col items-center justify-center space-y-3">
         <button
           type="submit"
           disabled={submitDisabled}
-          className="flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-blue-600 text-sm font-bold text-white shadow-lg shadow-blue-500/30 duration-150 hover:bg-blue-700">
-          {isSubmitting && (
-            <span className="size-4 animate-spin rounded-full border-2 border-white/40 border-t-white" />
-          )}
-          {isSentOtp ? "تایید و ورود" : "ارسال کد تایید"}
+          className="flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-linear-to-l from-brand-700 to-brand-600 text-sm font-bold text-white shadow-soft transition-all duration-300 hover:from-brand-800 hover:to-brand-700 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          {isSubmitting ? (
+            <span className="size-4 animate-spin rounded-full border-2 border-white/40 border-t-white" aria-hidden="true" />
+          ) : null}
+          {isSentOtp ? (isRegister ? "تایید و ساخت حساب" : "تایید و ورود") : "دریافت کد تایید"}
         </button>
-        <div className="mt-2 space-y-2 text-center">
-          <p className="text-xs text-zinc-500">
-            شما با ثبت‌نام، قوانین وب‌سایت را قبول می‌کنید.
-          </p>
-          <Link className="mx-auto block max-w-max text-xs text-blue-500" to="/">
-            بازگشت به خانه
-          </Link>
-        </div>
-      </footer>
-    </form>
+        <p className="px-2 text-center text-xs leading-6 text-muted">
+          با ادامه، <span className="font-semibold text-brand-700">قوانین فروشگاه شاپینو</span> را
+          می‌پذیرید.
+        </p>
+      </form>
+    </div>
   );
 };
 

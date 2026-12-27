@@ -69,6 +69,12 @@
 
 /* Element defaults live in the base layer so utilities can override them. */
 @layer base {
+  /* Clip (not hidden) keeps sticky positioning working while preventing
+     decorative off-canvas shapes from widening the page on mobile. */
+  html {
+    overflow-x: clip;
+  }
+
   body {
     @apply font-IRANSansX! min-h-dvh overflow-x-hidden bg-canvas text-ink antialiased;
   }
@@ -118,8 +124,9 @@
 @layer components {
   /* Visible keyboard focus without restyling every control. */
 
+  /* Pill auth inputs in brand colors (login/register demo pages). */
   .auth-input {
-    @apply text-sm px-4 mt-2 outline-none focus-within:ring-2 ring-brand-600/30 duration-150 h-11 w-full bg-white border border-neutral-200 rounded-xl;
+    @apply mt-2 h-12 w-full rounded-full border border-line bg-canvas px-5 text-sm text-ink shadow-soft duration-200 outline-none placeholder:text-muted/70 hover:border-brand-200 focus:border-brand-400 focus:bg-surface focus:ring-4 focus:ring-brand-600/15;
   }
 
   .contact-input-field {

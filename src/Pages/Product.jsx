@@ -98,7 +98,7 @@ const ProductPage = () => {
           <>
             <TbChevronLeft aria-hidden="true" />
             <Link
-              to={`/?category=${product.categoryId}#products`}
+              to={`/products?category=${product.categoryId}`}
               className="rounded-full px-2 py-1 transition-colors hover:bg-brand-50 hover:text-brand-700"
             >
               {product.categoryTitle}
@@ -109,7 +109,7 @@ const ProductPage = () => {
           <>
             <TbChevronLeft aria-hidden="true" />
             <Link
-              to={`/?category=${product.subCategoryId}#products`}
+              to={`/products?category=${product.subCategoryId}`}
               className="rounded-full px-2 py-1 transition-colors hover:bg-brand-50 hover:text-brand-700"
             >
               {product.subCategoryTitle}

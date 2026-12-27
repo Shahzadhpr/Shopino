@@ -11,7 +11,7 @@ const BestSelling = ({ products = [], isLoading, error, onRetry }) => (
     <SectionTitle
       text="پرفروش‌ترین‌ها"
       description="محصولاتی که مشتریان بیشتر خریده و پسندیده‌اند"
-      href="/?sort=bestselling#products"
+      href="/products?sort=bestselling"
     />
     <div className="mt-6">
       {isLoading ? (

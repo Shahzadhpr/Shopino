@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { sendOtpSchema, verifyOtpSchema } from "./auth";
+import { registerSchema, sendOtpSchema, verifyOtpSchema } from "./auth";
 
 // Auth validators accept only Iranian mobiles and 4-digit codes.
 describe("auth validators", () => {
@@ -10,6 +10,15 @@ describe("auth validators", () => {
   it("rejects short, landline, and non-numeric numbers", () => {
     for (const phone of ["0912345678", "02112345678", "09abcdefghi", ""]) {
       expect(sendOtpSchema.safeParse({ phone }).success).toBe(false);
+    }
+  });
+
+  it("accepts a plain-text register name and rejects markup", () => {
+    const base = { phone: "09123456789" };
+    expect(registerSchema.safeParse({ ...base, name: "سارا محمدی" }).success).toBe(true);
+    expect(registerSchema.safeParse({ ...base, name: "Sara Mohammadi" }).success).toBe(true);
+    for (const name of ["<script>alert(1)</script>", "سارا123", "س", ""]) {
+      expect(registerSchema.safeParse({ ...base, name }).success).toBe(false);
     }
   });
 

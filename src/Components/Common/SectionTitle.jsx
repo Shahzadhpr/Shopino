@@ -13,10 +13,15 @@ const SectionTitle = ({ text, description, href, linkText = "مشاهده همه
       {href ? (
         <Link
           to={href}
-          className="flex shrink-0 items-center gap-1 rounded-full border border-line bg-surface px-3.5 py-1.5 text-xs font-bold text-brand-700 shadow-soft transition-colors hover:border-brand-300 hover:bg-brand-50"
+          className="group flex min-h-11 shrink-0 items-center gap-2 rounded-full border border-brand-200 bg-brand-50 py-1.5 pr-4 pl-1.5 text-[13px] font-bold text-brand-700 shadow-soft transition-all duration-300 hover:border-brand-600 hover:bg-brand-600 hover:text-white active:scale-[0.98]"
         >
           {linkText}
-          <TbChevronLeft aria-hidden="true" className="text-sm" />
+          <span
+            aria-hidden="true"
+            className="flex size-8 items-center justify-center rounded-full bg-white text-brand-700 shadow-soft transition-all duration-300 group-hover:-translate-x-0.5 group-hover:bg-accent-500 group-hover:text-white"
+          >
+            <TbChevronLeft className="text-base" />
+          </span>
         </Link>
       ) : null}
     </div>

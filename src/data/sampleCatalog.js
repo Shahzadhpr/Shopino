@@ -536,7 +536,7 @@ export const SAMPLE_PRODUCTS = [
   {
     id: "p-parstech-daily-15", name: "لپ‌تاپ پارس‌تک دیلی ۱۵٫۶ اینچ Core i5 رم ۱۶", brand: "پارس‌تک",
     categoryId: "cat-laptop", subCategoryId: "leaf-daily-laptop", art: "laptop",
-    palette: ["#effaf7", "#d7f2ec", "#269684", "#ff8a6b"], discount: 10, rating: 4.4,
+    palette: ["#effaf7", "#d7f2ec", "#269684", "#ff8a6b"], discount: 0, rating: 4.4,
     commentCount: 176, salesCount: 2980, createdAt: "2026-12-13", amazing: false,
     description: "همراه مطمئن کار و دانشگاه با صفحه‌کلید فارسی، SSD سریع و باتری ۸ ساعته.",
     colors: [{ name: "نقره‌ای", hex: "#c9d4d1" }, { name: "مشکی", hex: "#0b1f2a" }],
@@ -564,7 +564,7 @@ export const SAMPLE_PRODUCTS = [
   {
     id: "p-sonica-studio-max", name: "هدفون استودیویی سونیکا استودیو مکس سیم‌دار", brand: "سونیکا",
     categoryId: "cat-audio", subCategoryId: "leaf-studio-headphone", art: "headphones",
-    palette: ["#e8eef0", "#9db8c0", "#0b1f2a", "#ff6b4a"], discount: 15, rating: 4.7,
+    palette: ["#e8eef0", "#9db8c0", "#0b1f2a", "#ff6b4a"], discount: 0, rating: 4.7,
     commentCount: 189, salesCount: 1760, createdAt: "2026-12-11", amazing: false,
     description: "درایور ۵۰ میلی‌متری و پاسخ فرکانسی تخت؛ صدای دقیق برای تدوین، میکس و شنیدن جدی موسیقی.",
     colors: [{ name: "مشکی", hex: "#0b1f2a" }, { name: "کرم", hex: "#f3e9d2" }],
@@ -740,8 +740,8 @@ export const SAMPLE_PRODUCTS = [
     customFields: {"برد": "۴۰ کیلومتر", "موتور": "۵۰۰ وات", "حداکثر سرعت": "۲۵ کیلومتر"},
     tags: ["شهری", "تاشو"],
     sellers: [
-      { sellerId: "seller-sportplus", price: 18900000, stock: 7 },
-      { sellerId: "seller-shopino", price: 19450000, stock: 5 },
+      { sellerId: "seller-sportplus", price: 18900000, stock: 0 },
+      { sellerId: "seller-shopino", price: 19450000, stock: 0 },
     ],
   },
   {
@@ -789,7 +789,7 @@ export const SAMPLE_PRODUCTS = [
   {
     id: "p-hirad-desk-rgb", name: "میز گیمینگ هیراد مدل آرنا نورپردازی RGB", brand: "هیراد",
     categoryId: "cat-gaming", subCategoryId: "leaf-gaming-desk", art: "desk",
-    palette: ["#e8eef0", "#9db8c0", "#0b1f2a", "#ff6b4a"], discount: 14, rating: 4.5,
+    palette: ["#e8eef0", "#9db8c0", "#0b1f2a", "#ff6b4a"], discount: 0, rating: 4.5,
     commentCount: 96, salesCount: 760, createdAt: "2026-12-08", amazing: false,
     description: "سطح کربنی ضدخش، مدیریت کابل و نور RGB؛ ایستگاه بازی مرتب و حرفه‌ای.",
     colors: [{ name: "مشکی", hex: "#0b1f2a" }],
@@ -927,14 +927,14 @@ export const SAMPLE_BANNERS = [
     id: "banner-digital", badge: "کالای دیجیتال",
     title: "جدیدترین گوشی‌ها و لپ‌تاپ‌های روز",
     subtitle: "مشخصات کامل، دیدگاه خریداران و ضمانت اصالت کالا در هر سفارش شاپینو.",
-    ctaText: "خرید کالای دیجیتال", href: "/?category=cat-mobile#products",
+    ctaText: "خرید کالای دیجیتال", href: "/products?category=cat-mobile",
     image: "/assets/products/p-nova-x14-pro.svg", imageAlt: "گوشی موبایل نوا X14 پرو",
   },
   {
     id: "banner-home", badge: "خانه و آشپزخانه",
     title: "خانه‌ای هوشمندتر، زندگی راحت‌تر",
     subtitle: "جاروبرقی رباتیک، قهوه‌ساز و لوازم برقی منتخب با ارسال سریع به سراسر کشور.",
-    ctaText: "مشاهده لوازم خانه", href: "/?category=cat-home#products",
+    ctaText: "مشاهده لوازم خانه", href: "/products?category=cat-home",
     image: "/assets/products/p-mehr-robot-vacuum.svg", imageAlt: "جاروبرقی رباتیک مهر مدل R9",
   },
 ];
@@ -944,21 +944,21 @@ export const SAMPLE_PROMO_BANNERS = [
   {
     id: "promo-audio", eyebrow: "پرفروش‌ترین‌های صوتی", title: "هدفون و اسپیکر",
     subtitle: "نویزکنسلینگ، بیس عمیق و شارژدهی طولانی",
-    href: "/?category=cat-audio#products",
+    href: "/products?category=cat-audio",
     image: "/assets/products/p-sonica-pro.svg", imageAlt: "هدفون بی‌سیم سونیکا پرو",
     gradient: ["#f04e2c", "#ff8a6b"],
   },
   {
     id: "promo-gaming", eyebrow: "دنیای بازی", title: "کنسول و تجهیزات گیمینگ",
     subtitle: "کنسول، دسته و هدست برای بازی بدون وقفه",
-    href: "/?category=cat-gaming#products",
+    href: "/products?category=cat-gaming",
     image: "/assets/products/p-nova-play-console.svg", imageAlt: "کنسول بازی نوا پلی ۵",
     gradient: ["#0b1f2a", "#0f766e"],
   },
   {
     id: "promo-home", eyebrow: "خانه هوشمند", title: "لوازم خانه و آشپزخانه",
     subtitle: "قهوه‌ساز، سرخ‌کن و جاروبرقی رباتیک منتخب",
-    href: "/?category=cat-home#products",
+    href: "/products?category=cat-home",
     image: "/assets/products/p-lotus-airfryer-55.svg", imageAlt: "سرخ‌کن بدون روغن لوتوس",
     gradient: ["#0b5e57", "#269684"],
   },

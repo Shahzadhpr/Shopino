@@ -103,7 +103,7 @@ export default function Footer() {
               {SAMPLE_CATEGORIES.map((category) => (
                 <li key={category.id}>
                   <Link
-                    to={`/?category=${encodeURIComponent(category.id)}#products`}
+                    to={`/products?category=${encodeURIComponent(category.id)}`}
                     className="flex min-h-11 items-center gap-1.5 rounded-lg px-1 text-white/65 transition-colors hover:bg-white/5 hover:text-white"
                   >
                     <span className="size-1.5 rounded-full bg-accent-400" aria-hidden="true" />

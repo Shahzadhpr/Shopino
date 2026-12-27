@@ -7,7 +7,7 @@ import { toFa } from "@/lib/format";
 import Buttons from "./Fragments/Buttons";
 import MegaMenu, { MobileCategories } from "./Fragments/MegaMenu";
 
-// Pill search that routes to the home listing with a ?q= query.
+// Pill search that routes to the product listing with a ?q= query.
 const SearchForm = ({ className = "", onSubmitDone }) => {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
@@ -16,7 +16,7 @@ const SearchForm = ({ className = "", onSubmitDone }) => {
   const handleSubmit = (event) => {
     event.preventDefault();
     const term = query.trim();
-    navigate(term ? `/?q=${encodeURIComponent(term)}#products` : "/#products");
+    navigate(term ? `/products?q=${encodeURIComponent(term)}` : "/products");
     onSubmitDone?.();
   };
 
@@ -48,8 +48,8 @@ const Header = () => {
   const { count } = useCartContext();
   const navLinks = [
     { to: "/", icon: <TbHome aria-hidden="true" />, label: "فروشگاه" },
-    { to: "/?sort=discount#products", icon: <TbFlame aria-hidden="true" />, label: "شگفت‌انگیز" },
-    { to: "/?sort=bestselling#products", icon: <TbGift aria-hidden="true" />, label: "پرفروش‌ترین‌ها" },
+    { to: "/products?sort=discount&discount=1", icon: <TbFlame aria-hidden="true" />, label: "شگفت‌انگیز" },
+    { to: "/products?sort=bestselling", icon: <TbGift aria-hidden="true" />, label: "پرفروش‌ترین‌ها" },
     { to: "/blog", icon: <TbBooks aria-hidden="true" />, label: "وبلاگ" },
     { to: "/about-us", icon: <TbInfoCircle aria-hidden="true" />, label: "درباره ما" },
     { to: "/contact-us", icon: <TbPhoneCall aria-hidden="true" />, label: "تماس با ما" },
@@ -125,7 +125,7 @@ const Header = () => {
               ارسال سریع به سراسر کشور
             </span>
             <NavLink
-              to="/?sort=discount#products"
+              to="/products?sort=discount&discount=1"
               className="flex min-h-11 items-center gap-1.5 rounded-full bg-white/12 px-3.5 py-2 text-xs font-bold text-white transition-colors hover:bg-white/20"
             >
               <TbPercentage aria-hidden="true" />

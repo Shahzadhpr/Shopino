@@ -32,10 +32,15 @@ const ProductRail = ({ title, description, href, products = [], isLoading, error
               {href ? (
                 <Link
                   to={href}
-                  className="mr-auto flex shrink-0 items-center gap-1 rounded-full bg-white/15 px-3.5 py-1.5 text-xs font-bold text-white backdrop-blur transition-colors hover:bg-white/25 sm:mr-0"
+                  className="group mr-auto flex min-h-11 shrink-0 items-center gap-2 rounded-full bg-white py-1.5 pr-4 pl-1.5 text-[13px] font-bold text-brand-800 shadow-soft transition-all duration-300 hover:bg-accent-500 hover:text-white active:scale-[0.98] sm:mr-0"
                 >
                   مشاهده همه
-                  <TbChevronLeft aria-hidden="true" className="text-sm" />
+                  <span
+                    aria-hidden="true"
+                    className="flex size-8 items-center justify-center rounded-full bg-brand-50 text-brand-700 transition-all duration-300 group-hover:-translate-x-0.5 group-hover:bg-white/25 group-hover:text-white"
+                  >
+                    <TbChevronLeft className="text-base" />
+                  </span>
                 </Link>
               ) : null}
             </div>

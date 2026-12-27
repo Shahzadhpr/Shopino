@@ -5,10 +5,10 @@ import ProductImage from "@/Components/Common/ProductImage";
 import SectionTitle from "@/Components/Common/SectionTitle";
 import { toFa } from "@/lib/format";
 
-// Category link target: home listing filtered by that category.
-export const categoryFilterHref = (category) => `/?category=${encodeURIComponent(category.id)}#products`;
+// Category link target: product listing filtered by that category.
+export const categoryFilterHref = (category) => `/products?category=${encodeURIComponent(category.id)}`;
 
-// Icon tile panel with a label block; horizontally scrollable on mobile.
+// Icon tile panel with a label block; every box is one fixed equal size.
 export const CategoryTiles = ({ categories = [], products = [], activeId }) => {
   const countFor = (category) => products.filter((p) => p.categoryId === category.id).length;
   return (
@@ -31,11 +31,11 @@ export const CategoryTiles = ({ categories = [], products = [], activeId }) => {
               const Icon = CATEGORY_ICONS[category.iconKey];
               const isActive = category.id === activeId;
               return (
-                <li key={category.id} className="shrink-0 md:shrink">
+                <li key={category.id} className="shrink-0 md:min-w-0 md:shrink">
                   <Link
                     to={categoryFilterHref(category)}
                     aria-current={isActive ? "true" : undefined}
-                    className={`group flex h-full min-h-32 w-28 cursor-pointer flex-col items-center justify-center gap-2.5 rounded-3xl border p-4 text-center transition duration-300 hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 active:scale-[0.98] md:w-auto ${
+                    className={`group flex h-40 w-32 shrink-0 cursor-pointer flex-col items-center justify-center gap-2 overflow-hidden rounded-3xl border px-3 py-4 text-center transition duration-300 hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 active:scale-[0.98] md:w-full ${
                       isActive
                         ? "border-brand-700 bg-brand-700 text-white shadow-card"
                         : "border-line bg-surface shadow-soft hover:border-brand-300 hover:shadow-card"
@@ -55,11 +55,17 @@ export const CategoryTiles = ({ categories = [], products = [], activeId }) => {
                     >
                       {Icon ? <Icon aria-hidden="true" /> : null}
                     </span>
-                    <span className={`text-sm font-semibold ${isActive ? "text-white" : "text-ink"}`}>
-                      {category.title}
+                    <span
+                      className={`flex h-11 items-center justify-center text-sm leading-5 font-semibold ${isActive ? "text-white" : "text-ink"}`}
+                    >
+                      <span className="line-clamp-2">{category.title}</span>
                     </span>
-                    <span className={`text-[11px] ${isActive ? "text-brand-50/85" : "text-muted"}`}>
-                      {countFor(category) ? `${toFa(countFor(category))} کالا` : category.tagline}
+                    <span
+                      className={`flex h-4 items-center justify-center text-[11px] ${isActive ? "text-brand-50/85" : "text-muted"}`}
+                    >
+                      <span className="line-clamp-1">
+                        {countFor(category) ? `${toFa(countFor(category))} کالا` : category.tagline}
+                      </span>
                     </span>
                   </Link>
                 </li>
@@ -82,15 +88,15 @@ export const PopularCategories = ({ categories = [], products = [] }) => {
       <SectionTitle
         text="دسته‌بندی‌های پرطرفدار"
         description="پربازدیدترین بخش‌های فروشگاه شاپینو"
-        href="#categories"
-        linkText="همه دسته‌ها"
+        href="/products"
+        linkText="همه محصولات"
       />
       <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {popular.map((category) => (
           <Link
             key={category.id}
             to={categoryFilterHref(category)}
-            className="group block cursor-pointer overflow-hidden rounded-[24px] border border-line bg-surface shadow-soft transition duration-300 hover:-translate-y-1 hover:border-brand-300 hover:shadow-card focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 active:scale-[0.99]"
+            className="group flex h-full cursor-pointer flex-col overflow-hidden rounded-[24px] border border-line bg-surface shadow-soft transition duration-300 hover:-translate-y-1 hover:border-brand-300 hover:shadow-card focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 active:scale-[0.99]"
           >
             <span className="relative block overflow-hidden">
               <ProductImage
@@ -107,9 +113,9 @@ export const PopularCategories = ({ categories = [], products = [] }) => {
                 <TbArrowDown />
               </span>
             </span>
-            <span className="block px-5 py-4 text-center">
-              <span className="block text-base font-bold text-ink">{category.title}</span>
-              <span className="mt-1 block text-xs text-muted">
+            <span className="flex h-24 flex-col items-center justify-center px-5 py-4 text-center">
+              <span className="line-clamp-1 text-base font-bold text-ink">{category.title}</span>
+              <span className="mt-1 line-clamp-2 text-xs leading-5 text-muted">
                 {toFa(countFor(category))} کالا · {category.tagline}
               </span>
             </span>
