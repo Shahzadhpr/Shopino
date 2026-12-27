@@ -44,7 +44,7 @@ const useContactUs = (initialForm={}) => {
         },
         error: (error) => {
           setIsSubmiting(false)
-          return error.response?.data?.message || "ارسال پیام با شکست مواجه شد"
+          return error.message || "ارسال پیام با شکست مواجه شد"
         }
       })
     };

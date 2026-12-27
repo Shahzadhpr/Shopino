@@ -1,35 +1,38 @@
-/* eslint-disable react-refresh/only-export-components */
-import { createBrowserRouter } from "react-router-dom";
+import { Suspense, lazy } from "react";
+import { createBrowserRouter } from "react-router";
 
 import AppLayout from "@/Components/Layouts/AppLayout.jsx";
+import AuthLayout from "@/Components/Layouts/AuthLayout.jsx";
+import Loading from "@/Components/Common/Loading.jsx";
 
-import AboutUSPage from "@/Pages/AboutUS.jsx";
-import BlogPage from "@/Pages/Blog.jsx";
-import CartPage from "@/Pages/Cart.jsx";
-import ContactUSPage from "@/Pages/ContactUS.jsx";
-import HomePage from "@/Pages/HomePage.jsx";
-import ProductPage from "@/Pages/Product.jsx";
-import AuthPage from "@/Pages/Auth";
-import AuthLayout from "@/Components/Layouts/AuthLayout";
+// Lazy pages keep the initial bundle small via route code-splitting.
+const HomePage = lazy(() => import("@/Pages/HomePage.jsx"));
+const AboutUSPage = lazy(() => import("@/Pages/AboutUS.jsx"));
+const BlogPage = lazy(() => import("@/Pages/Blog.jsx"));
+const CartPage = lazy(() => import("@/Pages/Cart.jsx"));
+const ContactUSPage = lazy(() => import("@/Pages/ContactUS.jsx"));
+const ProductPage = lazy(() => import("@/Pages/Product.jsx"));
+const AuthPage = lazy(() => import("@/Pages/Auth.jsx"));
+
+// Wrap a lazy page with the shared loading fallback.
+const withSuspense = (element) => <Suspense fallback={<Loading />}>{element}</Suspense>;
 
 const router = createBrowserRouter([
   {
     path: "/",
     element: <AppLayout />,
     children: [
-      { index: true, element: <HomePage /> },
-      { path: "about-us", element: <AboutUSPage /> },
-      { path: "contact-us", element: <ContactUSPage /> },
-      { path: "cart", element: <CartPage /> },
-      { path: "product/:productID", element: <ProductPage /> },
-      { path: "blog/:blogID", element: <BlogPage /> },
-      
-
+      { index: true, element: withSuspense(<HomePage />) },
+      { path: "about-us", element: withSuspense(<AboutUSPage />) },
+      { path: "contact-us", element: withSuspense(<ContactUSPage />) },
+      { path: "cart", element: withSuspense(<CartPage />) },
+      { path: "product/:productID", element: withSuspense(<ProductPage />) },
+      { path: "blog/:blogID", element: withSuspense(<BlogPage />) },
       {
         path: "auth",
         element: <AuthLayout />,
-        children: [{index: true, element: <AuthPage />}]
-      }
+        children: [{ index: true, element: withSuspense(<AuthPage />) }],
+      },
     ],
   },
 ]);

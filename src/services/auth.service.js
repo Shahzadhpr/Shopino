@@ -1,26 +1,25 @@
-import axios from "axios";
+import http from "./http";
 
+// Request an OTP code for the given phone number.
 export const sendOtp = async (phone) => {
-  const { data } = await axios.post(
-    "https://shopino.iran.liara.run/v1/auth/send",
-    { phone },
-  );
-
+  const { data } = await http.post("/v1/auth/send", { phone });
   return data;
 };
 
-export const verifyOtp = async (phone, otp) => {
-  const { data } = await axios.post(
-    "https://shopino.iran.liara.run/v1/auth/verify",
-    { phone, otp, isSeller: false },
-    {
-      withCredentials: true,
-    },
-  );
-
+// Verify the OTP; the session token arrives as an HttpOnly cookie, never in JS.
+export const verifyOtp = async (phone, otp, isSeller = false) => {
+  const { data } = await http.post("/v1/auth/verify", { phone, otp, isSeller });
   return data;
 };
 
+// Fetch the current user from the session cookie (401 when logged out).
 export const getMe = async () => {
-  // Code
+  const { data } = await http.get("/v1/auth/me");
+  return data?.user ?? data;
+};
+
+// End the session server-side so the cookie is cleared.
+export const logout = async () => {
+  const { data } = await http.post("/v1/auth/logout");
+  return data;
 };

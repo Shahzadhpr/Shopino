@@ -1,20 +1,11 @@
 import { Outlet } from "react-router";
 import Footer from "@/Components/Common/Footer";
 import Header from "@/Components/Common/Header";
-import { Toaster } from "sonner";
 
+// Main storefront shell: header, routed page, footer.
 const AppLayout = () => {
   return (
     <>
-      <Toaster 
-        position="top-right" 
-        richColors
-        toastOptions={
-          {style: {
-            fontFamily: "IRANSansX"
-          }}
-        }
-      />
       <Header />
       <Outlet />
       <Footer />

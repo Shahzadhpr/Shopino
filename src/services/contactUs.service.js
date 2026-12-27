@@ -1,5 +1,7 @@
-import axios from "axios";
+import http from "./http";
 
+// Submit the contact form to the API.
 export const sendContactUsMessage = async (form) => {
-    return axios.post("https://shopino.iran.liara.run/v1/contact-us", form);
-}
+  const { data } = await http.post("/v1/contact-us/", form);
+  return data;
+};
