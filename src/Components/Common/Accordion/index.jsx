@@ -1,14 +1,12 @@
-import React from "react";
 import AccordionItem from "./Item";
 
-const Accordion = ({ options }) => {
-  return (
-    <div className="border rounded-lg  divide-y divide-slate-300 border-slate-300 overflow-hidden w-full mx-auto">
-      {options.map((option) => {
-        return <AccordionItem {...option} key={option.id} />;
-      })}
-    </div>
-  );
-};
+// Reusable accordion fed by [{ id, label, content }] options.
+const Accordion = ({ options = [] }) => (
+  <div className="w-full divide-y divide-sky-100 overflow-hidden rounded-2xl border border-sky-100 bg-white">
+    {options.map((option, index) => (
+      <AccordionItem key={option.id ?? index} {...option} defaultOpen={index === 0} />
+    ))}
+  </div>
+);
 
 export default Accordion;

@@ -1,24 +1,28 @@
-import { useState } from "react";
-import { BiChevronDown, BiChevronLeft } from "react-icons/bi";
+import { useId, useState } from "react";
+import { BiChevronDown } from "react-icons/bi";
 
-const AccordionItem = ({ label, content }) => {
-
-  const [isOpen, setIsOpen] = useState(false)
-
-  const toggle = () => setIsOpen((prev) => !prev)
-
+// Accessible accordion row: a real button toggles a labelled region.
+const AccordionItem = ({ label, content, defaultOpen = false }) => {
+  const [isOpen, setIsOpen] = useState(defaultOpen);
+  const regionId = useId();
   return (
     <div>
-      <div
-        onClick={toggle}
-        className={`flex-between select-none h-12 text-sm px-4 flex-ic duration-300 min-h-20 group cursor-pointer ${isOpen ? "bg-blue-500/15 text-blue-500" : ""}`}
-        tabIndex="1"
+      <button
+        type="button"
+        aria-expanded={isOpen}
+        aria-controls={regionId}
+        onClick={() => setIsOpen((prev) => !prev)}
+        className={`flex min-h-14 w-full items-center justify-between gap-3 px-4 py-3 text-right text-sm font-bold duration-200 ${
+          isOpen ? "bg-sky-50 text-blue-700" : "text-slate-700 hover:bg-sky-50/60"
+        }`}
       >
-        <div className="duration-300 cursor-pointer w-full">{label}</div>
-        <BiChevronLeft className={`${isOpen ? "-rotate-90" : ""} duration-300 text-2xl`}/>
-      </div>
-      <div className={`duration-300 transition-all text-sm text-slate-500 ${isOpen ? "h-full p-5" : "h-01 opacity-0! overflow-hidden! invisible p-0! whitespace-nowrap"}`}>
-        {content}
+        <span>{label}</span>
+        <BiChevronDown aria-hidden="true" className={`shrink-0 text-2xl duration-300 ${isOpen ? "rotate-180" : ""}`} />
+      </button>
+      <div id={regionId} role="region" className={`grid transition-all duration-300 ${isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
+        <div className="overflow-hidden">
+          <p className="px-4 py-4 text-sm leading-7 text-slate-500">{content}</p>
+        </div>
       </div>
     </div>
   );

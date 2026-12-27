@@ -1,91 +1,79 @@
-import React, { useState } from "react";
-import { Link } from "react-router";
+import { useState } from "react";
+import { Link, NavLink } from "react-router";
+import { TbBooks, TbHome, TbInfoCircle, TbMenu2, TbPhoneCall, TbX } from "react-icons/tb";
 import Buttons from "./Fragments/Buttons";
-import {TbBooks, TbHome, TbInfoCircle, TbPhoneCall, TbMenu2, TbX,} from "react-icons/tb";
+import MegaMenu, { MobileCategories } from "./Fragments/MegaMenu";
 
+// Storefront header: brand, nav, API mega menu, account/cart actions.
 const Header = () => {
   const [isOpen, setIsOpen] = useState(false);
-
   const navLinks = [
-    { to: "/", icon: <TbHome />, label: "خانه" },
-    { to: "/articles", icon: <TbBooks />, label: "مقالات" },
-    { to: "/about-us", icon: <TbInfoCircle />, label: "درباره ما" },
-    { to: "/contact-us", icon: <TbPhoneCall />, label: "تماس با ما" },
+    { to: "/", icon: <TbHome aria-hidden="true" />, label: "خانه" },
+    { to: "/blog", icon: <TbBooks aria-hidden="true" />, label: "مقالات" },
+    { to: "/about-us", icon: <TbInfoCircle aria-hidden="true" />, label: "درباره ما" },
+    { to: "/contact-us", icon: <TbPhoneCall aria-hidden="true" />, label: "تماس با ما" },
   ];
 
   return (
-    <header className="fixed top-0 left-0 z-50 bg-white border-b border-slate-200 w-full h-[60px]">
-      <nav className="container h-full mx-auto px-4 flex items-center justify-between">
-        {/* Brand/Logo - mobile */}
-        <Link
-          to="/"
-          className="md:hidden text-slate-800 font-bold text-lg"
-        >
-          شاپینو
+    <header className="fixed top-0 left-0 z-50 h-[60px] w-full border-b border-sky-100 bg-white/95 backdrop-blur">
+      <nav className="container mx-auto flex h-full items-center justify-between px-4" aria-label="ناوبری اصلی">
+        <Link to="/" className="flex items-center gap-2 font-black text-blue-700">
+          <img src="/assets/icon/shopino-icon.svg" alt="" className="size-8" />
+          <span className="text-lg">شاپینو</span>
         </Link>
 
-        {/* Desktop navigation */}
-        <div className="hidden md:flex items-center gap-3 text-slate-800 font-medium">
-          {navLinks.map((link, index) => (
-            <React.Fragment key={link.to}>
+        <div className="hidden items-center gap-4 font-medium text-slate-800 lg:flex">
+          <MegaMenu />
+          {navLinks.map((link) => (
+            <NavLink
+              key={link.to}
+              to={link.to}
+              className={({ isActive }) =>
+                `flex items-center gap-1 transition-colors hover:text-blue-600 ${isActive ? "text-blue-600" : ""}`
+              }
+            >
+              {link.icon}
+              <span>{link.label}</span>
+            </NavLink>
+          ))}
+        </div>
+
+        <div className="hidden lg:block">
+          <Buttons />
+        </div>
+
+        <button
+          type="button"
+          onClick={() => setIsOpen((prev) => !prev)}
+          className="p-2 text-2xl text-slate-800 lg:hidden"
+          aria-expanded={isOpen}
+          aria-label={isOpen ? "بستن منو" : "باز کردن منو"}
+        >
+          {isOpen ? <TbX aria-hidden="true" /> : <TbMenu2 aria-hidden="true" />}
+        </button>
+      </nav>
+
+      {isOpen ? (
+        <div className="absolute top-[60px] left-0 max-h-[calc(100dvh-60px)] w-full overflow-y-auto border-b border-sky-100 bg-white shadow-lg lg:hidden">
+          <div className="flex flex-col gap-1 p-4">
+            {navLinks.map((link) => (
               <Link
+                key={link.to}
                 to={link.to}
-                className="flex items-center gap-1 hover:text-blue-600 transition-colors"
+                onClick={() => setIsOpen(false)}
+                className="flex items-center gap-2 rounded-lg p-3 font-medium text-slate-800 hover:bg-sky-50"
               >
                 {link.icon}
                 <span>{link.label}</span>
               </Link>
-
-              {index < navLinks.length - 1 && (
-                <div className="w-px h-4 bg-black/10" />
-              )}
-            </React.Fragment>
-          ))}
-        </div>
-
-        {/* Desktop buttons */}
-        <div className="hidden md:block">
-          <Buttons />
-        </div>
-
-        {/* Mobile menu button */}
-        <button
-          onClick={() => setIsOpen(!isOpen)}
-          className="md:hidden text-slate-800 text-2xl p-2"
-          aria-label="Toggle menu"
-        >
-          {isOpen ? <TbX /> : <TbMenu2 />}
-        </button>
-      </nav>
-
-      {/* Mobile menu */}
-      <div
-        className={`md:hidden absolute top-[60px] left-0 w-full bg-white border-b border-slate-200 shadow-lg transition-all duration-300 overflow-hidden ${
-          isOpen
-            ? "max-h-[400px] opacity-100"
-            : "max-h-0 opacity-0"
-        }`}
-      >
-        <div className="flex flex-col p-4 gap-2">
-          {navLinks.map((link) => (
-            <Link
-              key={link.to}
-              to={link.to}
-              onClick={() => setIsOpen(false)}
-              className="flex items-center gap-2 text-slate-800 font-medium p-3 rounded-lg hover:bg-slate-100 transition-colors"
-            >
-              {link.icon}
-              <span>{link.label}</span>
-            </Link>
-          ))}
-
-          <div className="border-t border-slate-200 my-2" />
-
-          <div className="flex justify-center">
-            <Buttons />
+            ))}
+            <MobileCategories onNavigate={() => setIsOpen(false)} />
+            <div className="mt-2 flex justify-center border-t border-sky-100 pt-4">
+              <Buttons />
+            </div>
           </div>
         </div>
-      </div>
+      ) : null}
     </header>
   );
 };

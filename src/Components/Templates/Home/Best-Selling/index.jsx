@@ -1,20 +1,11 @@
-import React from "react";
-import SectionTitle from "../../../Common/SectionTitle";
-import ProductCard from "../../../Common/Cards/ProductCard";
+import ProductRail from "../ProductRail";
 
-const BestSelling = () => {
-  return (
-    <section className="container my-[50px]">
-      <SectionTitle text="پرفروش‌ترین ها" />
-      <div className="mt-10 w-full border rounded-2xl grid grid-cols-5 p-4 border-neutral-300 divide-x divide-neutral-200 gap-5">
-        <ProductCard />
-        <ProductCard />
-        <ProductCard />
-        <ProductCard />
-        <ProductCard />
-      </div>
-    </section>
+// Best-rated / most-discussed products rail.
+const BestSelling = ({ products = [], ...rest }) => {
+  const sorted = [...products].sort(
+    (a, b) => b.rating - a.rating || b.commentCount - a.commentCount,
   );
+  return <ProductRail title="پرفروش‌ترین‌ها" description="محصولاتی که مشتریان بیشتر پسندیده‌اند" products={sorted} {...rest} />;
 };
 
 export default BestSelling;

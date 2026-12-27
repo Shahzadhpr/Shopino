@@ -1,20 +1,10 @@
-import React from 'react'
-import SectionTitle from '../../../Common/SectionTitle'
-import ProductCard from '../../../Common/Cards/ProductCard'
+import ProductRail from "../ProductRail";
 
-const OfferProducts = () => {
-  return (
-    <section className='container my-[50px]'>
-        <SectionTitle text="محصولات پرتخفیف"/>
-        <div className="mt-10 w-full border rounded-2xl grid grid-cols-5 p-4 border-neutral-300 divide-x divide-neutral-200 gap-5">
-            <ProductCard />
-            <ProductCard />
-            <ProductCard />
-            <ProductCard />
-            <ProductCard />
-        </div>
-    </section>
-  )
-}
+// Discounted products rail; hidden entirely when nothing is on offer.
+const OfferProducts = ({ products = [], isLoading, ...rest }) => {
+  const offers = products.filter((p) => p.discount > 0);
+  if (!isLoading && !offers.length) return null;
+  return <ProductRail title="محصولات پرتخفیف" description="پیشنهادهای ویژه با تخفیف فعال" products={offers} isLoading={isLoading} {...rest} />;
+};
 
-export default OfferProducts
+export default OfferProducts;
