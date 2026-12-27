@@ -1,17 +1,10 @@
 import clsx from "clsx";
-import React from "react";
 
-const ModalFooter = ({ children, className }) => {
-  return (
-    <div
-      className={clsx(
-        "flex items-center justify-end gap-1.5  p-6 font-normal! border-t border-zinc-200 bg-zinc-50/70 shrink-0",
-        className
-      )}
-    >
-      {children}
-    </div>
-  );
-};
+// Footer strip for modal actions (cancel/confirm row).
+export const ModalFooter = ({ children, className = "" }) => (
+  <div className={clsx("flex shrink-0 items-center justify-end gap-2 border-t border-sky-100 bg-sky-50/60 px-6 py-4", className)}>
+    {children}
+  </div>
+);
 
 export default ModalFooter;

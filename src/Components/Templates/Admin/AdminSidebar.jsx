@@ -1,11 +1,12 @@
 import { Link, useNavigate } from "react-router";
-import { TbLayoutDashboard, TbLogout, TbShieldCheck, TbBuildingStore } from "react-icons/tb";
+import { TbLayoutDashboard, TbLogout, TbPackage, TbShieldCheck, TbBuildingStore } from "react-icons/tb";
 import { useAuthContext } from "@/Context/useAuthContext";
 import NavItem from "@/Components/Templates/Dashboard/common/Sidebar/fragments/NavLinks/item";
 
 // Admin sections; each phase appends its own interactive link here.
 const ADMIN_LINKS = [
   { label: "نمای کلی", href: "/admin", icon: <TbLayoutDashboard />, end: true },
+  { label: "محصولات", href: "/admin/products", icon: <TbPackage /> },
 ];
 
 // Mask the middle of the admin phone so screenshots never leak it.

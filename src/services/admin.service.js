@@ -45,3 +45,9 @@ export const getStatistics = async () => {
   const { data } = await http.get("/v1/admin/statistics");
   return normalizeStatistics(unwrap(data));
 };
+
+// Delete one product (DELETE /v1/products/{id}, admin token required).
+export const deleteProduct = async (id) => {
+  const { data } = await http.delete(`/v1/products/${encodeURIComponent(id)}`);
+  return unwrap(data);
+};
