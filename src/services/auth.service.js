@@ -7,6 +7,18 @@
 // The one sample code accepted by the demo (displayed in the auth UI).
 export const DEMO_OTP_CODE = "1111";
 
+// Ready-made demo accounts shown on the login page (fictional phones).
+// Signing in with one lands on its panel; any other valid phone is a buyer.
+export const DEMO_ACCOUNTS = [
+  { role: "admin", label: "مدیر فروشگاه", name: "مدیر نمونه شاپینو", phone: "09120000001", route: "/admin" },
+  { role: "seller", label: "فروشنده", name: "فروشنده نمونه شاپینو", phone: "09120000002", route: "/seller" },
+  { role: "buyer", label: "خریدار", name: "خریدار نمونه شاپینو", phone: "09120000003", route: "/account" },
+];
+
+// The demo account for a phone, or null for a regular shopper.
+export const demoAccountForPhone = (phone) =>
+  DEMO_ACCOUNTS.find((account) => account.phone === phone) ?? null;
+
 // localStorage key for the demo session (name + phone only, never a token).
 const SESSION_KEY = "shopino-demo-user";
 
@@ -14,14 +26,19 @@ const SESSION_KEY = "shopino-demo-user";
 const delay = () =>
   new Promise((resolve) => setTimeout(resolve, import.meta.env.MODE === "test" ? 0 : 450));
 
-// Build the whitelisted demo user; role is always forced to a normal user.
-const demoUser = ({ name, phone }) => ({
-  id: `demo-${phone}`,
-  name: name?.trim() || "کاربر شاپینو",
-  phone,
-  role: "user",
-  isDemo: true,
-});
+// Build the whitelisted demo user; role comes only from the known demo
+// phones above, never from stored/client-supplied role values.
+const demoUser = ({ name, phone }) => {
+  const account = demoAccountForPhone(phone);
+  return {
+    id: `demo-${phone}`,
+    name: name?.trim() || account?.name || "کاربر شاپینو",
+    phone,
+    role: account?.role ?? "user",
+    route: account?.route ?? "/",
+    isDemo: true,
+  };
+};
 
 // Read and re-validate the stored session; tampered values are dropped.
 const readSession = () => {

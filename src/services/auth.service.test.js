@@ -1,6 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
+  DEMO_ACCOUNTS,
   DEMO_OTP_CODE,
+  demoAccountForPhone,
   extractUser,
   getMe,
   logout,
@@ -50,6 +52,21 @@ describe("demo auth service", () => {
     await expect(getMe()).resolves.toMatchObject({ name: "سارا محمدی", role: "user" });
     await logout();
     await expect(getMe()).resolves.toBeNull();
+  });
+
+  it("maps the ready-made demo accounts to their panels", async () => {
+    expect(DEMO_ACCOUNTS.map((a) => [a.role, a.phone, a.route])).toEqual([
+      ["admin", "09120000001", "/admin"],
+      ["seller", "09120000002", "/seller"],
+      ["buyer", "09120000003", "/account"],
+    ]);
+    for (const account of DEMO_ACCOUNTS) {
+      const user = await verifyOtp(account.phone, DEMO_OTP_CODE);
+      expect(user).toMatchObject({ role: account.role, route: account.route, name: account.name });
+      await expect(getMe()).resolves.toMatchObject({ role: account.role, route: account.route });
+      await logout();
+    }
+    expect(demoAccountForPhone("09123456789")).toBeNull();
   });
 
   it("never trusts a tampered stored role or phone", async () => {

@@ -44,6 +44,16 @@ export const useAuth = (mode = "login") => {
     setErrors((prev) => ({ ...prev, otp: undefined }));
   };
 
+  // One-tap fill of a ready-made demo account (admin/seller/buyer).
+  const fillDemoAccount = (account) => {
+    setPhone(account.phone);
+    if (isRegister) setName(account.name);
+    setOtp("");
+    setAttempts(0);
+    setIsSentOtp(false);
+    setErrors({});
+  };
+
   // Fill the displayed sample code with one tap (demo convenience).
   const fillDemoCode = () => {
     setOtp(authService.DEMO_OTP_CODE);
@@ -107,14 +117,16 @@ export const useAuth = (mode = "login") => {
     }
     const toastId = toast.loading("در حال بررسی کد…");
     try {
-      await authService.verifyOtp(phone, otp, { name: isRegister ? name : "" });
+      const user = await authService.verifyOtp(phone, otp, { name: isRegister ? name : "" });
       await refreshUser();
       toast.success(isRegister ? "ثبت‌نام نمایشی انجام شد" : "با موفقیت وارد شدید", {
         id: toastId,
         description: "به فروشگاه اینترنتی شاپینو خوش آمدید.",
       });
-      // Only same-site paths are honored (open-redirect proof).
-      navigate(safeRedirectPath(searchParams.get("redirect")), { replace: true });
+      // Only same-site paths are honored (open-redirect proof); demo
+      // accounts land on their panel when no redirect was requested.
+      const redirect = searchParams.get("redirect");
+      navigate(redirect ? safeRedirectPath(redirect) : user.route || "/", { replace: true });
     } catch (err) {
       setAttempts((prev) => prev + 1);
       setErrors({ otp: err.message || "کد تایید نادرست است" });
@@ -149,6 +161,7 @@ export const useAuth = (mode = "login") => {
     handlePhoneChange,
     handleOtpChange,
     fillDemoCode,
+    fillDemoAccount,
     handleSubmit,
     changePhone,
     getFormattedTime,

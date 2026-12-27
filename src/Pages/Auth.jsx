@@ -4,7 +4,7 @@ import { TbInfoCircle, TbPhone, TbSparkles, TbUser } from "react-icons/tb";
 import { useAuth } from "@/lib/Hooks/useAuth";
 import { useAuthContext } from "@/Context/useAuthContext";
 import { safeRedirectPath } from "@/lib/safeRedirect";
-import { DEMO_OTP_CODE } from "@/services/auth.service";
+import { DEMO_ACCOUNTS, DEMO_OTP_CODE } from "@/services/auth.service";
 import Loading from "@/Components/Common/Loading.jsx";
 
 // Persian digits without thousand separators, for the sample code chip.
@@ -25,6 +25,7 @@ const Auth = ({ mode = "login" }) => {
     handlePhoneChange,
     handleOtpChange,
     fillDemoCode,
+    fillDemoAccount,
     handleSubmit,
     changePhone,
     getFormattedTime,
@@ -231,6 +232,37 @@ const Auth = ({ mode = "login" }) => {
           می‌پذیرید.
         </p>
       </form>
+
+      {/* Ready-made demo accounts: one tap fills the phone, code is 1111. */}
+      <section aria-label="حساب‌های نمایشی آماده" className="mt-6 rounded-3xl border border-dashed border-brand-200 bg-brand-50/60 p-4">
+        <h2 className="text-center text-sm font-bold text-brand-800">حساب‌های نمایشی آماده</h2>
+        <p className="mt-1 text-center text-xs leading-6 text-muted">
+          روی هر حساب بزنید تا شماره‌اش پر شود؛ بعد «دریافت کد تایید» و کد نمونه{" "}
+          <span dir="ltr" className="font-bold text-brand-700">{DEMO_OTP_CODE}</span> را وارد کنید.
+          شماره‌ها ساختگی‌اند و پیامکی ارسال نمی‌شود.
+        </p>
+        <div className="mt-3 grid gap-2">
+          {DEMO_ACCOUNTS.map((account) => (
+            <button
+              key={account.role}
+              type="button"
+              onClick={() => fillDemoAccount(account)}
+              className="flex min-h-12 items-center justify-between gap-3 rounded-2xl border border-line bg-white px-4 py-2 text-right shadow-soft transition-colors hover:border-brand-300 hover:bg-brand-50"
+              aria-label={`پر کردن حساب نمایشی ${account.label} با شماره ${account.phone}`}
+            >
+              <span>
+                <span className="block text-sm font-bold text-ink">{account.label}</span>
+                <span className="block text-[11px] text-muted">
+                  ورود به پنل <span dir="ltr">{account.route}</span>
+                </span>
+              </span>
+              <span dir="ltr" className="text-sm font-bold tracking-wider text-brand-700">
+                {account.phone}
+              </span>
+            </button>
+          ))}
+        </div>
+      </section>
     </div>
   );
 };
