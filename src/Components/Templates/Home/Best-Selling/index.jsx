@@ -1,11 +1,8 @@
 import ProductRail from "../ProductRail";
 
-// Best-rated / most-discussed products rail.
-const BestSelling = ({ products = [], ...rest }) => {
-  const sorted = [...products].sort(
-    (a, b) => b.rating - a.rating || b.commentCount - a.commentCount,
-  );
-  return <ProductRail title="پرفروش‌ترین‌ها" description="محصولاتی که مشتریان بیشتر پسندیده‌اند" products={sorted} {...rest} />;
-};
+// Best-selling rail, ordered by sample sales count in the service.
+const BestSelling = (props) => (
+  <ProductRail title="پرفروش‌ترین‌ها" description="محصولاتی که مشتریان بیشتر خریده و پسندیده‌اند" href="/?sort=bestselling#products" {...props} />
+);
 
 export default BestSelling;

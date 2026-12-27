@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fdf0f3"/><stop offset="1" stop-color="#f6cdd8"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <circle cx="668" cy="92" r="150" fill="#ffffff" opacity="0.28"/>
+  <circle cx="96" cy="516" r="118" fill="#ffffff" opacity="0.22"/>
+  <circle cx="668" cy="92" r="150" fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="2"/>
+  <g fill="#0b1f2a" opacity="0.14">
+    <circle cx="86" cy="84" r="5"/><circle cx="116" cy="84" r="5"/><circle cx="146" cy="84" r="5"/><circle cx="176" cy="84" r="5"/><circle cx="206" cy="84" r="5"/><circle cx="86" cy="114" r="5"/><circle cx="116" cy="114" r="5"/><circle cx="146" cy="114" r="5"/><circle cx="176" cy="114" r="5"/><circle cx="206" cy="114" r="5"/><circle cx="86" cy="144" r="5"/><circle cx="116" cy="144" r="5"/><circle cx="146" cy="144" r="5"/><circle cx="176" cy="144" r="5"/><circle cx="206" cy="144" r="5"/><circle cx="86" cy="174" r="5"/><circle cx="116" cy="174" r="5"/><circle cx="146" cy="174" r="5"/><circle cx="176" cy="174" r="5"/><circle cx="206" cy="174" r="5"/>
+  </g>
+  <ellipse cx="400" cy="512" rx="215" ry="30" fill="#0b1f2a" opacity="0.13"/>
+  
+    <rect x="308" y="104" width="184" height="272" rx="64" fill="#0b1f2a"/>
+    <rect x="340" y="140" width="120" height="150" rx="44" fill="#ffffff" opacity="0.2"/>
+    <rect x="356" y="318" width="88" height="44" rx="22" fill="#ff6b4a"/>
+    <rect x="282" y="376" width="236" height="62" rx="31" fill="#0b1f2a"/>
+    <path d="M262 356 v64 M538 356 v64" stroke="#0b1f2a" stroke-width="20" stroke-linecap="round"/>
+    <rect x="222" y="338" width="80" height="22" rx="11" fill="#0b1f2a"/>
+    <rect x="498" y="338" width="80" height="22" rx="11" fill="#0b1f2a"/>
+    <rect x="388" y="438" width="24" height="52" fill="#0b1f2a"/>
+    <path d="M400 490 L306 524 M400 490 L494 524 M400 490 V530" stroke="#0b1f2a" stroke-width="15" stroke-linecap="round"/>
+    <circle cx="300" cy="532" r="15" fill="#ff6b4a"/><circle cx="500" cy="532" r="15" fill="#ff6b4a"/><circle cx="400" cy="540" r="15" fill="#ff6b4a"/>
+</svg>

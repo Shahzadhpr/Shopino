@@ -1,26 +1,29 @@
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Autoplay } from "swiper/modules";
-import { BiChevronLeft, BiChevronRight } from "react-icons/bi";
+import { TbChevronLeft, TbChevronRight } from "react-icons/tb";
 import "swiper/css";
 import ProductCard from "@/Components/Common/Cards/ProductCard";
 import SectionTitle from "@/Components/Common/SectionTitle";
 import { ProductRailSkeleton } from "@/Components/Common/Skeleton";
 import useSwiper from "@/lib/Hooks/useSwiper";
 
-// Shared home product rail: Swiper list with skeleton, empty and error states.
-const ProductRail = ({ title, description, products = [], isLoading, error, onRetry, id }) => {
+// Shared home product rail: section header, pill arrows, Swiper card list.
+const ProductRail = ({ title, description, href, products = [], isLoading, error, onRetry, id }) => {
   const { onSwiper, slidePrev, slideNext } = useSwiper();
+  const arrowClass =
+    "flex size-10 items-center justify-center rounded-full border border-line bg-surface text-xl text-brand-700 shadow-soft transition-colors hover:border-brand-300 hover:bg-brand-50";
   return (
-    <section id={id} className="container my-12 scroll-mt-24">
-      <div className="flex items-end justify-between gap-4">
-        <SectionTitle text={title} description={description} />
+    <section id={id} className="container my-14 scroll-mt-36">
+      <div className="flex items-start gap-4">
+        <div className="min-w-0 flex-1">
+          <SectionTitle text={title} description={description} href={href} />
+        </div>
         {products.length > 1 ? (
-          <div className="flex shrink-0 gap-2">
-            <button type="button" aria-label="قبلی" onClick={slidePrev} className="flex size-10 items-center justify-center rounded-full border border-sky-200 bg-white text-xl text-blue-600 hover:bg-sky-50">
-              <BiChevronRight aria-hidden="true" />
+          <div className="mt-1 hidden shrink-0 gap-2 sm:flex">
+            <button type="button" aria-label="قبلی" onClick={slidePrev} className={arrowClass}>
+              <TbChevronRight aria-hidden="true" />
             </button>
-            <button type="button" aria-label="بعدی" onClick={slideNext} className="flex size-10 items-center justify-center rounded-full border border-sky-200 bg-white text-xl text-blue-600 hover:bg-sky-50">
-              <BiChevronLeft aria-hidden="true" />
+            <button type="button" aria-label="بعدی" onClick={slideNext} className={arrowClass}>
+              <TbChevronLeft aria-hidden="true" />
             </button>
           </div>
         ) : null}
@@ -29,22 +32,21 @@ const ProductRail = ({ title, description, products = [], isLoading, error, onRe
         {isLoading ? (
           <ProductRailSkeleton />
         ) : error ? (
-          <div className="rounded-2xl border border-red-100 bg-red-50 p-6 text-center text-sm text-red-600">
+          <div className="rounded-xl border border-accent-200 bg-accent-50 p-6 text-center text-sm text-accent-700">
             <p>دریافت محصولات ناموفق بود.</p>
             {onRetry ? (
-              <button type="button" onClick={onRetry} className="mt-3 rounded-lg bg-blue-600 px-4 py-2 font-bold text-white">
+              <button type="button" onClick={onRetry} className="mt-3 rounded-full bg-brand-600 px-5 py-2 font-bold text-white">
                 تلاش دوباره
               </button>
             ) : null}
           </div>
         ) : products.length ? (
           <Swiper
-            modules={[Autoplay]}
             onSwiper={onSwiper}
             spaceBetween={16}
-            slidesPerView={1.4}
-            breakpoints={{ 576: { slidesPerView: 2.4 }, 768: { slidesPerView: 3.4 }, 992: { slidesPerView: 4.4 }, 1200: { slidesPerView: 5 } }}
-            className="!pb-2"
+            slidesPerView={1.35}
+            breakpoints={{ 576: { slidesPerView: 2.3 }, 768: { slidesPerView: 3.3 }, 992: { slidesPerView: 4.3 }, 1200: { slidesPerView: 5 } }}
+            className="!pb-3"
           >
             {products.map((product) => (
               <SwiperSlide key={product.id} className="!h-auto">
@@ -53,7 +55,7 @@ const ProductRail = ({ title, description, products = [], isLoading, error, onRe
             ))}
           </Swiper>
         ) : (
-          <p className="rounded-2xl border border-sky-100 bg-sky-50/50 p-6 text-center text-sm text-slate-500">
+          <p className="rounded-xl border border-line bg-surface p-6 text-center text-sm text-muted">
             هنوز محصولی در این بخش ثبت نشده است.
           </p>
         )}

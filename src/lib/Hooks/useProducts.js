@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { getProducts } from "@/services/catalog.service";
 
 // Load products for the given query params with loading/error/retry state.
-const useProducts = (params = {}) => {
+const useProducts = (params = {}, { enabled = true } = {}) => {
   const [products, setProducts] = useState([]);
   const [pagination, setPagination] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -11,6 +11,10 @@ const useProducts = (params = {}) => {
   const requestRef = useRef(0);
 
   const reload = useCallback(async () => {
+    if (!enabled) {
+      setIsLoading(false);
+      return;
+    }
     const requestId = ++requestRef.current;
     setIsLoading(true);
     setError(null);
@@ -24,7 +28,7 @@ const useProducts = (params = {}) => {
     } finally {
       if (requestRef.current === requestId) setIsLoading(false);
     }
-  }, [paramsKey]);
+  }, [paramsKey, enabled]);
 
   useEffect(() => {
     reload();
