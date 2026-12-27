@@ -4,7 +4,7 @@ import CreateComment from "./Fragments/CreateComment";
 const Comments = () => {
   return (
     <section className="mt-20! space-y-10">
-      <h3 className="text-2xl text-slate-800">
+      <h3 className="text-2xl text-ink">
         <strong>نظرات</strong>
       </h3>
       <div className="w-full space-y-10">

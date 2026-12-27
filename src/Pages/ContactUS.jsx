@@ -29,19 +29,19 @@ const ContactUSPage = () => {
 
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
         {INFO_CARDS.map(({ icon: Icon, title, text }) => (
-          <div key={title} className="rounded-2xl border border-sky-100 bg-sky-50/50 p-5">
-            <span className="flex size-11 items-center justify-center rounded-xl bg-blue-600 text-xl text-white">
+          <div key={title} className="rounded-2xl border border-brand-100 bg-brand-50/50 p-5">
+            <span className="flex size-11 items-center justify-center rounded-xl bg-brand-600 text-xl text-white">
               <Icon aria-hidden="true" />
             </span>
-            <h3 className="mt-3 font-extrabold text-slate-800">{title}</h3>
-            <p className="mt-1 text-sm leading-6 text-slate-500">{text}</p>
+            <h3 className="mt-3 font-bold text-ink">{title}</h3>
+            <p className="mt-1 text-sm leading-6 text-muted">{text}</p>
           </div>
         ))}
       </div>
 
-      <div className="grid grid-cols-1 items-start gap-8 rounded-3xl border border-sky-100 bg-white p-5 shadow-sm md:p-8 lg:grid-cols-5">
+      <div className="grid grid-cols-1 items-start gap-8 rounded-3xl border border-brand-100 bg-white p-5 shadow-sm md:p-8 lg:grid-cols-5">
         <form onSubmit={submitHandler} noValidate className="space-y-5 lg:col-span-3">
-          <p className="text-sm text-slate-500">
+          <p className="text-sm text-muted">
             برای پاسخ‌گویی بهتر، همه فیلدها را کامل کنید. شماره موبایل فقط برای پاسخ به همین پیام
             استفاده می‌شود.
           </p>
@@ -83,7 +83,7 @@ const ContactUSPage = () => {
           />
 
           <div className="space-y-2">
-            <label htmlFor="contact-message" className="block text-xs font-medium text-slate-500">
+            <label htmlFor="contact-message" className="block text-xs font-medium text-muted">
               متن پیام:
             </label>
             <textarea
@@ -97,7 +97,7 @@ const ContactUSPage = () => {
               className={`min-h-36 w-full rounded-xl border bg-white px-4 py-3 text-sm leading-7 duration-150 focus:ring-4 focus:outline-none ${
                 errors.content
                   ? "border-red-300 focus:ring-red-200/60"
-                  : "border-sky-100 focus:border-sky-300 focus:ring-sky-400/30"
+                  : "border-brand-100 focus:border-brand-200 focus:ring-brand-300/30"
               }`}
               placeholder="مثال: قصد مرجوعی محصول سفارش اخیرم را دارم و نیاز به راهنمایی دارم…"
             />
@@ -107,9 +107,9 @@ const ContactUSPage = () => {
                   {errors.content}
                 </p>
               ) : (
-                <span className="text-slate-400">حداقل ۱۰ کاراکتر بنویسید</span>
+                <span className="text-muted">حداقل ۱۰ کاراکتر بنویسید</span>
               )}
-              <span className="text-slate-400">
+              <span className="text-muted">
                 {form.content.length.toLocaleString("fa-IR")} / {(1000).toLocaleString("fa-IR")}
               </span>
             </div>
@@ -137,13 +137,13 @@ const ContactUSPage = () => {
           ) : null}
 
           <div className="flex flex-wrap items-center justify-end gap-3 text-sm">
-            <Link to="/" className="px-3 py-2 font-medium text-slate-500 hover:text-blue-600">
+            <Link to="/" className="px-3 py-2 font-medium text-muted hover:text-brand-600">
               بازگشت به خانه
             </Link>
             <button
               type="submit"
               disabled={isSubmitting || cooldownLeft > 0}
-              className="flex min-w-36 items-center justify-center gap-2 rounded-xl bg-linear-to-t from-blue-600 to-sky-500 px-5 py-3 font-bold text-white duration-150 hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+              className="flex min-w-36 items-center justify-center gap-2 rounded-xl bg-linear-to-t from-brand-600 to-brand-400 px-5 py-3 font-bold text-white duration-150 hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {isSubmitting ? (
                 <>
@@ -177,7 +177,7 @@ const ContactUSPage = () => {
           text="مراجعه حضوری"
           description="می‌توانید حضوری به فروشگاه شاپینو در تهران، خیابان ولیعصر، پلاک ۱۲۳ مراجعه کنید. روی نقشه، موقعیت فروشگاه و فاصله‌تان تا آن را ببینید."
         />
-        <Suspense fallback={<div className="h-72 animate-pulse rounded-2xl bg-sky-100" role="status" aria-label="در حال بارگذاری نقشه" />}>
+        <Suspense fallback={<div className="h-72 animate-pulse rounded-2xl bg-brand-100" role="status" aria-label="در حال بارگذاری نقشه" />}>
           <StoreMap />
         </Suspense>
       </section>

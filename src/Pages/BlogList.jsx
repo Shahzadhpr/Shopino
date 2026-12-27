@@ -31,8 +31,8 @@ const BlogListPage = () => {
               aria-pressed={category === item}
               className={`rounded-full px-4 py-2 text-sm font-bold duration-150 ${
                 category === item
-                  ? "bg-blue-600 text-white shadow-md shadow-sky-200"
-                  : "border border-sky-100 bg-white text-slate-600 hover:border-sky-300 hover:text-blue-700"
+                  ? "bg-brand-600 text-white shadow-md shadow-brand-200"
+                  : "border border-brand-100 bg-white text-ink-soft hover:border-brand-200 hover:text-brand-700"
               }`}
             >
               {item}
@@ -41,13 +41,13 @@ const BlogListPage = () => {
         </div>
         <label className="relative block w-full max-w-sm">
           <span className="sr-only">جستجو در مقالات</span>
-          <TbSearch aria-hidden="true" className="absolute top-1/2 right-3 -translate-y-1/2 text-lg text-slate-400" />
+          <TbSearch aria-hidden="true" className="absolute top-1/2 right-3 -translate-y-1/2 text-lg text-muted" />
           <input
             type="search"
             value={search}
             onChange={(event) => setSearch(event.target.value)}
             placeholder="جستجو در مقالات…"
-            className="h-11 w-full rounded-xl border border-sky-100 bg-white pr-10 pl-4 text-sm duration-150 focus:border-sky-300 focus:ring-4 focus:ring-sky-400/30 focus:outline-none"
+            className="h-11 w-full rounded-xl border border-brand-100 bg-white pr-10 pl-4 text-sm duration-150 focus:border-brand-200 focus:ring-4 focus:ring-brand-300/30 focus:outline-none"
           />
         </label>
       </div>
@@ -64,24 +64,24 @@ const BlogListPage = () => {
           <button
             type="button"
             onClick={retry}
-            className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-blue-700"
+            className="inline-flex items-center gap-2 rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-brand-700"
           >
             <TbRefresh aria-hidden="true" />
             تلاش دوباره
           </button>
         </div>
       ) : articles.length === 0 ? (
-        <div className="space-y-3 rounded-3xl border border-sky-100 bg-sky-50/50 p-10 text-center">
-          <TbSearchOff aria-hidden="true" className="mx-auto text-5xl text-sky-400" />
-          <p className="font-extrabold text-slate-700">مقاله‌ای با این جستجو پیدا نشد</p>
-          <p className="text-sm text-slate-500">عبارت دیگری امتحان کنید یا دسته‌بندی را روی «همه» بگذارید.</p>
+        <div className="space-y-3 rounded-3xl border border-brand-100 bg-brand-50/50 p-10 text-center">
+          <TbSearchOff aria-hidden="true" className="mx-auto text-5xl text-brand-300" />
+          <p className="font-bold text-ink-soft">مقاله‌ای با این جستجو پیدا نشد</p>
+          <p className="text-sm text-muted">عبارت دیگری امتحان کنید یا دسته‌بندی را روی «همه» بگذارید.</p>
           <button
             type="button"
             onClick={() => {
               setSearch("");
               setCategory("همه");
             }}
-            className="rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-blue-700"
+            className="rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-brand-700"
           >
             نمایش همه مقالات
           </button>

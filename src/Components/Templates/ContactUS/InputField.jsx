@@ -18,7 +18,7 @@ const InputField = ({
   const errorId = `${id}-error`;
   return (
     <div className="w-full space-y-2">
-      <label htmlFor={id} className="block text-xs font-medium text-slate-500 select-none">
+      <label htmlFor={id} className="block text-xs font-medium text-muted select-none">
         {label}:
       </label>
       <input
@@ -37,7 +37,7 @@ const InputField = ({
         className={`h-11 w-full rounded-xl border bg-white px-4 text-sm duration-150 focus:ring-4 focus:outline-none ${
           error
             ? "border-red-300 focus:ring-red-200/60"
-            : "border-sky-100 focus:border-sky-300 focus:ring-sky-400/30"
+            : "border-brand-100 focus:border-brand-200 focus:ring-brand-300/30"
         }`}
       />
       {error ? (

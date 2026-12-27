@@ -19,11 +19,11 @@ const BlogPage = () => {
   if (status === "error") {
     return (
       <main className="container mt-24 mb-14 space-y-4 text-center">
-        <p className="font-extrabold text-red-700">بارگذاری مقاله با مشکل مواجه شد.</p>
+        <p className="font-bold text-red-700">بارگذاری مقاله با مشکل مواجه شد.</p>
         <button
           type="button"
           onClick={retry}
-          className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-blue-700"
+          className="inline-flex items-center gap-2 rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-brand-700"
         >
           <TbRefresh aria-hidden="true" />
           تلاش دوباره
@@ -36,11 +36,11 @@ const BlogPage = () => {
   if (!post) {
     return (
       <main className="container mt-24 mb-14 space-y-4 text-center">
-        <h1 className="text-2xl font-black text-slate-800">این مقاله پیدا نشد</h1>
-        <p className="text-sm text-slate-500">شاید نشانی را اشتباه وارد کرده‌اید یا مقاله حذف شده است.</p>
+        <h1 className="text-2xl font-bold text-ink">این مقاله پیدا نشد</h1>
+        <p className="text-sm text-muted">شاید نشانی را اشتباه وارد کرده‌اید یا مقاله حذف شده است.</p>
         <Link
           to="/blog"
-          className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-blue-700"
+          className="inline-flex items-center gap-2 rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-brand-700"
         >
           <TbArrowRight aria-hidden="true" />
           بازگشت به مجله شاپینو
@@ -66,7 +66,7 @@ const BlogPage = () => {
 
   return (
     <main id="blog-page" className="container mt-24 mb-14 space-y-8 ">
-      <Link to="/blog" className="inline-flex items-center gap-2 text-sm font-bold text-blue-600 hover:underline">
+      <Link to="/blog" className="inline-flex items-center gap-2 text-sm font-bold text-brand-600 hover:underline">
         <TbArrowRight aria-hidden="true" />
         بازگشت به مجله شاپینو
       </Link>
@@ -74,13 +74,13 @@ const BlogPage = () => {
       <article className="mx-auto max-w-4xl space-y-6">
         <BlogBanner imageSrc={post.image} alt={post.imageAlt || post.title} />
         <div className="space-y-4">
-          <span className="inline-block rounded-full bg-sky-50 px-3 py-1 text-xs font-bold text-blue-700">
+          <span className="inline-block rounded-full bg-brand-50 px-3 py-1 text-xs font-bold text-brand-700">
             {post.category}
           </span>
           <Title text={post.title} />
-          <p className="text-sm leading-7 text-slate-500">{post.excerpt}</p>
-          <div className="flex flex-wrap items-center gap-4 border-y border-sky-100 py-3 text-xs text-slate-500">
-            <span className="font-bold text-slate-700">{post.author}</span>
+          <p className="text-sm leading-7 text-muted">{post.excerpt}</p>
+          <div className="flex flex-wrap items-center gap-4 border-y border-brand-100 py-3 text-xs text-muted">
+            <span className="font-bold text-ink-soft">{post.author}</span>
             <span className="flex items-center gap-1">
               <TbCalendar aria-hidden="true" />
               {post.date}
@@ -92,7 +92,7 @@ const BlogPage = () => {
             <button
               type="button"
               onClick={sharePost}
-              className="mr-auto flex items-center gap-2 rounded-xl border border-sky-100 px-3 py-2 font-bold text-blue-700 duration-150 hover:bg-sky-50"
+              className="mr-auto flex items-center gap-2 rounded-xl border border-brand-100 px-3 py-2 font-bold text-brand-700 duration-150 hover:bg-brand-50"
             >
               <TbShare aria-hidden="true" />
               اشتراک‌گذاری
@@ -104,9 +104,9 @@ const BlogPage = () => {
 
         {post.tags?.length ? (
           <div className="flex flex-wrap items-center gap-2 pt-2">
-            <TbTag aria-hidden="true" className="text-slate-400" />
+            <TbTag aria-hidden="true" className="text-muted" />
             {post.tags.map((tag) => (
-              <span key={tag} className="rounded-full bg-sky-50 px-3 py-1 text-xs font-medium text-slate-600">
+              <span key={tag} className="rounded-full bg-brand-50 px-3 py-1 text-xs font-medium text-ink-soft">
                 {tag}
               </span>
             ))}
