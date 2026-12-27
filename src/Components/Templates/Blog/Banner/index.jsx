@@ -1,21 +1,9 @@
-import React from "react";
-import Author from "./Author";
-
-const BlogBanner = ({ imageSrc, alt, author }) => {
-  return (
-    <div className="h-[485px] relative w-full">
-      <img className="w-full rounded-md h-full" src={imageSrc} alt={alt} />
-
-      {/* overlay */}
-      <div className="absolute size-full bg-linear-to-t from-black/70 to-black/20 top-0 right-0 h-full bottom-0" />
-
-      <Author
-        name="امین سعیدی"
-        id="@this_peyman"
-        src="/assets/static/peyman-ahmadi.jpg"
-      />
-    </div>
-  );
-};
+// Article hero image with a soft blue overlay.
+const BlogBanner = ({ imageSrc, alt }) => (
+  <div className="relative h-64 w-full overflow-hidden rounded-3xl sm:h-80 lg:h-96">
+    <img src={imageSrc} alt={alt} className="size-full object-cover" />
+    <div className="absolute inset-0 bg-linear-to-t from-blue-950/50 via-transparent to-transparent" aria-hidden="true" />
+  </div>
+);
 
 export default BlogBanner;

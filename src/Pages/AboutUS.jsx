@@ -1,47 +1,135 @@
+import { Suspense, lazy } from "react";
 import { Link } from "react-router";
-import { FaExternalLinkAlt } from "react-icons/fa";
-import React from "react";
-
-import { LOREM_TEXT } from "@/lib/constants.js";
+import {
+  TbArrowLeft,
+  TbHeadset,
+  TbShieldCheck,
+  TbShoppingBag,
+  TbTruckDelivery,
+  TbUsers,
+} from "react-icons/tb";
 
 import SectionTitle from "@/Components/Common/SectionTitle";
 import Accordion from "@/Components/Common/Accordion";
 import aboutUsData from "@/Components/Templates/AboutUS/settings/data";
 
+// Leaflet stays in its own lazy chunk, shared with checkout/contact.
+const StoreMap = lazy(() => import("@/Components/Common/StoreMap"));
 
-const AboutUSPage = () => {
-  return (
-    <main id="about-us" className="container my-[103px]">
-      <SectionTitle text="ما کی هستیم؟" description={LOREM_TEXT} />
-      <div className="w-full mt-10 gap-10 grid grid-cols-1 md:grid-cols-2">
-        <Accordion options={aboutUsData} />
-        <div className="flex items-center">
-          <img src="/assets/static/about-us.png" />
+const VALUES = [
+  {
+    icon: TbUsers,
+    title: "چندفروشنده و شفاف",
+    text: "قیمت، موجودی و فروشنده هر محصول را شفاف کنار هم می‌بینید و خودتان انتخاب می‌کنید.",
+  },
+  {
+    icon: TbShieldCheck,
+    title: "خرید امن",
+    text: "پرداخت از درگاه امن بانکی انجام می‌شود و اطلاعات کارت شما نزد ما ذخیره نمی‌شود.",
+  },
+  {
+    icon: TbTruckDelivery,
+    title: "ارسال سراسری",
+    text: "سفارش‌ها در سراسر کشور تحویل داده می‌شوند و ارسال سفارش‌های بالای ۵۰۰ هزار تومان رایگان است.",
+  },
+  {
+    icon: TbHeadset,
+    title: "پشتیبانی همیشگی",
+    text: "تیم پشتیبانی شاپینو ۲۴ ساعته پاسخ‌گوی سؤال‌ها و پیگیری سفارش‌های شماست.",
+  },
+];
+
+// About page: brand story, values, FAQ accordion, and store map.
+const AboutUSPage = () => (
+  <main id="about-us" className="container mt-24 mb-14 space-y-14 ">
+    <section className="grid grid-cols-1 items-center gap-8 overflow-hidden rounded-3xl bg-linear-to-l from-blue-700 via-blue-600 to-sky-500 p-6 text-white shadow-lg shadow-sky-200 md:p-10 lg:grid-cols-2">
+      <div className="space-y-4">
+        <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-xs font-bold">
+          <TbShoppingBag aria-hidden="true" />
+          فروشگاه اینترنتی شاپینو
+        </span>
+        <h1 className="text-3xl leading-snug font-black md:text-4xl">
+          خریدی شفاف، از چند فروشنده، در یک فروشگاه
+        </h1>
+        <p className="max-w-xl text-sm leading-8 text-sky-50">
+          شاپینو بستری است که فروشنده‌های مختلف محصولاتشان را در آن عرضه می‌کنند تا شما بدون
+          گشتن میان چند سایت، قیمت‌ها و موجودی‌ها را مقایسه کنید، نظر خریداران را بخوانید و با
+          خیال راحت سفارش بدهید.
+        </p>
+        <div className="flex flex-wrap gap-3 pt-1">
+          <Link
+            to="/"
+            className="flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-extrabold text-blue-700 duration-150 hover:bg-sky-50"
+          >
+            شروع خرید
+            <TbArrowLeft aria-hidden="true" />
+          </Link>
+          <Link
+            to="/blog"
+            className="rounded-xl border border-white/40 px-5 py-3 text-sm font-bold text-white duration-150 hover:bg-white/10"
+          >
+            خواندن مقالات
+          </Link>
         </div>
       </div>
-      <div className="my-14">
-        <SectionTitle text="پاسخ خود را پیدا نکردید؟" />
-        <p>
-          شما می‌توانید
-          <Link
-            className="inline-block px-1 font-bold underline text-blue-500"
-            to="/contact-us"
-          >
-            از طریق این صفحه
-          </Link>
-          با ما تماس بگیرید و سوال خود را از تیم فنی شاپینو بپرسید !
-        </p>
+      <img
+        src="/assets/static/about-us.png"
+        alt="تیم شاپینو در کنار مشتریان"
+        loading="lazy"
+        className="mx-auto w-full max-w-md object-contain drop-shadow-xl"
+      />
+    </section>
 
-        <Link
-          to={"/contact-us"}
-          className="flex-ic text-sm mt-4 max-w-max gap-2 px-4 py-2.5 rounded-md bg-blue-500 text-white"
-        >
-          <FaExternalLinkAlt />
-          <span>تماس با ما</span>
-        </Link>
+    <section className="space-y-6">
+      <SectionTitle text="چرا شاپینو؟" description="چهار چیزی که تجربه خرید در شاپینو را متفاوت می‌کند." />
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {VALUES.map(({ icon: Icon, title, text }) => (
+          <article
+            key={title}
+            className="rounded-2xl border border-sky-100 bg-white p-5 shadow-sm duration-200 hover:-translate-y-1 hover:shadow-md hover:shadow-sky-100"
+          >
+            <span className="flex size-12 items-center justify-center rounded-2xl bg-sky-50 text-2xl text-blue-600">
+              <Icon aria-hidden="true" />
+            </span>
+            <h3 className="mt-4 font-extrabold text-slate-800">{title}</h3>
+            <p className="mt-2 text-sm leading-7 text-slate-500">{text}</p>
+          </article>
+        ))}
       </div>
-    </main>
-  );
-};
+    </section>
+
+    <section className="grid grid-cols-1 items-start gap-8 lg:grid-cols-2">
+      <div className="space-y-6">
+        <SectionTitle
+          text="پرسش‌های پرتکرار"
+          description="پاسخ بیشتر سؤال‌های شما درباره خرید، ارسال، مرجوعی و فروشندگی اینجاست."
+        />
+        <Accordion options={aboutUsData} />
+        <div className="rounded-2xl border border-sky-100 bg-sky-50/60 p-5">
+          <h3 className="font-extrabold text-slate-800">پاسخ‌تان را پیدا نکردید؟</h3>
+          <p className="mt-1 text-sm leading-7 text-slate-500">
+            از صفحه تماس با ما پیام بفرستید؛ تیم پشتیبانی در اسرع وقت پاسخ می‌دهد.
+          </p>
+          <Link
+            to="/contact-us"
+            className="mt-3 inline-flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-bold text-white duration-150 hover:bg-blue-700"
+          >
+            تماس با ما
+            <TbArrowLeft aria-hidden="true" />
+          </Link>
+        </div>
+      </div>
+      <div className="space-y-4">
+        <SectionTitle
+          text="فروشگاه ما کجاست؟"
+          description="تهران، خیابان ولیعصر، پلاک ۱۲۳ — روی نقشه موقعیت فروشگاه و فاصله‌تان تا آن را ببینید."
+        />
+        <Suspense fallback={<div className="h-72 animate-pulse rounded-2xl bg-sky-100" role="status" aria-label="در حال بارگذاری نقشه" />}>
+          <StoreMap />
+        </Suspense>
+      </div>
+    </section>
+  </main>
+);
 
 export default AboutUSPage;

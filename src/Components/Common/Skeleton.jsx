@@ -57,3 +57,24 @@ export const CommentSkeleton = () => (
     <div className="h-4 w-3/5 rounded bg-sky-50" />
   </div>
 );
+
+// Article card placeholder while the blog list loads.
+export const BlogCardSkeleton = () => (
+  <div className="animate-pulse space-y-3 overflow-hidden rounded-2xl border border-sky-100 bg-white" aria-hidden="true">
+    <div className="h-44 bg-sky-100" />
+    <div className="space-y-3 p-5">
+      <div className="h-4 w-4/5 rounded bg-sky-100" />
+      <div className="h-4 w-full rounded bg-sky-50" />
+      <div className="h-4 w-3/5 rounded bg-sky-50" />
+    </div>
+  </div>
+);
+
+// Blog detail placeholder: banner, title, and body lines.
+export const BlogPageSkeleton = () => (
+  <main className="container mt-24 mb-14 space-y-6" role="status" aria-label="در حال بارگذاری مقاله">
+    <div className="h-72 animate-pulse rounded-3xl bg-sky-100" />
+    <div className="h-8 w-2/3 animate-pulse rounded bg-sky-100" />
+    <BlockSkeleton className="h-64" />
+  </main>
+);

@@ -1,9 +1,10 @@
-const Content = ({ text }) => {
-  return (
-    <div className="tracking-wide leading-7 text-slate-800 text-justify">
-      {text || "درحال بارگذاری..."}
-    </div>
-  );
-};
+// Article body: plain-text paragraphs only, never injected HTML.
+const Content = ({ paragraphs = [] }) => (
+  <div className="space-y-5 text-justify text-[15px] leading-8 text-slate-700">
+    {paragraphs.map((paragraph, index) => (
+      <p key={index}>{paragraph}</p>
+    ))}
+  </div>
+);
 
 export default Content;

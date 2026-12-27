@@ -1,36 +1,50 @@
+import { useId } from "react";
+
+// Labelled contact input with field-level Persian error text.
 const InputField = ({
   label,
   onChange,
-  fullWidth,
   placeholder,
   value,
   name,
   type = "text",
+  error,
+  autoComplete,
+  inputMode,
+  maxLength,
+  dir,
 }) => {
-  const cardClassName = "*:block w-full space-y-2.5 ".concat(
-    fullWidth ? "col-span-2" : null,
-  );
-  const uniqueID = crypto.randomUUID();
-
+  const id = useId();
+  const errorId = `${id}-error`;
   return (
-    <div className={cardClassName}>
-      <label
-        htmlFor={uniqueID}
-        className="text-xs select-none text-neutral-500"
-      >
+    <div className="w-full space-y-2">
+      <label htmlFor={id} className="block text-xs font-medium text-slate-500 select-none">
         {label}:
       </label>
       <input
-        value={value}
-        type={type}
-        placeholder={
-          placeholder ? placeholder : "لطفا این فیلد را تکمیل بفرمایید."
-        }
-        id={uniqueID}
-        onChange={onChange}
+        id={id}
         name={name}
-        className="contact-input-field"
+        type={type}
+        value={value}
+        onChange={onChange}
+        placeholder={placeholder || "لطفاً این فیلد را تکمیل کنید"}
+        autoComplete={autoComplete}
+        inputMode={inputMode}
+        maxLength={maxLength}
+        dir={dir}
+        aria-invalid={Boolean(error)}
+        aria-describedby={error ? errorId : undefined}
+        className={`h-11 w-full rounded-xl border bg-white px-4 text-sm duration-150 focus:ring-4 focus:outline-none ${
+          error
+            ? "border-red-300 focus:ring-red-200/60"
+            : "border-sky-100 focus:border-sky-300 focus:ring-sky-400/30"
+        }`}
       />
+      {error ? (
+        <p id={errorId} role="alert" className="text-xs text-red-600">
+          {error}
+        </p>
+      ) : null}
     </div>
   );
 };

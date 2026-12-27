@@ -10,6 +10,7 @@ import RouteProtection from "@/Components/Common/RouteProtection.jsx";
 const HomePage = lazy(() => import("@/Pages/HomePage.jsx"));
 const AboutUSPage = lazy(() => import("@/Pages/AboutUS.jsx"));
 const BlogPage = lazy(() => import("@/Pages/Blog.jsx"));
+const BlogListPage = lazy(() => import("@/Pages/BlogList.jsx"));
 const CartPage = lazy(() => import("@/Pages/Cart.jsx"));
 const ContactUSPage = lazy(() => import("@/Pages/ContactUS.jsx"));
 const ProductPage = lazy(() => import("@/Pages/Product.jsx"));
@@ -31,6 +32,7 @@ const router = createBrowserRouter([
       { path: "contact-us", element: withSuspense(<ContactUSPage />) },
       { path: "cart", element: withSuspense(<CartPage />) },
       { path: "product/:productID", element: withSuspense(<ProductPage />) },
+      { path: "blog", element: withSuspense(<BlogListPage />) },
       { path: "blog/:blogID", element: withSuspense(<BlogPage />) },
       {
         // Admin area requires an admin session; guests go to login.
