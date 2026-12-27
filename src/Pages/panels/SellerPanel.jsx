@@ -59,6 +59,7 @@ import {
   inputCls,
 } from "@/Components/Templates/Panels/ui";
 import { OrderItems, OrderStatusBadge, faDate } from "@/Components/Templates/Panels/OrderBits";
+import { maskPhone, saveSellerApplication } from "@/services/sellerApplicationStore";
 
 // The demo shop presented in the seller panel.
 const shop = PANEL_SELLERS.find((seller) => seller.id === DEMO_SELLER_ID);
@@ -487,18 +488,58 @@ export const SellerWallet = () => {
 // Seller onboarding page: benefits, steps and a validated demo form.
 export const SellerRegister = () => {
   const navigate = useNavigate();
-  const [values, setValues] = useState({ shopName: "", owner: "", phone: "", city: "", category: "", accepted: false });
+  const [values, setValues] = useState({ shopName: "", owner: "", phone: "", city: "", category: "", sellerType: "", email: "", address: "", description: "", documents: {}, accepted: false });
   const [errors, setErrors] = useState({});
   const [done, setDone] = useState(false);
   const set = (key) => (event) =>
     setValues((prev) => ({ ...prev, [key]: event.target.type === "checkbox" ? event.target.checked : event.target.value }));
+  const setDocument = (key) => (event) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    if (!/^(image\/|application\/pdf)/.test(file.type) || file.size > 5 * 1024 * 1024) {
+      setErrors((prev) => ({ ...prev, [key]: "فقط تصویر یا PDF تا ۵ مگابایت" }));
+      event.target.value = "";
+      return;
+    }
+    setErrors((prev) => ({ ...prev, [key]: undefined }));
+    // Keep only the file name: the demo never uploads or stores contents.
+    setValues((prev) => ({ ...prev, documents: { ...prev.documents, [key]: sanitizePlainText(file.name, 80) } }));
+  };
   const submit = (event) => {
     event.preventDefault();
     const found = validateSellerRegistration(values);
     setErrors(found);
     if (Object.keys(found).length) return;
+    const doc = (key, title) => ({
+      title,
+      status: values.documents[key] ? "pending" : "missing",
+      note: values.documents[key] ? `فایل «${values.documents[key]}» ارسال شد` : "آپلود نشده — از متقاضی خواسته شود",
+    });
+    saveSellerApplication({
+      id: `seller-app-${Date.now()}`,
+      requestId: `REQ-${Date.now().toString().slice(-6)}`,
+      name: sanitizePlainText(values.shopName),
+      owner: sanitizePlainText(values.owner),
+      city: sanitizePlainText(values.city),
+      focus: sanitizePlainText(values.category),
+      sellerType: values.sellerType,
+      email: sanitizePlainText(values.email),
+      address: sanitizePlainText(values.address, 200),
+      description: sanitizePlainText(values.description, 600),
+      phoneMasked: maskPhone(normalizeDigits(values.phone)),
+      rating: 0, salesCount: 0, commission: 10, walletBalance: 0, pendingPayout: 0,
+      joinedAt: new Date().toISOString().slice(0, 10),
+      status: "pending",
+      documents: values.documents.enamad && values.documents.iban ? "کامل" : "در انتظار بررسی",
+      documentsList: [
+        doc("nationalCard", "کارت ملی / شناسه‌ی ملی"),
+        doc("businessLicense", "جواز کسب"),
+        doc("enamad", "نماد اعتماد الکترونیکی (اینماد)"),
+        doc("iban", "شبای بانکی"),
+      ],
+    });
     setDone(true);
-    toast.success("درخواست فروشندگی نمایشی ثبت شد");
+    toast.success("درخواست فروشندگی ثبت شد و برای بررسی ادمین ارسال شد");
   };
   const benefits = [
     { icon: TbBuildingStore, title: "فروشگاه خودت در بازارگاه", text: "مثل دیجی‌کالا و باسلام، کالایت کنار فروشنده‌های دیگر دیده می‌شود و خریدار بهترین پیشنهاد را انتخاب می‌کند." },
@@ -550,7 +591,7 @@ export const SellerRegister = () => {
                 </span>
                 <h2 className="mt-4 text-xl font-bold text-ink">درخواست «{sanitizePlainText(values.shopName)}» ثبت شد</h2>
                 <p className="mx-auto mt-2 max-w-md leading-8 text-muted">
-                  این نسخه نمایشی است و چیزی به سرور ارسال نشد. در نسخه‌ی واقعی، ادمین مدارک را بررسی و فروشگاه را از پنل مدیریت تایید می‌کند.
+                  درخواستت همین حالا در بخش «فروشندگان» پنل ادمین با مشخصات و مدارک ارسالی قابل بررسی است؛ ادمین آن را باز می‌کند و تایید یا رد می‌کند.
                 </p>
                 <div className="mt-6 flex flex-wrap justify-center gap-2">
                   <button type="button" onClick={() => navigate("/seller")} className={btnPrimary}>دیدن پنل فروشنده</button>
@@ -583,6 +624,37 @@ export const SellerRegister = () => {
                       <option value="سایر">سایر</option>
                     </select>
                   </Field>
+                  <Field label="نوع فروشنده" error={errors.sellerType}>
+                    <select className={inputCls} value={values.sellerType} onChange={set("sellerType")}>
+                      <option value="">انتخاب کنید…</option>
+                      <option>شخص حقیقی</option>
+                      <option>شخص حقوقی</option>
+                    </select>
+                  </Field>
+                  <Field label="ایمیل" error={errors.email}>
+                    <input className={inputCls} type="email" dir="ltr" value={values.email} onChange={set("email")} placeholder="shop@example.ir" autoComplete="off" />
+                  </Field>
+                  <Field label="نشانی کامل فروشگاه" error={errors.address} className="sm:col-span-2">
+                    <input className={inputCls} value={values.address} onChange={set("address")} placeholder="شهر، خیابان، پلاک و واحد" autoComplete="off" />
+                  </Field>
+                  <Field label="درباره‌ی فروشگاه شما" error={errors.description} className="sm:col-span-2">
+                    <textarea className={inputCls} rows={3} value={values.description} onChange={set("description")} placeholder="چه کالاهایی می‌فروشید، سابقه و شرایط ارسال‌تان چیست؟ این متن را ادمین هنگام بررسی می‌خواند." />
+                  </Field>
+                  <fieldset className="grid gap-4 rounded-3xl border border-line p-4 sm:col-span-2 sm:grid-cols-2">
+                    <legend className="px-2 text-sm font-extrabold text-ink">مدارک فروشندگی (تصویر یا PDF، حداکثر ۵ مگابایت)</legend>
+                    {[
+                      ["nationalCard", "کارت ملی / شناسه‌ی ملی *"],
+                      ["businessLicense", "جواز کسب *"],
+                      ["enamad", "نماد اعتماد (اینماد)"],
+                      ["iban", "شبای بانکی"],
+                    ].map(([key, label]) => (
+                      <Field key={key} label={label} error={errors[key]}>
+                        <input className={inputCls} type="file" accept="image/*,application/pdf" onChange={setDocument(key)} />
+                        {values.documents[key] ? <span className="mt-1 block text-xs font-semibold text-brand-700">ارسال شد: {values.documents[key]}</span> : null}
+                      </Field>
+                    ))}
+                    <p className="text-xs leading-6 text-muted sm:col-span-2">در این نسخه‌ی نمایشی فایل‌ها جایی آپلود نمی‌شوند و فقط نام‌شان در پرونده‌ی بررسی ادمین ثبت می‌شود؛ اطلاعات واقعی وارد نکنید.</p>
+                  </fieldset>
                   <label className="flex items-start gap-2.5 text-sm text-ink-soft sm:col-span-2">
                     <input type="checkbox" checked={values.accepted} onChange={set("accepted")} className="mt-1 size-4 shrink-0 accent-teal-700" />
                     <span>قوانین فروشندگان شاپینو (کیفیت کالا، ارسال به‌موقع و کمیسیون بازارگاه) را می‌پذیرم.</span>

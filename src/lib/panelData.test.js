@@ -68,7 +68,7 @@ describe("panel form validation", () => {
   });
 
   it("validates seller registration incl. Persian-digit phone", () => {
-    const ok = { shopName: "کتاب‌لند", owner: "مهرنوش کتابی", phone: "۰۹۱۲۳۴۵۶۷۸۹", city: "تهران", category: "کتاب", accepted: true };
+    const ok = { shopName: "کتاب‌لند", owner: "مهرنوش کتابی", phone: "۰۹۱۲۳۴۵۶۷۸۹", city: "تهران", category: "کتاب", sellerType: "شخص حقیقی", email: "shop@example.ir", address: "تهران، خیابان نمونه، پلاک ۱۲", description: "فروشگاه کتاب با ارسال سریع در تهران و شهرستان‌ها", documents: { nationalCard: "card.jpg", businessLicense: "license.pdf" }, accepted: true };
     expect(validateSellerRegistration(ok)).toEqual({});
     expect(validateSellerRegistration({ ...ok, phone: "123", accepted: false })).toHaveProperty("phone");
     expect(validateSellerRegistration({ ...ok, accepted: false })).toHaveProperty("accepted");

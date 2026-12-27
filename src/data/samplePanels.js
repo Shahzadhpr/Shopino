@@ -49,18 +49,79 @@ const SELLER_DETAIL = {
   "seller-sound": { owner: "صدف قمی", focus: "هدفون و اسپیکر", commission: 11, walletBalance: 12300000, pendingPayout: 3300000 },
 };
 
+// Application file the admin reviews before approving a seller: applicant
+// details, their own description and each uploaded document with its state.
+// All fictional and masked — no real identity or bank data anywhere.
+const APPLICATION_DETAIL = {
+  "seller-applicant-1": {
+    requestId: "REQ-1405-031",
+    sellerType: "شخص حقیقی",
+    email: "ketabland@example.ir",
+    address: "تهران، خیابان انقلاب، کوچه‌ی کتاب، پلاک ۸",
+    description: "فروشگاه کتاب و لوازم تحریر با ۶ سال سابقه‌ی فروش حضوری؛ می‌خواهم کتاب‌های کمک‌درسی و رمان را در شاپینو عرضه کنم و ارسال همان‌روز در تهران دارم.",
+    documentsList: [
+      { title: "کارت ملی صاحب فروشگاه", status: "approved", note: "خوانا و معتبر" },
+      { title: "جواز کسب کتاب‌فروشی", status: "pending", note: "در انتظار بررسی کارشناس" },
+      { title: "نماد اعتماد الکترونیکی (اینماد)", status: "pending", note: "در انتظار بررسی کارشناس" },
+      { title: "شبای بانکی به نام صاحب فروشگاه", status: "approved", note: "با کارت ملی تطابق دارد" },
+    ],
+  },
+  "seller-applicant-2": {
+    requestId: "REQ-1405-032",
+    sellerType: "شخص حقیقی",
+    email: "ava.clothing@example.ir",
+    address: "مشهد، بلوار احمدآباد، پاساژ نمونه، واحد ۲۱",
+    description: "تولیدکننده‌ی پوشاک زنانه با کارگاه ۱۲ نفره؛ کالکشن فصلی را مستقیم و بدون واسطه در شاپینو می‌فروشم و تعویض سایز ۷ روزه دارم.",
+    documentsList: [
+      { title: "کارت ملی صاحب فروشگاه", status: "approved", note: "خوانا و معتبر" },
+      { title: "جواز کسب تولید پوشاک", status: "approved", note: "اعتبار تا پایان ۱۴۰۶" },
+      { title: "نماد اعتماد الکترونیکی (اینماد)", status: "approved", note: "دو ستاره" },
+      { title: "شبای بانکی به نام صاحب فروشگاه", status: "approved", note: "با کارت ملی تطابق دارد" },
+    ],
+  },
+  "seller-applicant-3": {
+    requestId: "REQ-1405-033",
+    sellerType: "شخص حقوقی",
+    email: "abzarpars@example.ir",
+    address: "اصفهان، شهرک صنعتی نمونه، خیابان سوم، پلاک ۱۴",
+    description: "پخش ابزار صنعتی و یراق‌آلات با انبار مرکزی در اصفهان؛ فروش سازمانی و خرده‌فروشی ابزار برقی و دستی با گارانتی رسمی.",
+    documentsList: [
+      { title: "شناسه‌ی ملی شرکت", status: "approved", note: "ثبت‌شده و فعال" },
+      { title: "جواز کسب ابزارفروشی", status: "missing", note: "آپلود نشده — از متقاضی خواسته شود" },
+      { title: "نماد اعتماد الکترونیکی (اینماد)", status: "pending", note: "در انتظار بررسی کارشناس" },
+      { title: "شبای بانکی شرکت", status: "approved", note: "به نام شرکت است" },
+    ],
+  },
+};
+
+// Default application file for already-approved catalog sellers.
+const approvedApplication = (seller) => ({
+  requestId: `REQ-${seller.id.replace("seller-", "").toUpperCase()}`,
+  sellerType: "شخص حقوقی",
+  email: `${seller.id.replace("seller-", "")}@example.ir`,
+  address: `${seller.city}، نشانی نمونه‌ی فروشگاه`,
+  description: `فروشگاه فعال شاپینو در حوزه‌ی ${SELLER_DETAIL[seller.id]?.focus ?? "کالای عمومی"}؛ پرونده‌ی فروشندگی قبلاً بررسی و تایید شده است.`,
+  documentsList: [
+    { title: "کارت ملی / شناسه‌ی ملی", status: "approved", note: "تایید شده" },
+    { title: "جواز کسب", status: "approved", note: "تایید شده" },
+    { title: "نماد اعتماد الکترونیکی (اینماد)", status: "approved", note: "تایید شده" },
+    { title: "شبای بانکی", status: "approved", note: "تایید شده" },
+  ],
+});
+
 // Seller shops: approved catalog sellers plus pending/suspended applicants.
 export const PANEL_SELLERS = [
   ...SAMPLE_SELLERS.map((seller) => ({
     ...seller,
     ...SELLER_DETAIL[seller.id],
+    ...approvedApplication(seller),
     status: seller.id === "seller-sound" ? "suspended" : "approved",
     phoneMasked: "۰۹۱۲•••۷۷۸۸",
     documents: "کامل",
   })),
-  { id: "seller-applicant-1", name: "کتاب‌لند", owner: "مهرنوش کتابی", city: "تهران", rating: 0, salesCount: 0, joinedAt: "2026-12-24", focus: "کتاب و لوازم تحریر", commission: 10, walletBalance: 0, pendingPayout: 0, status: "pending", phoneMasked: "۰۹۳۰•••۱۱۲۲", documents: "در انتظار بررسی" },
-  { id: "seller-applicant-2", name: "پوشاک آوا", owner: "آوا پوشاکی", city: "مشهد", rating: 0, salesCount: 0, joinedAt: "2026-12-25", focus: "پوشاک زنانه", commission: 12, walletBalance: 0, pendingPayout: 0, status: "pending", phoneMasked: "۰۹۱۵•••۳۳۴۴", documents: "کامل" },
-  { id: "seller-applicant-3", name: "ابزار پارس", owner: "حامد ابزاری", city: "اصفهان", rating: 0, salesCount: 0, joinedAt: "2026-12-26", focus: "ابزار و یراق", commission: 9, walletBalance: 0, pendingPayout: 0, status: "pending", phoneMasked: "۰۹۱۳•••۵۵۶۶", documents: "ناقص — مجوز کسب" },
+  { id: "seller-applicant-1", name: "کتاب‌لند", owner: "مهرنوش کتابی", city: "تهران", rating: 0, salesCount: 0, joinedAt: "2026-12-24", focus: "کتاب و لوازم تحریر", commission: 10, walletBalance: 0, pendingPayout: 0, status: "pending", phoneMasked: "۰۹۳۰•••۱۱۲۲", documents: "در انتظار بررسی", ...APPLICATION_DETAIL["seller-applicant-1"] },
+  { id: "seller-applicant-2", name: "پوشاک آوا", owner: "آوا پوشاکی", city: "مشهد", rating: 0, salesCount: 0, joinedAt: "2026-12-25", focus: "پوشاک زنانه", commission: 12, walletBalance: 0, pendingPayout: 0, status: "pending", phoneMasked: "۰۹۱۵•••۳۳۴۴", documents: "کامل", ...APPLICATION_DETAIL["seller-applicant-2"] },
+  { id: "seller-applicant-3", name: "ابزار پارس", owner: "حامد ابزاری", city: "اصفهان", rating: 0, salesCount: 0, joinedAt: "2026-12-26", focus: "ابزار و یراق", commission: 9, walletBalance: 0, pendingPayout: 0, status: "pending", phoneMasked: "۰۹۱۳•••۵۵۶۶", documents: "ناقص — مجوز کسب", ...APPLICATION_DETAIL["seller-applicant-3"] },
 ];
 
 // Price lookup so order totals always match catalog offer prices.

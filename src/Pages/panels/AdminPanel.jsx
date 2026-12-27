@@ -1,6 +1,6 @@
 // Admin demo panel: marketplace overview, products, category tree, users,
 // sellers with approval, and orders — all on fictional sample data.
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router";
 import { toast } from "sonner";
 import {
@@ -14,6 +14,7 @@ import {
   TbStarFilled,
   TbTrendingUp,
   TbUsers,
+  TbX,
 } from "react-icons/tb";
 import { SAMPLE_CATEGORIES, SAMPLE_PRODUCTS } from "@/data/sampleCatalog";
 import { PANEL_MONTHS, PANEL_NOTIFICATIONS, PANEL_ORDERS, PANEL_SELLERS, PANEL_USERS } from "@/data/samplePanels";
@@ -44,6 +45,7 @@ import {
 } from "@/Components/Templates/Panels/ui";
 import { BLOG_CATEGORIES } from "@/Components/Templates/Blog/data";
 import { deleteArticle, loadArticles, newArticleId, saveArticle } from "@/services/articleStore";
+import { loadSellerApplications } from "@/services/sellerApplicationStore";
 import { OrderItems, OrderStatusBadge, faDate } from "@/Components/Templates/Panels/OrderBits";
 
 // Seller display name lookup for order rows.
@@ -309,46 +311,145 @@ export const AdminCategories = () => {
   );
 };
 
-// Admin sellers list with approve / reject / suspend (local demo state).
+// Document review states inside a seller application file.
+const DOC_STATUS = {
+  approved: { label: "تایید شده", tone: "teal" },
+  pending: { label: "در انتظار بررسی", tone: "amber" },
+  missing: { label: "آپلود نشده", tone: "rose" },
+};
+
+// Seller application detail: applicant info, description and documents,
+// with approve/reject decided from inside the file — not from the list.
+const SellerApplicationModal = ({ seller, onClose, onDecide }) => {
+  useEffect(() => {
+    const onKey = (event) => event.key === "Escape" && onClose();
+    document.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+    };
+  }, [onClose]);
+  if (!seller) return null;
+  const info = [
+    ["کد درخواست", seller.requestId],
+    ["صاحب فروشگاه", seller.owner],
+    ["نوع فروشنده", seller.sellerType],
+    ["حوزه‌ی فعالیت", seller.focus],
+    ["شهر", seller.city],
+    ["موبایل (ماسک‌شده)", seller.phoneMasked],
+    ["ایمیل", seller.email],
+    ["تاریخ درخواست", faDate(seller.joinedAt)],
+    ["کمیسیون پیشنهادی", `${toFa(seller.commission)}٪`],
+    ["نشانی", seller.address],
+  ];
+  return (
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-ink/50 p-0 backdrop-blur-sm sm:items-center sm:p-6" onClick={onClose}>
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label={`پرونده‌ی درخواست فروشندگی ${seller.name}`}
+        className="max-h-[92dvh] w-full max-w-2xl overflow-y-auto rounded-t-3xl bg-surface p-5 shadow-2xl sm:rounded-3xl sm:p-7"
+        onClick={(event) => event.stopPropagation()}
+      >
+        <div className="mb-5 flex items-start gap-3">
+          <Avatar name={seller.name} coral={seller.status === "pending"} />
+          <div className="min-w-0 flex-1">
+            <h2 className="truncate text-lg font-extrabold text-ink">{seller.name}</h2>
+            <p className="mt-1 flex flex-wrap items-center gap-2 text-xs text-muted">
+              <Badge tone={SELLER_STATUS[seller.status].tone}>{SELLER_STATUS[seller.status].label}</Badge>
+              <span dir="ltr">{seller.requestId}</span>
+            </p>
+          </div>
+          <button type="button" onClick={onClose} aria-label="بستن پرونده" className="flex size-10 shrink-0 items-center justify-center rounded-full bg-canvas text-xl text-ink-soft transition-colors hover:bg-brand-50 hover:text-brand-700">
+            <TbX aria-hidden="true" />
+          </button>
+        </div>
+
+        <h3 className="mb-3 text-sm font-extrabold text-ink">مشخصات متقاضی</h3>
+        <dl className="grid gap-2.5 sm:grid-cols-2">
+          {info.map(([label, value]) => (
+            <div key={label} className="rounded-2xl bg-canvas/70 px-4 py-3">
+              <dt className="text-[11px] font-bold text-muted">{label}</dt>
+              <dd className="mt-0.5 text-sm font-semibold break-words text-ink">{value}</dd>
+            </div>
+          ))}
+        </dl>
+
+        <h3 className="mt-6 mb-3 text-sm font-extrabold text-ink">توضیحات متقاضی</h3>
+        <p className="rounded-2xl border border-line bg-surface px-4 py-3.5 text-sm leading-7 text-ink-soft">{seller.description}</p>
+
+        <h3 className="mt-6 mb-3 text-sm font-extrabold text-ink">مدارک ارسالی</h3>
+        <ul className="flex flex-col gap-2.5">
+          {(seller.documentsList ?? []).map((doc) => (
+            <li key={doc.title} className="flex flex-wrap items-center gap-2.5 rounded-2xl border border-line px-4 py-3">
+              <span className="min-w-0 flex-1">
+                <span className="block text-sm font-bold text-ink">{doc.title}</span>
+                <span className="block text-xs text-muted">{doc.note}</span>
+              </span>
+              <Badge tone={DOC_STATUS[doc.status].tone}>{DOC_STATUS[doc.status].label}</Badge>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-3 text-xs leading-6 text-muted">داده‌ها نمونه و ماسک‌شده‌اند؛ در نسخه‌ی واقعی فایل هر مدرک همین‌جا باز و بررسی می‌شود.</p>
+
+        <div className="mt-6 flex flex-wrap gap-2 border-t border-line pt-5">
+          {seller.status === "pending" ? (
+            <>
+              <button type="button" onClick={() => onDecide(seller, "approved", `فروشگاه «${seller.name}» تایید شد (نمایشی)`)} className={btnPrimary}>تایید فروشنده</button>
+              <button type="button" onClick={() => onDecide(seller, "rejected", "درخواست فروشندگی رد شد (نمایشی)")} className="inline-flex min-h-11 items-center rounded-full bg-rose-50 px-5 py-2.5 text-sm font-bold text-rose-700">رد درخواست</button>
+            </>
+          ) : seller.status === "approved" ? (
+            <button type="button" onClick={() => onDecide(seller, "suspended", "فروشگاه تعلیق شد (نمایشی)")} className="inline-flex min-h-11 items-center rounded-full bg-amber-50 px-5 py-2.5 text-sm font-bold text-amber-700">تعلیق فروشگاه</button>
+          ) : (
+            <button type="button" onClick={() => onDecide(seller, "approved", "فروشگاه دوباره فعال شد (نمایشی)")} className={btnPrimary}>فعال‌سازی دوباره</button>
+          )}
+          <button type="button" onClick={onClose} className={btnSoft}>بستن</button>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// Admin sellers list; clicking a request opens its full application file,
+// and approve/reject happens inside that file (local demo state).
 export const AdminSellers = () => {
-  const [sellers, setSellers] = useState(PANEL_SELLERS);
+  const [sellers, setSellers] = useState(() => [...loadSellerApplications(), ...PANEL_SELLERS]);
   const [filter, setFilter] = useState("all");
   const [query, setQuery] = useState("");
+  const [selectedId, setSelectedId] = useState(null);
   const rows = filterRows(
     sellers.filter((seller) => filter === "all" || seller.status === filter),
     query,
     ["name", "owner", "city", "focus"],
   );
-  const setStatus = (seller, status, message) => {
+  const selected = sellers.find((seller) => seller.id === selectedId) ?? null;
+  const decide = (seller, status, message) => {
     setSellers((prev) => prev.map((entry) => (entry.id === seller.id ? { ...entry, status } : entry)));
+    setSelectedId(null);
     toast.success(message);
   };
-  const actions = (seller) => (
-    <span className="flex flex-wrap gap-1.5">
-      {seller.status === "pending" ? (
-        <>
-          <button type="button" onClick={() => setStatus(seller, "approved", `فروشگاه «${seller.name}» تایید شد (نمایشی)`)} className="rounded-full bg-brand-600 px-3.5 py-1.5 text-xs font-bold text-white">تایید فروشنده</button>
-          <button type="button" onClick={() => setStatus(seller, "rejected", "درخواست فروشندگی رد شد (نمایشی)")} className="rounded-full bg-rose-50 px-3.5 py-1.5 text-xs font-bold text-rose-700">رد</button>
-        </>
-      ) : seller.status === "approved" ? (
-        <button type="button" onClick={() => setStatus(seller, "suspended", "فروشگاه تعلیق شد (نمایشی)")} className="rounded-full bg-amber-50 px-3.5 py-1.5 text-xs font-bold text-amber-700">تعلیق</button>
-      ) : (
-        <button type="button" onClick={() => setStatus(seller, "approved", "فروشگاه دوباره فعال شد (نمایشی)")} className="rounded-full bg-brand-50 px-3.5 py-1.5 text-xs font-bold text-brand-700">فعال‌سازی</button>
-      )}
-    </span>
+  const reviewBtn = (seller) => (
+    <button
+      type="button"
+      onClick={() => setSelectedId(seller.id)}
+      className={`rounded-full px-3.5 py-1.5 text-xs font-bold ${seller.status === "pending" ? "bg-brand-600 text-white" : "bg-brand-50 text-brand-700"}`}
+    >
+      {seller.status === "pending" ? "بررسی درخواست" : "مشاهده پرونده"}
+    </button>
   );
   const title = (seller) => (
-    <span className="flex items-center gap-3">
+    <button type="button" onClick={() => setSelectedId(seller.id)} className="flex items-center gap-3 text-right" aria-label={`باز کردن پرونده‌ی ${seller.name}`}>
       <Avatar name={seller.name} coral={seller.status === "pending"} />
       <span className="min-w-0">
         <span className="block truncate font-semibold text-ink">{seller.name}</span>
         <span className="block truncate text-xs text-muted">{seller.owner} — {seller.city} — {seller.focus}</span>
       </span>
-    </span>
+    </button>
   );
   return (
     <>
-      <PageHead title="فروشندگان" subtitle="درخواست‌های فروشندگی را بررسی و تایید کنید؛ مثل دیجی‌کالا و باسلام" />
+      <PageHead title="فروشندگان" subtitle="روی هر درخواست بزنید، پرونده و مدارکش را ببینید، بعد تایید یا رد کنید" />
       <div className="mb-4 flex flex-col gap-3">
         <SearchBox value={query} onChange={setQuery} placeholder="جست‌وجوی فروشگاه، صاحب یا شهر…" />
         <FilterPills
@@ -374,7 +475,7 @@ export const AdminSellers = () => {
             { key: "rating", label: "امتیاز", render: (s) => (s.rating ? toFa(s.rating) : "—") },
             { key: "sales", label: "فروش", render: (s) => toFa(s.salesCount) },
             { key: "commission", label: "کمیسیون", render: (s) => `${toFa(s.commission)}٪` },
-            { key: "actions", label: "عملیات", render: actions },
+            { key: "actions", label: "عملیات", render: reviewBtn },
           ]}
           renderCard={(seller) => (
             <div className="flex flex-col gap-3">
@@ -384,11 +485,12 @@ export const AdminSellers = () => {
                 <Badge tone="slate">مدارک: {seller.documents}</Badge>
                 <Badge tone="slate">کمیسیون {toFa(seller.commission)}٪</Badge>
               </p>
-              {actions(seller)}
+              {reviewBtn(seller)}
             </div>
           )}
         />
       </PanelCard>
+      <SellerApplicationModal seller={selected} onClose={() => setSelectedId(null)} onDecide={decide} />
     </>
   );
 };

@@ -98,6 +98,13 @@ export const validateSellerRegistration = (values) => {
   if (!/^09\d{9}$/.test(normalizeDigits(values.phone ?? ""))) errors.phone = "شماره موبایل معتبر نیست";
   if (!sanitizePlainText(values.city)) errors.city = "شهر را انتخاب کنید";
   if (!sanitizePlainText(values.category)) errors.category = "دسته‌ی اصلی فروش را انتخاب کنید";
+  if (!["شخص حقیقی", "شخص حقوقی"].includes(values.sellerType)) errors.sellerType = "نوع فروشنده را انتخاب کنید";
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(values.email ?? "").trim())) errors.email = "ایمیل معتبر وارد کنید";
+  if (sanitizePlainText(values.address, 200).length < 10) errors.address = "نشانی کامل فروشگاه را وارد کنید";
+  if (sanitizePlainText(values.description, 600).length < 20) errors.description = "درباره‌ی فروشگاه حداقل چند جمله بنویسید";
+  const docs = values.documents ?? {};
+  if (!docs.nationalCard) errors.nationalCard = "تصویر کارت ملی / شناسه‌ی ملی لازم است";
+  if (!docs.businessLicense) errors.businessLicense = "تصویر جواز کسب لازم است";
   if (!values.accepted) errors.accepted = "پذیرش قوانین فروشندگان لازم است";
   return errors;
 };
