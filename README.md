@@ -15,9 +15,13 @@ A modern, fully responsive multi-vendor online shop (Persian, RTL) — buyers, s
 
 </div>
 
+&nbsp;
+
 ## 💡 About
 
 Buyers compare prices from several sellers for the same product, sellers run their own shop panel, and an admin oversees the marketplace. Shopino ships as a self-contained demo with rich sample data — every section works out of the box, and the service layer is ready to connect to a real backend.
+
+&nbsp;
 
 ## 🔑 Demo accounts
 
@@ -29,6 +33,8 @@ Sign in with a phone number and the code **`1111`**:
 | 🏪 Seller | `09120000002` | [`/seller`](https://shahzadhpr.github.io/Shopino/seller) |
 | 🙋 Buyer | `09120000003` | [`/account`](https://shahzadhpr.github.io/Shopino/account) |
 
+&nbsp;
+
 ## ✨ Features
 
 - 🏠 **Storefront** — hero slider, mega menu with a complete category tree, amazing offers, newest products, brands, magazine, FAQ
@@ -39,6 +45,8 @@ Sign in with a phone number and the code **`1111`**:
 - 🏪 **Seller panel** — application with document submission, products, orders, income, tickets
 - 🛠️ **Admin panel** — dashboard, products/categories/users, seller-request review with documents, article management, ticket replies
 - 📰 **Content** — blog with related articles, contact, about, privacy, terms, branded 404
+
+&nbsp;
 
 ## 📚 Libraries
 
@@ -55,6 +63,8 @@ Sign in with a phone number and the code **`1111`**:
 | `react-icons`, `clsx` | Icons and conditional class names |
 | `vite`, `vitest`, `oxlint` | Build, 111 unit tests, linting |
 
+&nbsp;
+
 ## 🚀 Getting started
 
 ```bash
@@ -65,6 +75,8 @@ npm run dev      # http://localhost:5173
 npm test         # unit tests
 npm run build    # production build
 ```
+
+&nbsp;
 
 ## 🗂️ Project structure
 
@@ -81,6 +93,8 @@ src/
 
 Business logic lives in services and hooks, separated from UI — connecting a real API only touches the service layer.
 
+&nbsp;
+
 ## 🔒 Security & performance
 
 - No `dangerouslySetInnerHTML` or `eval`; user content is rendered as text
@@ -88,13 +102,29 @@ Business logic lives in services and hooks, separated from UI — connecting a r
 - Zod validation on every form; external links use `noreferrer`
 - Route-level code splitting, lazy sections, skeleton loaders, optimized images
 
+&nbsp;
+
 ## 💬 Feedback
 
 Suggestions and bug reports are welcome via [GitHub Issues](https://github.com/Shahzadhpr/Shopino/issues/new). If you like the project, a ⭐ star helps a lot.
 
-## 👨‍💻 Developer
+&nbsp;
 
-**Shahzad Hassanpour** — [GitHub](https://github.com/Shahzadhpr) · [LinkedIn](https://www.linkedin.com/in/hassanpourshahzad/)
+### 📬 Contact
+
+<div align="left">
+  <a href="https://www.linkedin.com/in/shahzadhassanpour" target="_blank" style="display: inline-block; margin-right: 10px; vertical-align: middle;">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/c/ca/LinkedIn_logo_initials.png" height="35" width="35" alt="LinkedIn"/>
+  </a>
+  <a href="https://t.me/Shahzad_hpr" target="_blank" style="display: inline-block; margin-right: 10px; vertical-align: middle;">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg" height="35" width="35" alt="Telegram"/>
+  </a>
+  <a href="mailto:hprshahzad29@gmail.com" target="_blank" style="display: inline-block; margin-right: 10px; vertical-align: middle;">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/4/4e/Gmail_Icon.png" height="35" width="35" alt="Email"/>
+  </a>
+</div>
+
+&nbsp;
 
 ## 📄 License
 
