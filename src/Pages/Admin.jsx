@@ -3,10 +3,15 @@ import { Link, Outlet } from "react-router";
 import { TbMenu2, TbShieldCheck } from "react-icons/tb";
 import AdminSidebar from "@/Components/Templates/Admin/AdminSidebar";
 import Drawer from "@/Components/Templates/Dashboard/common/Drawer";
+import { useAuthContext } from "@/Context/useAuthContext";
+import { isAdminUser } from "@/lib/roles";
+import { isAdminPreviewEnabled } from "@/lib/adminPreview";
 
 // Admin shell: sticky sidebar on desktop, drawer navigation on mobile.
 const AdminLayout = () => {
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+  const { user } = useAuthContext();
+  const showPreviewBanner = isAdminPreviewEnabled() && !isAdminUser(user);
 
   return (
     <div className="flex min-h-dvh bg-sky-50/60">
@@ -32,6 +37,11 @@ const AdminLayout = () => {
         </header>
 
         <main className="mx-auto w-full max-w-7xl p-4 sm:p-6">
+          {showPreviewBanner && (
+            <p role="status" className="mb-4 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm font-bold text-amber-800">
+              حالت پیش‌نمایش: فقط ظاهر پنل را می‌بینی؛ اکانتت ادمین نیست و سرور عملیات مدیریتی را رد می‌کند.
+            </p>
+          )}
           <Outlet />
         </main>
       </div>

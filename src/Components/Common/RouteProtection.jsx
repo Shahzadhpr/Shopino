@@ -2,6 +2,7 @@ import { Suspense, lazy } from "react";
 import { Navigate, Outlet, useLocation } from "react-router";
 import { useAuthContext } from "@/Context/useAuthContext";
 import { getUserRole } from "@/lib/roles";
+import { isAdminPreviewEnabled } from "@/lib/adminPreview";
 import Loading from "./Loading";
 // Lazy so the 403 page stays out of the main chunk.
 const ForbiddenPage = lazy(() => import("@/Pages/Forbidden.jsx"));
@@ -19,7 +20,9 @@ const RouteProtection = ({ roles = null, children }) => {
     const redirect = encodeURIComponent(`${location.pathname}${location.search}`);
     return <Navigate to={`/auth?redirect=${redirect}`} replace />;
   }
-  if (roles && !roles.includes(getUserRole(user))) {
+  // Dev-only preview lets a logged-in user view admin UI; APIs still enforce the role.
+  const isPreview = roles?.includes("admin") && isAdminPreviewEnabled();
+  if (roles && !roles.includes(getUserRole(user)) && !isPreview) {
     return (
       <Suspense fallback={<Loading />}>
         <ForbiddenPage />
