@@ -60,6 +60,24 @@ Sign in with a phone number and the one-time code **`1111`**:
 - **Vitest** (111 unit tests) · **oxlint**
 - Deployed to **GitHub Pages** via GitHub Actions on every push
 
+### Libraries used — and why
+
+| Library | Purpose in Shopino |
+| --- | --- |
+| `react` / `react-dom` | Component-based UI for storefront and all three panels |
+| `react-router` | Routing, lazy route loading, role-protected panel routes |
+| `tailwindcss` + `@tailwindcss/vite` | Utility styling and the custom Shopino design system |
+| `swiper` | Hero slider, product rails, similar-products auto-scroll |
+| `leaflet` + `react-leaflet` | Themed store/user location maps |
+| `sonner` | Custom-styled success/error/loading toasts |
+| `zod` | Form validation schemas (auth, contact, product, articles) |
+| `axios` | HTTP layer ready for a real backend: credentials, timeout, interceptors |
+| `react-icons` | Consistent icon set across shop and panels |
+| `clsx` | Conditional class names for reusable components |
+| `vite` + `@vitejs/plugin-react` | Dev server, code splitting, production build |
+| `vitest` | 111 unit tests: validators, cart, filters, safe redirect |
+| `oxlint` | Fast linting, zero errors
+
 ## 🚀 Getting started
 
 ```bash
