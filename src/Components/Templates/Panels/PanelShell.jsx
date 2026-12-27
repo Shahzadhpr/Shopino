@@ -20,6 +20,7 @@ import {
   TbWallet,
 } from "react-icons/tb";
 import Logo, { LogoMark } from "@/Components/Common/Logo";
+import ScrollToTop from "@/Components/Common/ScrollToTop";
 import { isAdminPreviewEnabled } from "@/lib/adminPreview";
 import { DEMO_ROLES } from "@/lib/panelData";
 import { Avatar, Badge } from "./ui";
@@ -115,6 +116,7 @@ const PanelShell = ({ role }) => {
   const identity = IDENTITIES[role];
   return (
     <div className="min-h-dvh bg-canvas">
+      <ScrollToTop />
       <div className="mx-auto flex w-full max-w-[1320px] gap-5 px-3 py-4 sm:px-5 lg:py-6">
         <aside className="sticky top-6 hidden h-fit w-72 shrink-0 flex-col gap-4 lg:flex">
           <div className="rounded-3xl border border-line bg-surface p-5 shadow-soft">

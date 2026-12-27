@@ -1,9 +1,12 @@
 import { Link, Outlet } from "react-router";
 import { TbArrowRight, TbShieldCheck, TbTruckDelivery } from "react-icons/tb";
 import Logo from "@/Components/Common/Logo";
+import ScrollToTop from "@/Components/Common/ScrollToTop";
 
 // Themed auth shell: teal/coral backdrop, real logo, pill back-home link.
 const AuthLayout = () => (
+  <>
+  <ScrollToTop />
   <div className="relative flex min-h-dvh w-full items-center justify-center overflow-hidden bg-canvas px-4 py-8 sm:px-6">
     <span
       aria-hidden="true"
@@ -45,6 +48,7 @@ const AuthLayout = () => (
       </p>
     </div>
   </div>
+</>
 );
 
 export default AuthLayout;
