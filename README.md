@@ -2,7 +2,7 @@
 
 <img src="public/assets/icon/shopino-icon.svg" width="72" alt="Shopino logo" />
 
-# Shopino
+# 🛍️ Shopino
 
 A modern, fully responsive multi-vendor online shop (Persian, RTL) — buyers, sellers and admin in one marketplace.
 
@@ -15,32 +15,32 @@ A modern, fully responsive multi-vendor online shop (Persian, RTL) — buyers, s
 
 </div>
 
-## About
+## 💡 About
 
 Buyers compare prices from several sellers for the same product, sellers run their own shop panel, and an admin oversees the marketplace. Shopino ships as a self-contained demo with rich sample data — every section works out of the box, and the service layer is ready to connect to a real backend.
 
-## Demo accounts
+## 🔑 Demo accounts
 
 Sign in with a phone number and the code **`1111`**:
 
 | Role | Phone | Panel |
 | --- | --- | --- |
-| Admin | `09120000001` | [`/admin`](https://shahzadhpr.github.io/Shopino/admin) |
-| Seller | `09120000002` | [`/seller`](https://shahzadhpr.github.io/Shopino/seller) |
-| Buyer | `09120000003` | [`/account`](https://shahzadhpr.github.io/Shopino/account) |
+| 🛡️ Admin | `09120000001` | [`/admin`](https://shahzadhpr.github.io/Shopino/admin) |
+| 🏪 Seller | `09120000002` | [`/seller`](https://shahzadhpr.github.io/Shopino/seller) |
+| 🙋 Buyer | `09120000003` | [`/account`](https://shahzadhpr.github.io/Shopino/account) |
 
-## Features
+## ✨ Features
 
-- **Storefront** — hero slider, mega menu with a complete category tree, amazing offers, newest products, brands, magazine, FAQ
-- **Listing & search** — filters by category, price, brand and availability, with sorting
-- **Product page** — gallery, multi-seller offers (price/stock per seller), specifications, comments with star rating, similar products
-- **Cart & checkout** — guest cart merged on login, invoice with tax, store/user map
-- **Buyer panel** — orders, addresses, profile, support tickets with chat
-- **Seller panel** — application with document submission, products, orders, income, tickets
-- **Admin panel** — dashboard, products/categories/users, seller-request review with documents, article management, ticket replies
-- **Content** — blog with related articles, contact, about, privacy, terms, branded 404
+- 🏠 **Storefront** — hero slider, mega menu with a complete category tree, amazing offers, newest products, brands, magazine, FAQ
+- 🔍 **Listing & search** — filters by category, price, brand and availability, with sorting
+- 📦 **Product page** — gallery, multi-seller offers (price/stock per seller), specifications, comments with star rating, similar products
+- 🛒 **Cart & checkout** — guest cart merged on login, invoice with tax, store/user map
+- 🙋 **Buyer panel** — orders, addresses, profile, support tickets with chat
+- 🏪 **Seller panel** — application with document submission, products, orders, income, tickets
+- 🛠️ **Admin panel** — dashboard, products/categories/users, seller-request review with documents, article management, ticket replies
+- 📰 **Content** — blog with related articles, contact, about, privacy, terms, branded 404
 
-## Libraries
+## 📚 Libraries
 
 | Library | Purpose |
 | --- | --- |
@@ -55,7 +55,7 @@ Sign in with a phone number and the code **`1111`**:
 | `react-icons`, `clsx` | Icons and conditional class names |
 | `vite`, `vitest`, `oxlint` | Build, 111 unit tests, linting |
 
-## Getting started
+## 🚀 Getting started
 
 ```bash
 git clone https://github.com/Shahzadhpr/Shopino.git
@@ -66,7 +66,7 @@ npm test         # unit tests
 npm run build    # production build
 ```
 
-## Project structure
+## 🗂️ Project structure
 
 ```text
 src/
@@ -81,21 +81,21 @@ src/
 
 Business logic lives in services and hooks, separated from UI — connecting a real API only touches the service layer.
 
-## Security & performance
+## 🔒 Security & performance
 
 - No `dangerouslySetInnerHTML` or `eval`; user content is rendered as text
 - OTP auth with countdown/resend, role-based route protection, safe redirect (no open redirect)
 - Zod validation on every form; external links use `noreferrer`
 - Route-level code splitting, lazy sections, skeleton loaders, optimized images
 
-## Feedback
+## 💬 Feedback
 
 Suggestions and bug reports are welcome via [GitHub Issues](https://github.com/Shahzadhpr/Shopino/issues/new). If you like the project, a ⭐ star helps a lot.
 
-## Developer
+## 👨‍💻 Developer
 
 **Shahzad Hassanpour** — [GitHub](https://github.com/Shahzadhpr) · [LinkedIn](https://www.linkedin.com/in/hassanpourshahzad/)
 
-## License
+## 📄 License
 
 See [LICENSE](LICENSE).
