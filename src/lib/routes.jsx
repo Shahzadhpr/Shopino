@@ -52,6 +52,13 @@ const AccountOrdersPage = accountPage("AccountOrders");
 const AccountFavoritesPage = accountPage("AccountFavorites");
 const AccountAddressesPage = accountPage("AccountAddresses");
 
+// Support tickets share one lazy chunk across the three panels.
+const ticketPage = (name) =>
+  lazy(() => import("@/Pages/panels/Tickets.jsx").then((m) => ({ default: m[name] })));
+const AdminTicketsPage = ticketPage("AdminTickets");
+const SellerTicketsPage = ticketPage("SellerTickets");
+const AccountTicketsPage = ticketPage("AccountTickets");
+
 // Wrap a lazy page with the shared loading fallback.
 const withSuspense = (element) => <Suspense fallback={<Loading />}>{element}</Suspense>;
 
@@ -94,6 +101,7 @@ const router = createBrowserRouter([
     { path: "users", element: withSuspense(<AdminUsersPage />) },
     { path: "orders", element: withSuspense(<AdminOrdersPage />) },
     { path: "articles", element: withSuspense(<AdminArticlesPage />) },
+    { path: "tickets", element: withSuspense(<AdminTicketsPage />) },
   ]),
   // Seller onboarding stands alone before the seller panel shell.
   { path: "/seller/register", element: withSuspense(<SellerRegisterPage />) },
@@ -103,12 +111,14 @@ const router = createBrowserRouter([
     { path: "orders", element: withSuspense(<SellerOrdersPage />) },
     { path: "sales", element: withSuspense(<SellerSalesPage />) },
     { path: "wallet", element: withSuspense(<SellerWalletPage />) },
+    { path: "tickets", element: withSuspense(<SellerTicketsPage />) },
   ]),
   panelRoutes("/account", "buyer", [
     { index: true, element: withSuspense(<AccountHomePage />) },
     { path: "orders", element: withSuspense(<AccountOrdersPage />) },
     { path: "favorites", element: withSuspense(<AccountFavoritesPage />) },
     { path: "addresses", element: withSuspense(<AccountAddressesPage />) },
+    { path: "tickets", element: withSuspense(<AccountTicketsPage />) },
   ]),
   {
     // Auth stands alone (no storefront header/footer).

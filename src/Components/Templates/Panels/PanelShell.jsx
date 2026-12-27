@@ -8,6 +8,7 @@ import {
   TbCategory,
   TbChartBar,
   TbClipboardList,
+  TbHeadset,
   TbHeart,
   TbHome,
   TbLayoutDashboard,
@@ -36,6 +37,7 @@ export const PANEL_NAV = {
     { to: "/admin/users", label: "کاربران", icon: TbUsers },
     { to: "/admin/orders", label: "سفارش‌ها", icon: TbClipboardList },
     { to: "/admin/articles", label: "مقاله‌های مجله", icon: TbArticle },
+    { to: "/admin/tickets", label: "تیکت‌های پشتیبانی", icon: TbHeadset },
   ],
   seller: [
     { to: "/seller", label: "داشبورد فروشگاه", icon: TbLayoutDashboard, end: true },
@@ -43,12 +45,14 @@ export const PANEL_NAV = {
     { to: "/seller/orders", label: "سفارش‌ها", icon: TbClipboardList },
     { to: "/seller/sales", label: "فروش و گزارش", icon: TbChartBar },
     { to: "/seller/wallet", label: "کیف پول", icon: TbWallet },
+    { to: "/seller/tickets", label: "پشتیبانی و تیکت‌ها", icon: TbHeadset },
   ],
   buyer: [
     { to: "/account", label: "حساب من", icon: TbUser, end: true },
     { to: "/account/orders", label: "سفارش‌های من", icon: TbReceipt },
     { to: "/account/favorites", label: "علاقه‌مندی‌ها", icon: TbHeart },
     { to: "/account/addresses", label: "آدرس‌ها", icon: TbMapPin },
+    { to: "/account/tickets", label: "پشتیبانی و تیکت‌ها", icon: TbHeadset },
   ],
 };
 
