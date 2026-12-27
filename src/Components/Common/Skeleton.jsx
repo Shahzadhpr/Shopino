@@ -21,3 +21,39 @@ export const ProductRailSkeleton = ({ count = 5 }) => (
 export const BlockSkeleton = ({ className = "h-40" }) => (
   <div className={`w-full animate-pulse rounded-2xl bg-sky-100 ${className}`} aria-hidden="true" />
 );
+
+// Full product-page skeleton: gallery, details column, and sidebar.
+export const ProductPageSkeleton = () => (
+  <main className="container my-10 grid grid-cols-1 gap-5 lg:grid-cols-8" role="status" aria-label="در حال بارگذاری محصول">
+    <section className="space-y-5 lg:col-span-6">
+      <div className="grid animate-pulse grid-cols-1 gap-6 rounded-2xl border border-sky-100 bg-white p-5 sm:grid-cols-2">
+        <div className="h-80 rounded-2xl bg-sky-100" />
+        <div className="space-y-4">
+          <div className="h-6 w-4/5 rounded bg-sky-100" />
+          <div className="h-4 w-2/5 rounded bg-sky-100" />
+          <div className="h-24 rounded-xl bg-sky-50" />
+          <div className="h-10 w-3/5 rounded bg-sky-100" />
+        </div>
+      </div>
+      <BlockSkeleton className="h-48" />
+      <BlockSkeleton className="h-64" />
+    </section>
+    <aside className="animate-pulse space-y-4 rounded-2xl border border-sky-100 bg-white p-5 lg:col-span-2">
+      <div className="h-16 rounded-xl bg-sky-100" />
+      <div className="h-10 rounded-xl bg-sky-100" />
+      <div className="h-11 rounded-xl bg-sky-200" />
+    </aside>
+  </main>
+);
+
+// One comment placeholder while the first cursor page loads.
+export const CommentSkeleton = () => (
+  <div className="animate-pulse space-y-3 rounded-2xl border border-sky-100 bg-white p-4" aria-hidden="true">
+    <div className="flex items-center gap-3">
+      <div className="size-10 rounded-full bg-sky-100" />
+      <div className="h-4 w-32 rounded bg-sky-100" />
+    </div>
+    <div className="h-4 w-full rounded bg-sky-50" />
+    <div className="h-4 w-3/5 rounded bg-sky-50" />
+  </div>
+);

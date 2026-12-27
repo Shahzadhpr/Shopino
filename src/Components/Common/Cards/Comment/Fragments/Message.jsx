@@ -1,11 +1,6 @@
-import React from 'react'
+// Comment body as plain text; line breaks preserved, HTML never rendered.
+const Message = ({ message = "" }) => (
+  <p className="text-sm leading-7 whitespace-pre-line text-justify text-slate-600">{message}</p>
+);
 
-const Message = ({message}) => {
-  return (
-    <div className='text-sm line-clamp-4 font-medium text-slate-600 text-justify ps-12'>
-        {message}
-    </div>
-  )
-}
-
-export default Message
+export default Message;

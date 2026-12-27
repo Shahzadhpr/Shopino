@@ -1,15 +1,11 @@
 import { BiInfoCircle } from "react-icons/bi";
 
-const NoticeDescription = () => {
-  return (
-    <div className="text-xs bg-yellow-600/8 rounded-l-lg border-r-3 text-yellow-600 p-5 flex items-start gap-4">
-      <BiInfoCircle className="text-6xl! max-h-max!" />
-      <p>
-        به دلیل نوسانات ارزی، لغو سفارش برای این کالا (کالای سفارشی) ، به دلیل
-        انصراف از خرید میسر نمی‌باشد.
-      </p>
-    </div>
-  );
-};
+// Purchase notice shown above the price in the buy sidebar.
+const NoticeDescription = () => (
+  <div className="flex items-start gap-2.5 rounded-xl border-r-4 border-sky-400 bg-sky-50 p-3.5 text-xs leading-6 text-sky-800">
+    <BiInfoCircle className="mt-0.5 shrink-0 text-lg" aria-hidden="true" />
+    <p>قیمت و موجودی بر اساس فروشنده انتخاب‌شده محاسبه می‌شود و هنگام ثبت سفارش دوباره بررسی خواهد شد.</p>
+  </div>
+);
 
 export default NoticeDescription;

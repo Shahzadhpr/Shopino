@@ -8,7 +8,9 @@ const unwrap = (data) => data?.data ?? data ?? {};
 const normalizeSeller = (entry) => {
   const seller = entry?.seller;
   const sellerId = typeof seller === "string" ? seller : seller?._id ?? seller?.id ?? null;
+  // Seller contact details from the payload are deliberately not carried over.
   return {
+    offerId: entry?._id ?? entry?.id ?? null,
     sellerId,
     sellerName: typeof seller === "object" ? seller?.name ?? "فروشنده شاپینو" : "فروشنده شاپینو",
     price: Number(entry?.price) || 0,
@@ -29,6 +31,7 @@ export const normalizeProduct = (raw) => {
     slug: raw.slug ?? "",
     description: raw.description ?? "",
     images,
+    gallery: images.map((image) => resolveImageUrl(image)),
     image: resolveImageUrl(images[0]),
     sellers,
     price: prices.length ? Math.min(...prices) : 0,
@@ -40,6 +43,10 @@ export const normalizeProduct = (raw) => {
     subCategoryTitle: typeof sub === "object" ? sub?.title ?? null : null,
     customFields: raw.customFields && typeof raw.customFields === "object" ? raw.customFields : {},
     filterValues: raw.filterValues && typeof raw.filterValues === "object" ? raw.filterValues : {},
+    commentSummary:
+      typeof raw.commentSummary === "string" && raw.commentSummary.trim()
+        ? raw.commentSummary
+        : null,
     createdAt: raw.createdAt ?? null,
   };
 };

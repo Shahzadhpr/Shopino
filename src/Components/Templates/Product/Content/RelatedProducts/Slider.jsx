@@ -1,43 +1,28 @@
-import React from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay } from "swiper/modules";
-import ProductCard from "../../../../Common/Cards/ProductCard";
-
 import "swiper/css";
+import ProductCard from "@/Components/Common/Cards/ProductCard";
 
-const Slider = () => {
-  return (
-    <div id="related-products-slider">
-      <Swiper
-        autoplay={{
-            delay: 2500
-        }}
-        loop
-        modules={[Autoplay]}
-        slidesPerView={2}
-        breakpoints={{
-          576: {
-            slidesPerView: 2,
-          },
-          768: {
-            slidesPerView: 3,
-          },
-          992: {
-            slidesPerView: 4,
-          },
-          1200: {
-            slidesPerView: 5,
-          },
-        }}
-      >
-        {Array.from({ length: 10 }).map((product, id) => (
-          <SwiperSlide>
-            <ProductCard />
-          </SwiperSlide>
-        ))}
-      </Swiper>
-    </div>
-  );
-};
+// Related products rail (real API products, autoplay pauses on interaction).
+const Slider = ({ products = [] }) => (
+  <Swiper
+    modules={[Autoplay]}
+    autoplay={{ delay: 3000, disableOnInteraction: true }}
+    spaceBetween={14}
+    slidesPerView={1.4}
+    breakpoints={{
+      576: { slidesPerView: 2.4 },
+      768: { slidesPerView: 3.2 },
+      992: { slidesPerView: 4 },
+    }}
+    className="!pb-2"
+  >
+    {products.map((product) => (
+      <SwiperSlide key={product.id} className="!h-auto">
+        <ProductCard product={product} />
+      </SwiperSlide>
+    ))}
+  </Swiper>
+);
 
 export default Slider;

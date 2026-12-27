@@ -1,12 +1,13 @@
-import React from "react";
 import Slider from "./Slider";
 
-const RelatedProducts = () => {
+// Related products section; hidden entirely when the API returns none.
+const RelatedProducts = ({ products = [] }) => {
+  if (!products.length) return null;
   return (
-    <div className="space-y-5">
-      <h4 className="text-lg text-slate-700 font-black">محصولات مرتبط</h4>
-      <Slider />
-    </div>
+    <section className="space-y-4 rounded-2xl border border-sky-100 bg-white p-5 shadow-sm shadow-sky-50">
+      <h2 className="text-lg font-black text-slate-700">محصولات مرتبط</h2>
+      <Slider products={products} />
+    </section>
   );
 };
 

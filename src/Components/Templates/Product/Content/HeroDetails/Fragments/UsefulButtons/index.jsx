@@ -1,13 +1,12 @@
 import CopyUrl from "./CopyUrl";
 import FocusOnComments from "./FocusOnComments";
 
-const UsefulButtons = () => {
-  return (
-    <div className="flex-ic gap-3">
-      <CopyUrl />
-      <FocusOnComments />
-    </div>
-  );
-};
+// Product quick actions: share + jump to comments.
+const UsefulButtons = ({ title }) => (
+  <div className="flex items-center gap-2">
+    <CopyUrl title={title} />
+    <FocusOnComments />
+  </div>
+);
 
 export default UsefulButtons;

@@ -1,38 +1,33 @@
-import { FaEye, FaEyeSlash } from "react-icons/fa6";
+import { FaChevronDown, FaChevronUp } from "react-icons/fa6";
 
-const FullReadContainer = ({ children, isOpen, onToggle }) => {
-  const dynamicStyles = isOpen ? "h-full" : "h-40 overflow-hidden";
-
-  return (
-    <div
-      id="product-description"
-      className={`transition-all duration-150 relative ${dynamicStyles}`}
-    >
-      {children}
-
-      {isOpen ? (
-        <div className="flex items-center mt-10 justify-end">
-          <button
-            onClick={onToggle}
-            className="px-3 py-1.5 text-xs bg-slate-700 text-white flex-center gap-2 ring-slate-500/50 focus-within:ring-4!"
-          >
-            <FaEyeSlash />
-            <span>خلاصه سازی</span>
-          </button>
-        </div>
-      ) : (
-        <div className="absolute transition-all duration-150 size-full bottom-0 right-0 bg-linear-to-t from-white from-50% flex items-end justify-center pb-5">
-          <button
-            onClick={onToggle}
-            className="px-3 py-1.5 bg-slate-700 text-white flex-center gap-2 ring-slate-500/50 focus-within:ring-4!"
-          >
-            <FaEye />
-            <span className="text-xs">خواندن کامل</span>
-          </button>
-        </div>
-      )}
-    </div>
-  );
-};
+// Collapsible long-text container with a fade and read-more toggle.
+const FullReadContainer = ({ children, isOpen, onToggle }) => (
+  <div className="relative">
+    <div className={isOpen ? "" : "max-h-40 overflow-hidden"}>{children}</div>
+    {!isOpen ? (
+      <div className="absolute inset-x-0 bottom-0 flex h-24 items-end justify-center bg-gradient-to-t from-white via-white/85 to-transparent pb-1">
+        <button
+          type="button"
+          onClick={onToggle}
+          className="flex items-center gap-1.5 rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-blue-700"
+        >
+          خواندن کامل
+          <FaChevronDown aria-hidden="true" />
+        </button>
+      </div>
+    ) : (
+      <div className="mt-4 flex justify-end">
+        <button
+          type="button"
+          onClick={onToggle}
+          className="flex items-center gap-1.5 rounded-lg border border-sky-200 px-3 py-1.5 text-xs font-bold text-blue-600 hover:bg-sky-50"
+        >
+          خلاصه‌سازی
+          <FaChevronUp aria-hidden="true" />
+        </button>
+      </div>
+    )}
+  </div>
+);
 
 export default FullReadContainer;

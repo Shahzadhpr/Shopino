@@ -1,24 +1,13 @@
-import React from "react";
+import ProductImage from "@/Components/Common/ProductImage";
 
-const MiniProduct = () => {
-  return (
-    <article className="flex items-center gap-4">
-      <div className="size-16.5! min-w-16.5!">
-        <img
-          src="/assets/static/product1.png"
-          alt="Product"
-          className="size-full "
-        />
-      </div>
-      <div>
-        <h3 className="text-slate-800 text-sm! line-clamp-2">
-          <strong>
-            لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ، و
-          </strong>
-        </h3>
-      </div>
-    </article>
-  );
-};
+// Compact product identity at the top of the buy sidebar.
+const MiniProduct = ({ product }) => (
+  <article className="flex items-center gap-3">
+    <div className="size-16 shrink-0 overflow-hidden rounded-xl bg-sky-50">
+      <ProductImage src={product.image} alt={product.name} className="h-full w-full object-cover" />
+    </div>
+    <h2 className="line-clamp-2 text-sm leading-6 font-bold text-slate-800">{product.name}</h2>
+  </article>
+);
 
 export default MiniProduct;
