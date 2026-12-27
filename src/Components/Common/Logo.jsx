@@ -36,7 +36,7 @@ const Logo = ({ tone = "dark", markClassName = "size-10", showTagline = true }) 
   <span className="flex items-center gap-2.5">
     <LogoMark className={markClassName} />
     <span className="flex flex-col leading-none">
-      <span className={`text-xl font-black tracking-tight ${tone === "light" ? "text-white" : "text-ink"}`}>
+      <span className={`text-xl font-bold tracking-tight ${tone === "light" ? "text-white" : "text-ink"}`}>
         شاپینو
       </span>
       {showTagline ? (

@@ -74,7 +74,7 @@ describe("sample catalog service", () => {
 
   it("filters by root category, sub-category and search term", async () => {
     const byCategory = await getProducts({ category: "cat-mobile", limit: 50 });
-    expect(byCategory.products).toHaveLength(3);
+    expect(byCategory.products).toHaveLength(4);
     expect(byCategory.products.every((p) => p.categoryId === "cat-mobile")).toBe(true);
     // Mega-menu links pass any level id through subCategory.
     const bySub = await getProducts({ subCategory: "cat-audio", limit: 50 });
@@ -94,6 +94,17 @@ describe("sample catalog service", () => {
     const page2 = await getProducts({ page: 2, limit: 10 });
     expect(page2.products).toHaveLength(10);
     expect(page2.pagination.totalPages).toBe(3);
+  });
+
+  it("has at least one product in every sub-category (no empty categories)", async () => {
+    const categories = await getCategories();
+    const { products } = await getProducts({ limit: 100 });
+    for (const category of categories) {
+      expect(products.some((p) => p.categoryId === category.id)).toBe(true);
+      for (const sub of category.subCategories) {
+        expect(products.some((p) => p.subCategoryId === sub.id)).toBe(true);
+      }
+    }
   });
 
   it("fetches one product and rejects unknown ids with 404", async () => {

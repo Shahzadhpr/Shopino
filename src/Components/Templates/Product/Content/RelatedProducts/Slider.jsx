@@ -3,7 +3,7 @@ import { Autoplay } from "swiper/modules";
 import "swiper/css";
 import ProductCard from "@/Components/Common/Cards/ProductCard";
 
-// Related products rail (real API products, autoplay pauses on interaction).
+// Related products rail (sample products, autoplay pauses on interaction).
 const Slider = ({ products = [] }) => (
   <Swiper
     modules={[Autoplay]}

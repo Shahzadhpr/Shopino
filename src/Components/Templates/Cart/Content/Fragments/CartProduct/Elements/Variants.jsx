@@ -1,17 +1,17 @@
-import { MdShoppingBag, MdVerified } from "react-icons/md";
+import { TbBuildingStore, TbPackage } from "react-icons/tb";
 import { toFa } from "@/lib/format";
 
 // Cart item meta: seller name and remaining stock of that offer.
 const Variants = ({ sellerName, stock = 0 }) => (
-  <div className="space-y-2 text-slate-500 select-none">
-    <p className="flex items-center gap-2 text-sm">
-      <MdShoppingBag className="text-lg text-sky-500" aria-hidden="true" />
+  <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-medium text-muted">
+    <span className="flex items-center gap-1.5">
+      <TbBuildingStore className="text-base text-brand-600" aria-hidden="true" />
       {sellerName}
-    </p>
-    <p className="flex items-center gap-2 text-xs">
-      <MdVerified className="text-lg text-sky-500" aria-hidden="true" />
+    </span>
+    <span className={`flex items-center gap-1.5 ${stock > 0 && stock <= 5 ? "font-semibold text-accent-600" : ""}`}>
+      <TbPackage className="text-base text-brand-600" aria-hidden="true" />
       {stock > 0 ? `موجودی فروشنده: ${toFa(stock)} عدد` : "موجودی نامشخص"}
-    </p>
+    </span>
   </div>
 );
 

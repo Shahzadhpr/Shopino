@@ -20,6 +20,8 @@ const normalizeSeller = (entry) => {
     sellerName: typeof seller === "object" ? seller?.name ?? "فروشنده شاپینو" : "فروشنده شاپینو",
     sellerCity: typeof seller === "object" ? seller?.city ?? null : null,
     sellerRating: typeof seller === "object" ? Number(seller?.rating) || 0 : 0,
+    sellerSalesCount: typeof seller === "object" ? Number(seller?.salesCount) || 0 : 0,
+    isOfficial: typeof seller === "object" ? Boolean(seller?.isOfficial) : false,
     price: Number(entry?.price) || 0,
     stock: Number(entry?.stock) || 0,
   };
@@ -193,4 +195,19 @@ export const getProduct = async (id) => {
     throw error;
   }
   return toProduct(sample);
+};
+
+// Fresh cart snapshot for one offer, or null when it no longer exists.
+export const resolveCartSnapshot = (productId, sellerId) => {
+  const sample = SAMPLE_PRODUCTS.find((product) => product.id === productId);
+  const offer = sample?.sellers.find((entry) => entry.sellerId === sellerId);
+  if (!sample || !offer) return null;
+  return {
+    name: sample.name,
+    image: `/assets/products/${sample.id}.svg`,
+    price: offer.price,
+    discount: sample.discount,
+    stock: offer.stock,
+    sellerName: sellerById(sellerId).name,
+  };
 };

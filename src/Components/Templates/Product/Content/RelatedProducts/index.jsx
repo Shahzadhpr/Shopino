@@ -1,11 +1,12 @@
+import SectionTitle from "@/Components/Common/SectionTitle";
 import Slider from "./Slider";
 
-// Related products section; hidden entirely when the API returns none.
+// Related products rail; hidden entirely when there are none.
 const RelatedProducts = ({ products = [] }) => {
   if (!products.length) return null;
   return (
-    <section className="space-y-4 rounded-2xl border border-sky-100 bg-white p-5 shadow-sm shadow-sky-50">
-      <h2 className="text-lg font-black text-slate-700">محصولات مرتبط</h2>
+    <section className="space-y-4 rounded-3xl border border-line bg-surface p-5 shadow-soft sm:p-6">
+      <SectionTitle text="محصولات مرتبط" description="کالاهای هم‌دسته‌ای که خریداران دیگر هم دیده‌اند" />
       <Slider products={products} />
     </section>
   );

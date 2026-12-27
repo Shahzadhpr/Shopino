@@ -27,7 +27,7 @@ const ProductCard = ({ product }) => {
           className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
         />
         {product.discount > 0 ? (
-          <span className="absolute top-3 right-3 rounded-full bg-accent-500 px-2.5 py-1 text-xs font-black text-white shadow-soft">
+          <span className="absolute top-3 right-3 rounded-full bg-accent-500 px-2.5 py-1 text-xs font-bold text-white shadow-soft">
             {toFa(product.discount)}٪ تخفیف
           </span>
         ) : null}
@@ -69,7 +69,7 @@ const ProductCard = ({ product }) => {
             ) : (
               <span />
             )}
-            <p className="flex items-center gap-1 text-base font-black text-ink">
+            <p className="flex items-center gap-1 text-base font-bold text-ink">
               {product.price > 0 ? formatPrice(finalPrice) : "تماس بگیرید"}
               {product.price > 0 ? <span className="text-xs font-medium text-muted">تومان</span> : null}
             </p>

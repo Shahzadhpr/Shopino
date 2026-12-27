@@ -1,12 +1,13 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createComment, getComments } from "@/services/comments.service";
 
-const PAGE_SIZE = 10;
+const PAGE_SIZE = 4;
 
-// Cursor-paginated comments with load-more and optimistic-safe submit.
+// Sample comments with sort, cursor load-more, summary and local submit.
 const useComments = (productId) => {
   const [comments, setComments] = useState([]);
-  const [nextCursor, setNextCursor] = useState(null);
+  const [summary, setSummary] = useState(null);
+  const [sort, setSort] = useState("newest");
   const [hasNextPage, setHasNextPage] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [isLoadingMore, setIsLoadingMore] = useState(false);
@@ -15,26 +16,26 @@ const useComments = (productId) => {
   const cursorRef = useRef(null);
   const hasNextRef = useRef(false);
 
-  // Fetch the first page (also used as retry after an error).
+  // Fetch the first page for the current sort (also used as retry).
   const reload = useCallback(async () => {
     if (!productId) return;
     const requestId = ++requestRef.current;
     setIsLoading(true);
     setError(null);
     try {
-      const page = await getComments(productId, { limit: PAGE_SIZE });
+      const page = await getComments(productId, { limit: PAGE_SIZE, sort });
       if (requestRef.current !== requestId) return;
       setComments(page.comments);
+      setSummary(page.summary);
       cursorRef.current = page.nextCursor;
       hasNextRef.current = page.hasNextPage;
-      setNextCursor(page.nextCursor);
       setHasNextPage(page.hasNextPage);
     } catch (err) {
       if (requestRef.current === requestId) setError(err);
     } finally {
       if (requestRef.current === requestId) setIsLoading(false);
     }
-  }, [productId]);
+  }, [productId, sort]);
 
   // Append the next cursor page, de-duplicating by comment id.
   const loadMore = useCallback(async () => {
@@ -44,6 +45,7 @@ const useComments = (productId) => {
       const page = await getComments(productId, {
         limit: PAGE_SIZE,
         cursor: cursorRef.current,
+        sort,
       });
       setComments((previous) => {
         const seen = new Set(previous.map((comment) => comment.id));
@@ -51,27 +53,20 @@ const useComments = (productId) => {
       });
       cursorRef.current = page.nextCursor;
       hasNextRef.current = page.hasNextPage;
-      setNextCursor(page.nextCursor);
       setHasNextPage(page.hasNextPage);
     } catch (err) {
       setError(err);
     } finally {
       setIsLoadingMore(false);
     }
-  }, [productId, isLoadingMore]);
+  }, [productId, isLoadingMore, sort]);
 
-  // Post a comment, then show the server copy (refetch if none was returned).
+  // Save a comment locally, then refresh so summary and order stay correct.
   const submit = useCallback(
-    async ({ content, rating }) => {
-      const created = await createComment({ productId, content, rating });
-      if (created?.id || created?.content) {
-        setComments((previous) => [
-          { ...created, id: created.id ?? `local-${Date.now()}` },
-          ...previous,
-        ]);
-      } else {
-        await reload();
-      }
+    async ({ content, rating, title, authorName }) => {
+      const created = await createComment({ productId, content, rating, title, authorName });
+      setSort("newest");
+      await reload();
       return created;
     },
     [productId, reload],
@@ -86,8 +81,10 @@ const useComments = (productId) => {
 
   return {
     comments,
+    summary,
+    sort,
+    setSort,
     hasNextPage,
-    nextCursor,
     isLoading,
     isLoadingMore,
     error,

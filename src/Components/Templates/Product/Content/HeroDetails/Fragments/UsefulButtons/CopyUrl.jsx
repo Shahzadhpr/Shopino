@@ -1,11 +1,13 @@
-import { useState } from "react";
-import { FaCheck, FaShare } from "react-icons/fa6";
+import { useEffect, useRef, useState } from "react";
+import { TbCheck, TbShare3 } from "react-icons/tb";
 import { toast } from "sonner";
-import Tooltip from "@/Components/Ui/Tooltip";
 
 // Share the product: native share sheet when available, clipboard otherwise.
 const CopyUrl = ({ title = "" }) => {
   const [copied, setCopied] = useState(false);
+  const timerRef = useRef(null);
+
+  useEffect(() => () => clearTimeout(timerRef.current), []);
 
   const share = async () => {
     // Only ever share this site's own URL, never an injected target.
@@ -18,7 +20,7 @@ const CopyUrl = ({ title = "" }) => {
       await navigator.clipboard.writeText(url);
       setCopied(true);
       toast.success("لینک محصول کپی شد");
-      setTimeout(() => setCopied(false), 2000);
+      timerRef.current = setTimeout(() => setCopied(false), 2000);
     } catch (err) {
       // User dismissed the share sheet; that is not an error.
       if (err?.name !== "AbortError") toast.error("اشتراک‌گذاری ناموفق بود");
@@ -26,16 +28,18 @@ const CopyUrl = ({ title = "" }) => {
   };
 
   return (
-    <Tooltip text={copied ? "با موفقیت کپی شد" : "اشتراک گذاری"}>
-      <button
-        type="button"
-        aria-label="اشتراک گذاری محصول"
-        onClick={share}
-        className="flex size-9 items-center justify-center rounded-lg border border-sky-200 bg-white text-slate-600 transition hover:border-sky-400 hover:text-blue-600"
-      >
-        {copied ? <FaCheck className="text-emerald-500" /> : <FaShare />}
-      </button>
-    </Tooltip>
+    <button
+      type="button"
+      onClick={share}
+      className="flex items-center gap-1.5 rounded-full border border-line bg-surface px-3.5 py-2 text-xs font-semibold text-ink-soft shadow-soft transition-colors hover:border-brand-300 hover:text-brand-700"
+    >
+      {copied ? (
+        <TbCheck className="text-base text-brand-600" aria-hidden="true" />
+      ) : (
+        <TbShare3 className="text-base" aria-hidden="true" />
+      )}
+      {copied ? "کپی شد" : "اشتراک‌گذاری"}
+    </button>
   );
 };
 

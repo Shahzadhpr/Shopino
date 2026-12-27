@@ -461,6 +461,35 @@ export const SAMPLE_PRODUCTS = [
       { sellerId: "seller-shopino", price: 12200000, stock: 5 },
     ],
   },
+  {
+    id: "p-nova-charger-67w", name: "شارژر سریع نوا ۶۷ وات با کابل تایپ‌سی", brand: "نوا",
+    categoryId: "cat-mobile", subCategoryId: "sub-mobile-accessories", art: "charger",
+    palette: ["#effaf7", "#b2e4da", "#0f766e", "#ff6b4a"], discount: 25, rating: 4.7,
+    commentCount: 318, salesCount: 8940, createdAt: "2026-12-25", amazing: false,
+    description: "شارژ سریع ۶۷ واتی با محافظ حرارتی و کابل بافته یک‌متری؛ گوشی را در نیم ساعت تا ۷۰٪ شارژ می‌کند.",
+    colors: [{ name: "سفید", hex: "#fafaf7" }, { name: "مشکی", hex: "#0b1f2a" }],
+    customFields: { "توان خروجی": "۶۷ وات", "درگاه": "USB-C", "طول کابل": "۱ متر بافته" },
+    tags: ["شارژ سریع", "لوازم جانبی"],
+    sellers: [
+      { sellerId: "seller-mobilecenter", price: 685000, stock: 84 },
+      { sellerId: "seller-shopino", price: 720000, stock: 67 },
+      { sellerId: "seller-techland", price: 745000, stock: 41 },
+    ],
+  },
+  {
+    id: "p-vita-strap-sport", name: "بند ورزشی ساعت هوشمند ویتا مدل اسپورت", brand: "ویتا",
+    categoryId: "cat-watch", subCategoryId: "sub-watch-accessories", art: "strap",
+    palette: ["#fff3ef", "#ffc9b8", "#ff6b4a", "#0f766e"], discount: 20, rating: 4.5,
+    commentCount: 96, salesCount: 2730, createdAt: "2026-12-24", amazing: false,
+    description: "بند سیلیکونی سبک و ضدتعریق با قفل مغناطیسی؛ سازگار با ویتا واچ و بیشتر ساعت‌های ۲۲ میلی‌متری.",
+    colors: [{ name: "مرجانی", hex: "#ff6b4a" }, { name: "سبز", hex: "#0f766e" }, { name: "مشکی", hex: "#0b1f2a" }],
+    customFields: { "جنس بند": "سیلیکون ضدتعریق", "سایز": "۲۲ میلی‌متر", "قفل": "مغناطیسی" },
+    tags: ["ورزشی", "ضدتعریق"],
+    sellers: [
+      { sellerId: "seller-shopino", price: 385000, stock: 58 },
+      { sellerId: "seller-sportplus", price: 410000, stock: 33 },
+    ],
+  },
 ];
 
 // Sample hero banners: rotating main-panel copy for the home hero.

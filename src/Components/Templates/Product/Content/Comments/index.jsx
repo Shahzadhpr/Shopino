@@ -1,16 +1,54 @@
 import { useEffect, useRef } from "react";
-import { BsStars } from "react-icons/bs";
 import Comment from "@/Components/Common/Cards/Comment";
+import SectionTitle from "@/Components/Common/SectionTitle";
 import { CommentSkeleton } from "@/Components/Common/Skeleton";
+import StarRating from "@/Components/Common/StarRating";
+import { toFa } from "@/lib/format";
 import CreateComment from "./Fragments/CreateComment";
 
-// Comments section: AI summary, cursor list with infinite scroll + load more.
-const ProductComments = ({ product, commentsState }) => {
-  const { comments, hasNextPage, isLoading, isLoadingMore, error, reload, loadMore, submit } =
-    commentsState;
+const SORTS = [
+  { id: "newest", label: "جدیدترین" },
+  { id: "rating", label: "بیشترین امتیاز" },
+  { id: "helpful", label: "مفیدترین" },
+];
+
+// Rating summary panel: average score plus per-star distribution bars.
+const Summary = ({ summary }) => {
+  if (!summary?.total) return null;
+  return (
+    <div className="flex flex-col gap-4 rounded-3xl bg-canvas p-4 sm:flex-row sm:items-center sm:gap-8">
+      <div className="text-center sm:min-w-28">
+        <p className="text-3xl font-bold text-ink">{summary.average.toLocaleString("fa-IR")}</p>
+        <StarRating value={summary.average} size="text-sm" />
+        <p className="mt-1 text-[11px] font-medium text-muted">از {toFa(summary.total)} دیدگاه</p>
+      </div>
+      <ul className="flex-1 space-y-1.5" aria-label="توزیع امتیازها">
+        {summary.distribution.map(({ star, count }) => (
+          <li key={star} className="flex items-center gap-2 text-[11px] font-medium text-muted">
+            <span className="w-10 shrink-0">{toFa(star)} ستاره</span>
+            <span className="h-2 flex-1 overflow-hidden rounded-full bg-line">
+              <span
+                className="block h-full rounded-full bg-gradient-to-l from-accent-500 to-brand-500 transition-all duration-500"
+                style={{ width: `${summary.total ? (count / summary.total) * 100 : 0}%` }}
+              />
+            </span>
+            <span className="w-6 shrink-0 text-left">{toFa(count)}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+};
+
+// Comments section: summary, sort pills, infinite list and local submit.
+const ProductComments = ({ commentsState }) => {
+  const {
+    comments, summary, sort, setSort, hasNextPage,
+    isLoading, isLoadingMore, error, reload, loadMore, submit,
+  } = commentsState;
   const sentinelRef = useRef(null);
 
-  // Infinite scroll: fetch the next cursor page as the sentinel nears view.
+  // Infinite scroll: fetch the next page as the sentinel nears view.
   useEffect(() => {
     const sentinel = sentinelRef.current;
     if (!sentinel || !hasNextPage) return undefined;
@@ -28,24 +66,10 @@ const ProductComments = ({ product, commentsState }) => {
     <section
       id="product-comments"
       tabIndex={-1}
-      className="scroll-mt-24 space-y-6 rounded-2xl border border-sky-100 bg-white p-5 shadow-sm shadow-sky-50 outline-none"
+      className="scroll-mt-40 space-y-5 rounded-3xl border border-line bg-surface p-5 shadow-soft outline-none sm:p-6"
     >
-      <h2 className="text-lg font-black text-slate-700">نظرات کاربران</h2>
-
-      {product.commentSummary ? (
-        <div className="space-y-3 rounded-2xl bg-sky-50/80 p-4">
-          <p className="flex items-center gap-2 text-sm font-black text-slate-700">
-            <span className="flex size-8 items-center justify-center rounded-lg bg-blue-600 text-white">
-              <BsStars aria-hidden="true" />
-            </span>
-            خلاصه دیدگاه‌های خریدارها
-            <span className="text-xs font-normal text-slate-400">تولیدشده با هوش مصنوعی</span>
-          </p>
-          <p className="text-sm leading-7 whitespace-pre-line text-slate-600">
-            {product.commentSummary}
-          </p>
-        </div>
-      ) : null}
+      <SectionTitle text="دیدگاه خریداران" description="تجربه واقعی خریداران این محصول در شاپینو" />
+      <Summary summary={summary} />
 
       <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-8">
         <div className="lg:col-span-3">
@@ -53,18 +77,36 @@ const ProductComments = ({ product, commentsState }) => {
         </div>
 
         <div className="space-y-4 lg:col-span-5">
+          <div className="flex flex-wrap gap-2" role="group" aria-label="مرتب‌سازی دیدگاه‌ها">
+            {SORTS.map((entry) => (
+              <button
+                key={entry.id}
+                type="button"
+                aria-pressed={sort === entry.id}
+                onClick={() => setSort(entry.id)}
+                className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                  sort === entry.id
+                    ? "bg-brand-600 text-white shadow-soft"
+                    : "border border-line bg-surface text-ink-soft hover:border-brand-300 hover:text-brand-700"
+                }`}
+              >
+                {entry.label}
+              </button>
+            ))}
+          </div>
+
           {isLoading ? (
             <>
               <CommentSkeleton />
               <CommentSkeleton />
             </>
           ) : error && !comments.length ? (
-            <div className="rounded-2xl border border-red-100 bg-red-50 p-6 text-center text-sm text-red-600">
-              <p>دریافت نظرات ناموفق بود.</p>
+            <div className="rounded-3xl border border-accent-100 bg-accent-50 p-6 text-center text-sm text-accent-700">
+              <p>دریافت دیدگاه‌ها ناموفق بود.</p>
               <button
                 type="button"
                 onClick={reload}
-                className="mt-3 rounded-lg bg-blue-600 px-4 py-2 font-bold text-white"
+                className="mt-3 rounded-full bg-brand-600 px-5 py-2 font-semibold text-white"
               >
                 تلاش دوباره
               </button>
@@ -81,19 +123,19 @@ const ProductComments = ({ product, commentsState }) => {
                     type="button"
                     onClick={loadMore}
                     disabled={isLoadingMore}
-                    className="flex items-center gap-2 rounded-xl border border-sky-200 bg-white px-5 py-2.5 text-sm font-bold text-blue-600 transition hover:bg-sky-50"
+                    className="flex items-center gap-2 rounded-full border border-line bg-surface px-5 py-2.5 text-sm font-semibold text-brand-700 shadow-soft transition-colors hover:border-brand-300 hover:bg-brand-50"
                   >
                     {isLoadingMore ? (
-                      <span className="size-4 animate-spin rounded-full border-2 border-sky-200 border-t-blue-600" />
+                      <span className="size-4 animate-spin rounded-full border-2 border-brand-100 border-t-brand-600" />
                     ) : null}
-                    بارگذاری نظرات بیشتر
+                    دیدگاه‌های بیشتر
                   </button>
                 </div>
               ) : null}
             </>
           ) : (
-            <p className="rounded-2xl border border-sky-100 bg-sky-50/50 p-6 text-center text-sm text-slate-500">
-              هنوز نظری برای این محصول ثبت نشده است؛ اولین نفر باشید.
+            <p className="rounded-3xl border border-line bg-canvas p-6 text-center text-sm text-muted">
+              هنوز دیدگاهی برای این محصول ثبت نشده است؛ اولین نفر باشید.
             </p>
           )}
         </div>

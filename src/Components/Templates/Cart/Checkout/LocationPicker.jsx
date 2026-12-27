@@ -1,15 +1,9 @@
-import { useEffect } from "react";
-import { MapContainer, Marker, TileLayer, useMap, useMapEvents } from "react-leaflet";
+import { useEffect, useMemo } from "react";
+import { MapContainer, Marker, Popup, TileLayer, useMap, useMapEvents } from "react-leaflet";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
-
-// Pin icon as inline SVG so no marker image assets are needed.
-const pinIcon = L.divIcon({
-  className: "",
-  html: '<div style="width:26px;height:26px;border-radius:50% 50% 50% 0;background:#2563eb;transform:rotate(-45deg);border:3px solid #fff;box-shadow:0 2px 8px rgba(37,99,235,.5)"></div>',
-  iconSize: [26, 26],
-  iconAnchor: [13, 24],
-});
+import { TbMapPin } from "react-icons/tb";
+import { MAP_ATTRIBUTION, MAP_TILE_URL, makeThemedPin } from "@/lib/mapTheme";
 
 // Report map clicks as the chosen delivery coordinates.
 const ClickHandler = ({ onPick }) => {
@@ -19,34 +13,49 @@ const ClickHandler = ({ onPick }) => {
   return null;
 };
 
-// Recenter the map when coordinates arrive from geolocation.
-const Recenter = ({ coordinates }) => {
+// Fly to the selected city or the picked point when it changes.
+const Recenter = ({ coordinates, center }) => {
   const map = useMap();
   useEffect(() => {
-    if (coordinates) map.setView([coordinates.lat, coordinates.lng], Math.max(map.getZoom(), 13));
-  }, [coordinates, map]);
+    if (coordinates) {
+      map.flyTo([coordinates.lat, coordinates.lng], Math.max(map.getZoom(), 14), { duration: 0.7 });
+    } else if (center) {
+      map.flyTo([center.lat, center.lng], 12, { duration: 0.7 });
+    }
+  }, [coordinates, center, map]);
   return null;
 };
 
-// Delivery location picker: click the map to drop the pin.
-const LocationPicker = ({ coordinates, onPick }) => (
-  <div className="overflow-hidden rounded-xl border border-sky-100">
-    <MapContainer
-      center={coordinates ? [coordinates.lat, coordinates.lng] : [35.6892, 51.389]}
-      zoom={coordinates ? 13 : 11}
-      scrollWheelZoom={false}
-      className="z-0 h-56 w-full"
-      aria-label="نقشه انتخاب موقعیت تحویل"
-    >
-      <TileLayer
-        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-        url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-      />
-      <ClickHandler onPick={onPick} />
-      <Recenter coordinates={coordinates} />
-      {coordinates ? <Marker position={[coordinates.lat, coordinates.lng]} icon={pinIcon} /> : null}
-    </MapContainer>
-  </div>
-);
+// Themed delivery picker: click the map to drop the coral pin.
+const LocationPicker = ({ coordinates, center, onPick }) => {
+  const pinIcon = useMemo(() => makeThemedPin(L, "user"), []);
+  const initial = coordinates ?? center ?? { lat: 35.6892, lng: 51.389 };
+  return (
+    <div className="shopino-map relative overflow-hidden rounded-3xl border border-line shadow-soft">
+      <span className="pointer-events-none absolute top-3 right-3 z-[500] flex items-center gap-1.5 rounded-full bg-white/90 py-1.5 pr-2.5 pl-3.5 text-xs font-semibold text-ink shadow-soft backdrop-blur">
+        <span className="flex size-6 items-center justify-center rounded-full bg-accent-500 text-white">
+          <TbMapPin aria-hidden="true" />
+        </span>
+        {coordinates ? "موقعیت تحویل مشخص شد" : "روی نقشه کلیک کنید"}
+      </span>
+      <MapContainer
+        center={[initial.lat, initial.lng]}
+        zoom={coordinates ? 14 : 12}
+        scrollWheelZoom={false}
+        className="z-0 h-60 w-full"
+        aria-label="نقشه انتخاب موقعیت تحویل"
+      >
+        <TileLayer attribution={MAP_ATTRIBUTION} url={MAP_TILE_URL} />
+        <ClickHandler onPick={onPick} />
+        <Recenter coordinates={coordinates} center={center} />
+        {coordinates ? (
+          <Marker position={[coordinates.lat, coordinates.lng]} icon={pinIcon}>
+            <Popup>موقعیت تحویل سفارش</Popup>
+          </Marker>
+        ) : null}
+      </MapContainer>
+    </div>
+  );
+};
 
 export default LocationPicker;

@@ -12,7 +12,7 @@ const StarRating = ({ value = 0, onChange = null, size = "text-base" }) => {
           star <= Math.round(rating) ? (
             <FaStar key={star} className="text-amber-400" aria-hidden="true" />
           ) : (
-            <FaRegStar key={star} className="text-slate-300" aria-hidden="true" />
+            <FaRegStar key={star} className="text-line" aria-hidden="true" />
           ),
         )}
       </span>
@@ -33,7 +33,7 @@ const StarRating = ({ value = 0, onChange = null, size = "text-base" }) => {
           {star <= rating ? (
             <FaStar className="text-amber-400" aria-hidden="true" />
           ) : (
-            <FaRegStar className="text-slate-300" aria-hidden="true" />
+            <FaRegStar className="text-line" aria-hidden="true" />
           )}
         </button>
       ))}

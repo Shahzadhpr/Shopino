@@ -1,11 +1,11 @@
 import CopyUrl from "./CopyUrl";
 import FocusOnComments from "./FocusOnComments";
 
-// Product quick actions: share + jump to comments.
-const UsefulButtons = ({ title }) => (
-  <div className="flex items-center gap-2">
+// Product quick actions: share + smooth-scroll to comments.
+const UsefulButtons = ({ title, commentCount }) => (
+  <div className="flex flex-wrap items-center gap-2">
     <CopyUrl title={title} />
-    <FocusOnComments />
+    <FocusOnComments count={commentCount} />
   </div>
 );
 

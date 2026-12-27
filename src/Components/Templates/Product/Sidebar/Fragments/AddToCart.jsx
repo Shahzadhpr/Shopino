@@ -1,16 +1,28 @@
-import { FaCartPlus } from "react-icons/fa6";
+import { TbBolt, TbShoppingCartPlus } from "react-icons/tb";
 
-// Add-to-cart button; disabled with a clear label when the offer is out of stock.
-const AddToCart = ({ disabled = false, onAdd }) => (
-  <button
-    type="button"
-    disabled={disabled}
-    onClick={onAdd}
-    className="flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-blue-600 text-sm font-bold text-white shadow-lg shadow-blue-500/25 transition hover:bg-blue-700"
-  >
-    <FaCartPlus aria-hidden="true" />
-    {disabled ? "ناموجود" : "افزودن به سبد خرید"}
-  </button>
+// Add-to-cart + buy-now pill actions; disabled when the offer is sold out.
+const AddToCart = ({ disabled = false, onAdd, onBuyNow }) => (
+  <div className="space-y-2">
+    <button
+      type="button"
+      disabled={disabled}
+      onClick={onAdd}
+      className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-brand-600 text-sm font-semibold text-white shadow-soft transition-colors hover:bg-brand-700 disabled:bg-line disabled:text-muted"
+    >
+      <TbShoppingCartPlus className="text-lg" aria-hidden="true" />
+      {disabled ? "ناموجود" : "افزودن به سبد خرید"}
+    </button>
+    {!disabled ? (
+      <button
+        type="button"
+        onClick={onBuyNow}
+        className="flex h-11 w-full items-center justify-center gap-2 rounded-full border border-accent-200 bg-accent-50 text-sm font-semibold text-accent-700 transition-colors hover:border-accent-400 hover:bg-accent-100"
+      >
+        <TbBolt className="text-lg" aria-hidden="true" />
+        خرید فوری
+      </button>
+    ) : null}
+  </div>
 );
 
 export default AddToCart;

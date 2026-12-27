@@ -5,7 +5,7 @@ import { TbChevronLeft } from "react-icons/tb";
 const SectionTitle = ({ text, description, href, linkText = "مشاهده همه" }) => (
   <div className="w-full">
     <div className="flex items-center gap-4">
-      <h2 className="flex shrink-0 items-center gap-2.5 text-xl font-black text-ink sm:text-2xl">
+      <h2 className="flex shrink-0 items-center gap-2.5 text-xl font-bold text-ink sm:text-2xl">
         <span className="h-7 w-1.5 rounded-full bg-linear-to-b from-accent-500 to-brand-600" aria-hidden="true" />
         {text}
       </h2>

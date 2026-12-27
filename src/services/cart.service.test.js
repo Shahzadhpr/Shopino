@@ -72,8 +72,17 @@ describe("normalizeCart + invoice", () => {
     expect(invoice.discountAmount).toBe(20000);
     expect(invoice.net).toBe(230000);
     expect(invoice.tax).toBe(20700);
-    expect(invoice.total).toBe(250700);
+    expect(invoice.shipping).toBe(49000);
+    expect(invoice.total).toBe(299700);
     expect(invoice.count).toBe(3);
+  });
+
+  it("ships free over the threshold and prices express/pickup", () => {
+    const big = [{ price: 600000, discount: 0, quantity: 1 }];
+    expect(calculateInvoice(big).shipping).toBe(0);
+    expect(calculateInvoice(big, { deliveryMethod: "express" }).shipping).toBe(89000);
+    expect(calculateInvoice(big, { deliveryMethod: "pickup" }).shipping).toBe(0);
+    expect(calculateInvoice([]).total).toBe(0);
   });
 
   it("clamps quantities and only allows https payment URLs", () => {

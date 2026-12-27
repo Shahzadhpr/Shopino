@@ -1,25 +1,16 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { MapContainer, Marker, Popup, TileLayer, useMap } from "react-leaflet";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { toast } from "sonner";
-import { TbCurrentLocation, TbExternalLink } from "react-icons/tb";
+import { TbCurrentLocation, TbExternalLink, TbMapPin } from "react-icons/tb";
 
 import { distanceKm, formatDistance } from "@/lib/geo";
+import { MAP_ATTRIBUTION, MAP_TILE_URL, makeThemedPin } from "@/lib/mapTheme";
 
-// Store pin (existing footer address: Tehran, Valiasr St.) as inline SVG.
+// Store location (footer address: Tehran, Valiasr St.).
 export const STORE_LOCATION = { lat: 35.7219, lng: 51.409 };
 export const STORE_ADDRESS = "تهران، خیابان ولیعصر، پلاک ۱۲۳";
-
-const makePin = (color) =>
-  L.divIcon({
-    className: "",
-    html: `<div style="width:26px;height:26px;border-radius:50% 50% 50% 0;background:${color};transform:rotate(-45deg);border:3px solid #fff;box-shadow:0 2px 8px rgba(37,99,235,.5)"></div>`,
-    iconSize: [26, 26],
-    iconAnchor: [13, 24],
-  });
-const storeIcon = makePin("#2563eb");
-const userIcon = makePin("#0ea5e9");
 
 // Fit both pins in view once the user shares their location.
 const FitBounds = ({ userLocation }) => {
@@ -31,18 +22,20 @@ const FitBounds = ({ userLocation }) => {
           [STORE_LOCATION.lat, STORE_LOCATION.lng],
           [userLocation.lat, userLocation.lng],
         ],
-        { padding: [40, 40] },
+        { padding: [48, 48] },
       );
     }
   }, [userLocation, map]);
   return null;
 };
 
-// Read-only store map with optional user location + distance.
+// Themed store map: soft tiles, custom pins, pill controls and popup.
 const StoreMap = ({ heightClass = "h-72" }) => {
   const [userLocation, setUserLocation] = useState(null);
   const [locating, setLocating] = useState(false);
   const distance = userLocation ? distanceKm(userLocation, STORE_LOCATION) : null;
+  const storeIcon = useMemo(() => makeThemedPin(L, "store"), []);
+  const userIcon = useMemo(() => makeThemedPin(L, "user"), []);
 
   // Ask the browser for the user's position; never store or send it anywhere.
   const locateMe = () => {
@@ -66,7 +59,13 @@ const StoreMap = ({ heightClass = "h-72" }) => {
 
   return (
     <div className="space-y-3">
-      <div className="overflow-hidden rounded-2xl border border-sky-100 shadow-sm">
+      <div className="shopino-map relative overflow-hidden rounded-3xl border border-line shadow-soft">
+        <span className="pointer-events-none absolute top-3 right-3 z-[500] flex items-center gap-1.5 rounded-full bg-white/90 py-1.5 pr-2.5 pl-3.5 text-xs font-semibold text-ink shadow-soft backdrop-blur">
+          <span className="flex size-6 items-center justify-center rounded-full bg-brand-600 text-white">
+            <TbMapPin aria-hidden="true" />
+          </span>
+          فروشگاه مرکزی شاپینو
+        </span>
         <MapContainer
           center={[STORE_LOCATION.lat, STORE_LOCATION.lng]}
           zoom={14}
@@ -74,12 +73,13 @@ const StoreMap = ({ heightClass = "h-72" }) => {
           className={`z-0 w-full ${heightClass}`}
           aria-label="نقشه موقعیت فروشگاه شاپینو"
         >
-          <TileLayer
-            attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-            url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-          />
+          <TileLayer attribution={MAP_ATTRIBUTION} url={MAP_TILE_URL} />
           <Marker position={[STORE_LOCATION.lat, STORE_LOCATION.lng]} icon={storeIcon}>
-            <Popup>فروشگاه شاپینو — {STORE_ADDRESS}</Popup>
+            <Popup>
+              <strong className="font-bold text-brand-700">فروشگاه شاپینو</strong>
+              <br />
+              {STORE_ADDRESS}
+            </Popup>
           </Marker>
           {userLocation ? (
             <Marker position={[userLocation.lat, userLocation.lng]} icon={userIcon}>
@@ -89,12 +89,12 @@ const StoreMap = ({ heightClass = "h-72" }) => {
           <FitBounds userLocation={userLocation} />
         </MapContainer>
       </div>
-      <div className="flex flex-wrap items-center gap-3 text-sm">
+      <div className="flex flex-wrap items-center gap-2.5 text-sm">
         <button
           type="button"
           onClick={locateMe}
           disabled={locating}
-          className="flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2 font-medium text-white duration-150 hover:bg-blue-700 disabled:opacity-60"
+          className="flex items-center gap-2 rounded-full bg-brand-600 px-4 py-2 text-sm font-semibold text-white shadow-soft transition-colors hover:bg-brand-700 disabled:opacity-60"
         >
           <TbCurrentLocation aria-hidden="true" className="text-lg" />
           {locating ? "در حال مکان‌یابی…" : "موقعیت من کجاست؟"}
@@ -103,13 +103,13 @@ const StoreMap = ({ heightClass = "h-72" }) => {
           href={`https://www.openstreetmap.org/?mlat=${STORE_LOCATION.lat}&mlon=${STORE_LOCATION.lng}#map=15/${STORE_LOCATION.lat}/${STORE_LOCATION.lng}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center gap-1 font-medium text-blue-600 hover:underline"
+          className="flex items-center gap-1.5 rounded-full border border-line bg-surface px-4 py-2 text-sm font-semibold text-brand-700 shadow-soft transition-colors hover:border-brand-300 hover:bg-brand-50"
         >
           مسیریابی در نقشه
           <TbExternalLink aria-hidden="true" />
         </a>
         {distance != null ? (
-          <span className="rounded-full bg-sky-50 px-3 py-1 text-xs font-bold text-blue-700">
+          <span className="rounded-full bg-accent-50 px-3.5 py-1.5 text-xs font-semibold text-accent-700">
             فاصله شما تا فروشگاه: {formatDistance(distance)}
           </span>
         ) : null}
