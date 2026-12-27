@@ -1,12 +1,8 @@
-import clsx from 'clsx'
-import React from 'react'
+import clsx from "clsx";
 
-const TableBody = ({children, className}) => {
-  return (
-    <div className={clsx('py-0! divide-y divide-zinc-200 overflow-visible', className)}>
-        {children}
-    </div>
-  )
-}
+// Table body with row dividers.
+const TableBody = ({ children, className = "" }) => (
+  <tbody className={clsx("divide-y divide-sky-50", className)}>{children}</tbody>
+);
 
-export default TableBody
+export default TableBody;

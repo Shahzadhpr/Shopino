@@ -1,11 +1,12 @@
-import React from 'react'
+import clsx from "clsx";
 
-const Table = ({children}) => {
-  return (
-    <div className='primary-border  bg-white *:p-2 rounded-xl'>
+// Semantic table with horizontal scroll on small screens.
+const Table = ({ children, className = "", label }) => (
+  <div className="overflow-x-auto">
+    <table aria-label={label} className={clsx("w-full min-w-[640px] border-collapse text-start", className)}>
       {children}
-    </div>
-  )
-}
+    </table>
+  </div>
+);
 
-export default Table
+export default Table;

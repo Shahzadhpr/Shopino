@@ -1,71 +1,60 @@
-"use client";
-
 import clsx from "clsx";
 import { useEffect } from "react";
-import { HiX } from "react-icons/hi";
+import { TbX } from "react-icons/tb";
 
-const Modal = ({
-  Trigger,
-  children,
-  title,
-  className,
-  isOpen,
-  onOpenChange,
-}) => {
-  const close = () => onOpenChange?.(false);
-  const toggle = () => onOpenChange?.(!isOpen);
-
+// Centered dialog shared by admin confirmations and forms.
+const Modal = ({ children, title, className = "", isOpen = false, onClose }) => {
   useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
+    if (!isOpen) return undefined;
+    document.body.style.overflow = "hidden";
+    const onKeyDown = (event) => {
+      if (event.key === "Escape") onClose?.();
+    };
+    document.addEventListener("keydown", onKeyDown);
     return () => {
       document.body.style.overflow = "";
+      document.removeEventListener("keydown", onKeyDown);
     };
-  }, [isOpen]);
+  }, [isOpen, onClose]);
+
+  if (!isOpen) return null;
 
   return (
-    <>
-      {Trigger && <div onClick={toggle}>{Trigger}</div>}
-
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+      <button
+        type="button"
+        aria-label="بستن پنجره"
+        onClick={onClose}
+        className="absolute inset-0 h-full w-full cursor-default bg-slate-900/50"
+      />
       <div
-        className={`fixed inset-0 z-50 flex items-center justify-center transition-opacity duration-300 ${
-          isOpen ? "opacity-100 visible" : "opacity-0 invisible"
-        }`}
-      >
-        <div onClick={close} className="absolute inset-0 bg-black/50" />
-
-        <div
-          onClick={(e) => e.stopPropagation()}
-          className={clsx(
-            "relative bg-white rounded-lg shadow-xl   max-w-lg w-full mx-4 flex flex-col max-h-[90vh] overflow-hidden",
-            isOpen ? "scale-100 opacity-100" : "scale-95 opacity-0",
-            className
-          )}
-        >
-          {title && (
-            <div className="flex items-center justify-between p-6 border-b border-zinc-200 shrink-0">
-              <h2 className="text-xl font-semibold">{title}</h2>
-              <button
-                onClick={close}
-                className="text-zinc-500 hover:text-zinc-700 transition"
-              >
-                <HiX className="size-6" />
-              </button>
-            </div>
-          )}
-
-          <div className="flex-1 overflow-y-auto">{children}</div>
-        </div>
+        role="dialog"
+        aria-modal="true"
+        aria-label={title || "پنجره"}
+        className={clsx(
+          "relative flex max-h-[90dvh] w-full max-w-lg flex-col overflow-hidden rounded-2xl bg-white shadow-2xl",
+          className,
+        )}>
+        {title && (
+          <div className="flex shrink-0 items-center justify-between border-b border-sky-100 px-6 py-4">
+            <h2 className="text-base font-bold text-slate-800">{title}</h2>
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="بستن"
+              className="rounded-lg p-1 text-slate-500 hover:bg-sky-50 hover:text-blue-700">
+              <TbX className="size-6" />
+            </button>
+          </div>
+        )}
+        <div className="flex-1 overflow-y-auto">{children}</div>
       </div>
-    </>
+    </div>
   );
 };
 
-export const ModalContent = ({ children, className }) => {
-  return <div className={clsx("px-6 py-4", className)}>{children}</div>;
-};
+export const ModalContent = ({ children, className = "" }) => (
+  <div className={clsx("px-6 py-4", className)}>{children}</div>
+);
 
 export default Modal;

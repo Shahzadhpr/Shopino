@@ -1,16 +1,13 @@
 import { Suspense, lazy } from "react";
 import { Navigate, Outlet, useLocation } from "react-router";
 import { useAuthContext } from "@/Context/useAuthContext";
+import { getUserRole } from "@/lib/roles";
 import Loading from "./Loading";
 // Lazy so the 403 page stays out of the main chunk.
 const ForbiddenPage = lazy(() => import("@/Pages/Forbidden.jsx"));
 
-// Read a normalized role from whatever shape the API returns.
-export const getUserRole = (user) => {
-  if (!user) return null;
-  const raw = user.role ?? user.type ?? (user.isAdmin ? "admin" : "user");
-  return String(raw).toLowerCase();
-};
+// Re-exported for existing imports; the logic lives in lib/roles.
+export { getUserRole };
 
 // Guard routes: guests go to login (with safe return path), wrong role sees 403.
 const RouteProtection = ({ roles = null, children }) => {

@@ -15,7 +15,8 @@ const CartPage = lazy(() => import("@/Pages/Cart.jsx"));
 const ContactUSPage = lazy(() => import("@/Pages/ContactUS.jsx"));
 const ProductPage = lazy(() => import("@/Pages/Product.jsx"));
 const AuthPage = lazy(() => import("@/Pages/Auth.jsx"));
-const AdminPage = lazy(() => import("@/Pages/Admin.jsx"));
+const AdminLayout = lazy(() => import("@/Pages/Admin.jsx"));
+const AdminOverviewPage = lazy(() => import("@/Pages/AdminOverview.jsx"));
 const ForbiddenPage = lazy(() => import("@/Pages/Forbidden.jsx"));
 const NotFoundPage = lazy(() => import("@/Pages/NotFound.jsx"));
 
@@ -34,14 +35,16 @@ const router = createBrowserRouter([
       { path: "product/:productID", element: withSuspense(<ProductPage />) },
       { path: "blog", element: withSuspense(<BlogListPage />) },
       { path: "blog/:blogID", element: withSuspense(<BlogPage />) },
-      {
-        // Admin area requires an admin session; guests go to login.
-        path: "admin",
-        element: (
-          <RouteProtection roles={["admin"]}>{withSuspense(<AdminPage />)}</RouteProtection>
-        ),
-      },
       { path: "403", element: withSuspense(<ForbiddenPage />) },
+      { path: "*", element: withSuspense(<NotFoundPage />) },
+    ],
+  },
+  {
+    // Admin shell stands alone; only an admin session may enter.
+    path: "/admin",
+    element: <RouteProtection roles={["admin"]}>{withSuspense(<AdminLayout />)}</RouteProtection>,
+    children: [
+      { index: true, element: withSuspense(<AdminOverviewPage />) },
       { path: "*", element: withSuspense(<NotFoundPage />) },
     ],
   },

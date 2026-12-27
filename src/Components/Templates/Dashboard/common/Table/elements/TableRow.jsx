@@ -1,12 +1,8 @@
-import clsx from 'clsx'
-import React from 'react'
+import clsx from "clsx";
 
-const TableRow = ({children, className}) => {
-  return (
-    <div className={clsx('flex relative *:flex *:items-center *:gap-1.5 items-center overflow-visible duration-150 transition-all', className)}>
-      {children}
-    </div>
-  )
-}
+// One table row with a soft hover highlight.
+const TableRow = ({ children, className = "" }) => (
+  <tr className={clsx("transition-colors hover:bg-sky-50/60", className)}>{children}</tr>
+);
 
-export default TableRow
+export default TableRow;

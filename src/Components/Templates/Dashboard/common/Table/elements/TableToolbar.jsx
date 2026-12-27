@@ -1,11 +1,10 @@
-import React from 'react'
+import clsx from "clsx";
 
-const TableToolbar = ({children,  useFlexBetween}) => {
-  return (
-    <div className={`${useFlexBetween ? 'flex items-center justify-between' : null} min-h-16 px-10! border-b border-zinc-200`}>
-      {children}
-    </div>
-  )
-}
+// Toolbar strip above a table card; holds title, search, and actions.
+const TableToolbar = ({ children, className = "" }) => (
+  <div className={clsx("flex flex-wrap items-center justify-between gap-3 border-b border-sky-100 px-4 py-3", className)}>
+    {children}
+  </div>
+);
 
-export default TableToolbar
+export default TableToolbar;

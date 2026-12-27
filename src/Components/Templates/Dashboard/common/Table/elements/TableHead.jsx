@@ -1,11 +1,8 @@
-import React from 'react'
+import clsx from "clsx";
 
-const TableHead = ({children}) => {
-  return (
-    <div className='*:h-8! *:px-3 border-b border-zinc-200 rounded-t-xl **:text-xs! text-zinc-500 font-medium *:max-h-14!'>
-        {children}
-    </div>
-  )
-}
+// Table header section with the blue-tinted column row.
+const TableHead = ({ children, className = "" }) => (
+  <thead className={clsx("bg-sky-50 text-xs font-bold text-slate-500", className)}>{children}</thead>
+);
 
-export default TableHead
+export default TableHead;

@@ -12,10 +12,13 @@ export const verifyOtp = async (phone, otp, isSeller = false) => {
   return data;
 };
 
+// Unwrap the API envelope ({ data: { user } }) down to the user object.
+export const extractUser = (data) => data?.data?.user ?? data?.user ?? data?.data ?? data ?? null;
+
 // Fetch the current user from the session cookie (401 when logged out).
 export const getMe = async () => {
   const { data } = await http.get("/v1/auth/me");
-  return data?.user ?? data;
+  return extractUser(data);
 };
 
 // End the session server-side so the cookie is cleared.
