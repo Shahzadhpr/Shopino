@@ -60,8 +60,8 @@ export default function Footer() {
   return (
     <footer dir="rtl" className="pt-4">
       <div className="container">
-        <div className="rounded-t-[2rem] bg-ink px-6 pt-12 text-white sm:px-10">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-[1.35fr_0.9fr_0.9fr_1fr_1.15fr]">
+        <div className="rounded-t-[2rem] bg-ink px-4 pt-10 sm:px-6 sm:pt-12 text-white sm:px-10">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-[1.25fr_0.85fr_0.85fr_1.15fr_1.1fr]">
           <div className="space-y-4">
             <Link to="/" aria-label="شاپینو — صفحه اصلی" className="inline-block">
               <Logo tone="light" />
@@ -108,9 +108,9 @@ export default function Footer() {
                 <li key={category.id}>
                   <Link
                     to={`/products?category=${encodeURIComponent(category.id)}`}
-                    className="flex min-h-11 items-center gap-1.5 rounded-lg px-1 text-white/65 transition-colors hover:bg-white/5 hover:text-white"
+                    className="flex min-h-11 items-center gap-1.5 rounded-lg px-1 whitespace-nowrap text-white/65 transition-colors hover:bg-white/5 hover:text-white"
                   >
-                    <span className="size-1.5 rounded-full bg-accent-400" aria-hidden="true" />
+                    <span className="size-1.5 shrink-0 rounded-full bg-accent-400" aria-hidden="true" />
                     {category.title}
                   </Link>
                 </li>
@@ -157,7 +157,10 @@ export default function Footer() {
           </p>
           {/* Developer credit line. */}
           <p>
-            توسعه‌دهنده: <span className="font-bold text-accent-400">شهزاد حسن‌پور</span>
+            توسعه‌دهنده:{" "}
+            <a href="https://www.linkedin.com/in/shahzadhassanpour" target="_blank" rel="noreferrer" className="font-bold text-accent-400 underline-offset-4 transition-colors hover:text-accent-200 hover:underline">
+              شهزاد حسن‌پور
+            </a>
           </p>
         </div>
         </div>

@@ -21,7 +21,8 @@ const SearchForm = ({ className = "", onSubmitDone }) => {
   };
 
   return (
-    <form role="search" onSubmit={handleSubmit} className={`relative ${className}`}>
+    <form role="search" onSubmit={handleSubmit} className={className}>
+      <div className="relative">
       <TbSearch aria-hidden="true" className="pointer-events-none absolute top-1/2 right-4 -translate-y-1/2 text-lg text-muted" />
       <input
         type="search"
@@ -37,6 +38,7 @@ const SearchForm = ({ className = "", onSubmitDone }) => {
       >
         جست‌وجو
       </button>
+      </div>
     </form>
   );
 };
@@ -100,7 +102,7 @@ const Header = () => {
 
         <nav
           aria-label="ناوبری اصلی"
-          className="mb-3 hidden items-center gap-1.5 rounded-full bg-gradient-to-l from-brand-700 to-brand-600 px-2.5 py-1.5 shadow-soft lg:flex"
+          className="mb-3 hidden items-center gap-1.5 overflow-x-auto whitespace-nowrap rounded-full bg-gradient-to-l from-brand-700 to-brand-600 px-2.5 py-1.5 shadow-soft lg:flex"
         >
           <MegaMenu />
           {navLinks.map((link) => (
@@ -109,7 +111,7 @@ const Header = () => {
               to={link.to}
               end={link.to === "/"}
               className={({ isActive }) =>
-                `flex min-h-11 items-center gap-1.5 rounded-full px-3.5 py-2 text-sm transition-colors ${
+                `flex min-h-11 shrink-0 items-center gap-1.5 rounded-full px-3.5 py-2 text-sm whitespace-nowrap transition-colors ${
                   isActive
                     ? "bg-white/15 font-bold text-white"
                     : "font-semibold text-white/85 hover:bg-white/10 hover:text-white"
@@ -138,7 +140,15 @@ const Header = () => {
 
       {isOpen ? (
         <div className="absolute top-full left-0 max-h-[calc(100dvh-8rem)] w-full overflow-y-auto border-b border-line bg-canvas shadow-pop lg:hidden">
-          <div className="flex flex-col gap-1 p-4">
+          <div className="container flex flex-col gap-1 py-4">
+            <Link
+              to="/auth/register"
+              onClick={() => setIsOpen(false)}
+              className="mb-2 flex min-h-12 items-center justify-center gap-2 rounded-full bg-brand-600 px-5 py-3 font-bold text-white shadow-soft transition-colors hover:bg-brand-700"
+            >
+              <TbUser aria-hidden="true" />
+              ورود | ثبت‌نام
+            </Link>
             {navLinks.map((link) => (
               <Link
                 key={link.to}
@@ -151,9 +161,6 @@ const Header = () => {
               </Link>
             ))}
             <MobileCategories onNavigate={() => setIsOpen(false)} />
-            <div className="mt-2 flex justify-center border-t border-line pt-4">
-              <Buttons />
-            </div>
           </div>
         </div>
       ) : null}
