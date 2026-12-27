@@ -21,6 +21,8 @@ const SellerRegisterPage = lazy(() =>
 );
 const ForbiddenPage = lazy(() => import("@/Pages/Forbidden.jsx"));
 const NotFoundPage = lazy(() => import("@/Pages/NotFound.jsx"));
+const PrivacyPage = lazy(() => import("@/Pages/Legal.jsx").then((m) => ({ default: m.PrivacyPage })));
+const TermsPage = lazy(() => import("@/Pages/Legal.jsx").then((m) => ({ default: m.TermsPage })));
 
 // Admin panel pages share one lazy chunk.
 const adminPage = (name) =>
@@ -75,6 +77,8 @@ const router = createBrowserRouter([
       { path: "product/:productID", element: withSuspense(<ProductPage />) },
       { path: "blog", element: withSuspense(<BlogListPage />) },
       { path: "blog/:blogID", element: withSuspense(<BlogPage />) },
+      { path: "privacy", element: withSuspense(<PrivacyPage />) },
+      { path: "terms", element: withSuspense(<TermsPage />) },
       { path: "403", element: withSuspense(<ForbiddenPage />) },
       { path: "*", element: withSuspense(<NotFoundPage />) },
     ],

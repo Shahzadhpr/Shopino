@@ -35,8 +35,8 @@ const COLUMNS = [
       { label: "فروشنده شوید", href: "/seller/register" },
       { label: "پنل فروشنده", href: "/seller" },
       { label: "پنل مدیریت (نمایشی)", href: "/admin" },
-      { label: "قوانین و مقررات", href: "/" },
-      { label: "حریم خصوصی", href: "#" },
+      { label: "قوانین و مقررات", href: "/terms" },
+      { label: "حریم خصوصی", href: "/privacy" },
     ],
   },
 ];
