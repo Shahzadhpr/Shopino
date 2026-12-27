@@ -85,3 +85,43 @@ export const searchSellers = async (query) => {
   const list = payload.sellers ?? payload.results ?? (Array.isArray(payload) ? payload : []);
   return (Array.isArray(list) ? list : []).map(normalizeSellerOption).filter(Boolean);
 };
+
+// Create a root category (POST /v1/category/, multipart with optional icon).
+export const createCategory = async (formData) => {
+  const { data } = await http.post("/v1/category/", formData, {
+    headers: { "Content-Type": "multipart/form-data" },
+  });
+  return unwrap(data);
+};
+
+// Edit a root category (PUT /v1/category/{categoryId}, multipart).
+export const updateCategory = async (id, formData) => {
+  const { data } = await http.put(`/v1/category/${encodeURIComponent(id)}`, formData, {
+    headers: { "Content-Type": "multipart/form-data" },
+  });
+  return unwrap(data);
+};
+
+// Delete a root category (DELETE /v1/category/{categoryId}).
+export const deleteCategory = async (id) => {
+  const { data } = await http.delete(`/v1/category/${encodeURIComponent(id)}`);
+  return unwrap(data);
+};
+
+// Create a sub/leaf category (POST /v1/category/sub, JSON with parent).
+export const createSubCategory = async (payload) => {
+  const { data } = await http.post("/v1/category/sub", payload);
+  return unwrap(data);
+};
+
+// Edit a sub/leaf category (PUT /v1/category/sub/{categoryId}, JSON).
+export const updateSubCategory = async (id, payload) => {
+  const { data } = await http.put(`/v1/category/sub/${encodeURIComponent(id)}`, payload);
+  return unwrap(data);
+};
+
+// Delete a sub/leaf category (DELETE /v1/category/sub/{categoryId}).
+export const deleteSubCategory = async (id) => {
+  const { data } = await http.delete(`/v1/category/sub/${encodeURIComponent(id)}`);
+  return unwrap(data);
+};
