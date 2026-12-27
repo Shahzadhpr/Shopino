@@ -11,7 +11,7 @@ const CurrentLanguage = ({ lang = "fa", onToggle }) => {
       <span>
         {lang == "fa" ? "فارسی" : "انگلیسی"}
       </span>
-      <img src={`/assets/static/${lang == "fa" ? "iran" : "en"}-flag.png`}className="w-6" alt="" />
+      <img src={`${import.meta.env.BASE_URL}assets/static/${lang == "fa" ? "iran" : "en"}-flag.png`}className="w-6" alt="" />
     </div>
   );
 };

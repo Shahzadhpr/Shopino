@@ -83,7 +83,7 @@ export const normalizeCategory = (raw) => {
     iconKey: raw.iconKey ?? null,
     gradient: Array.isArray(raw.gradient) ? raw.gradient : null,
     icon: raw.icon ? resolveImageUrl(raw.icon) : null,
-    image: raw.image ?? (raw.iconKey && raw.slug ? `/assets/categories/${raw.slug}.svg` : null),
+    image: raw.image ?? (raw.iconKey && raw.slug ? `${import.meta.env.BASE_URL}assets/categories/${raw.slug}.svg` : null),
     parent: typeof raw.parent === "string" ? raw.parent : raw.parent?._id ?? null,
     filters: Array.isArray(raw.filters) ? raw.filters : [],
     subCategories: Array.isArray(children) ? children.map(normalizeCategory).filter(Boolean) : [],
@@ -116,7 +116,7 @@ const toProduct = (sample) =>
   normalizeProduct({
     ...sample,
     ...categoryTitles(sample),
-    images: [`/assets/products/${sample.id}.svg`],
+    images: [`${import.meta.env.BASE_URL}assets/products/${sample.id}.svg`],
     sellers: sample.sellers.map((offer) => ({
       _id: `${sample.id}-${offer.sellerId}`,
       seller: sellerById(offer.sellerId),
@@ -220,7 +220,7 @@ export const resolveCartSnapshot = (productId, sellerId) => {
   if (!sample || !offer) return null;
   return {
     name: sample.name,
-    image: `/assets/products/${sample.id}.svg`,
+    image: `${import.meta.env.BASE_URL}assets/products/${sample.id}.svg`,
     price: offer.price,
     discount: sample.discount,
     stock: offer.stock,

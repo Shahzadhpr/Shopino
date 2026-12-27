@@ -4,7 +4,7 @@ const AdsCard = () => {
   return (
     <article>
       <img
-        src="/assets/static/shopino-promo.svg"
+        src={`${import.meta.env.BASE_URL}assets/static/shopino-promo.svg`}
         alt="پیشنهادهای شگفت‌انگیز شاپینو"
         width={1200}
         height={630}

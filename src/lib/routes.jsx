@@ -113,6 +113,9 @@ const router = createBrowserRouter([
       { path: "register", element: withSuspense(<AuthPage mode="register" />) },
     ],
   },
-]);
+], {
+  // Match the Vite deploy base (/Shopino/ on GitHub Pages, / locally).
+  basename: import.meta.env.BASE_URL.replace(/\/$/, "") || "/",
+});
 
 export default router;

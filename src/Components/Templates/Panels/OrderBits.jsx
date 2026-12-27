@@ -22,7 +22,7 @@ export const OrderItems = ({ order, sellerNameById }) => (
       return (
         <li key={`${item.productId}-${item.sellerId}`} className="flex items-center gap-2.5">
           <img
-            src={`/assets/products/${item.productId}.svg`}
+            src={`${import.meta.env.BASE_URL}assets/products/${item.productId}.svg`}
             alt=""
             width="40"
             height="40"

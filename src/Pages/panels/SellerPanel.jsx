@@ -240,7 +240,7 @@ export const SellerProducts = () => {
       {product.isLocal ? (
         <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-accent-50 text-xl text-accent-600"><TbPackage aria-hidden="true" /></span>
       ) : (
-        <img src={`/assets/products/${product.id}.svg`} alt="" width="48" height="48" loading="lazy" className="size-12 shrink-0 rounded-2xl border border-line object-cover" />
+        <img src={`${import.meta.env.BASE_URL}assets/products/${product.id}.svg`} alt="" width="48" height="48" loading="lazy" className="size-12 shrink-0 rounded-2xl border border-line object-cover" />
       )}
       <span className="min-w-0">
         <span className="block max-w-72 truncate font-semibold text-ink">{product.name}</span>

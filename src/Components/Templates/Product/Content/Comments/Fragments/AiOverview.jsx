@@ -5,7 +5,7 @@ const AiOverview = () => {
   return (
     <div className="space-y-6">
       <div className="flex-ic gap-3">
-        <div className="size-10 flex-center bg-[url('/assets/static/ai-bg.svg')] bg-cover bg-center rounded-xl text-white animate-pulse text-xl">
+        <div className="size-10 flex-center bg-[url(`${import.meta.env.BASE_URL}assets/static/ai-bg.svg`)] bg-cover bg-center rounded-xl text-white animate-pulse text-xl">
           <BsStars />
         </div>
         <div>

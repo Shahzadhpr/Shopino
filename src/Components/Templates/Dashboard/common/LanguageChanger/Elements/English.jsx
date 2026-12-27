@@ -9,7 +9,7 @@ const English = ({ onToggle }) => {
       }}
     >
       <span>انگلیسی</span>
-      <img src="/assets/static/en-flag.png" className="w-6" alt="" />
+      <img src={`${import.meta.env.BASE_URL}assets/static/en-flag.png`} className="w-6" alt="" />
     </button>
   );
 };

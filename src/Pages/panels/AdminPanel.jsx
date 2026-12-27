@@ -96,7 +96,7 @@ export const AdminOverview = () => {
             {topProducts.map((product, index) => (
               <li key={product.id} className="flex items-center gap-3">
                 <span className={`flex size-8 shrink-0 items-center justify-center rounded-full text-sm font-bold ${index === 0 ? "bg-accent-500 text-white" : "bg-brand-50 text-brand-700"}`}>{toFa(index + 1)}</span>
-                <img src={`/assets/products/${product.id}.svg`} alt="" width="44" height="44" loading="lazy" className="size-11 rounded-2xl border border-line object-cover" />
+                <img src={`${import.meta.env.BASE_URL}assets/products/${product.id}.svg`} alt="" width="44" height="44" loading="lazy" className="size-11 rounded-2xl border border-line object-cover" />
                 <Link to={`/product/${product.id}`} className="min-w-0 flex-1 truncate text-sm font-semibold text-ink hover:text-brand-700">{product.name}</Link>
                 <span className="shrink-0 text-xs text-muted">{toFa(product.salesCount)} فروش</span>
               </li>
@@ -162,7 +162,7 @@ export const AdminProducts = () => {
   );
   const title = (product) => (
     <span className="flex items-center gap-3">
-      <img src={`/assets/products/${product.id}.svg`} alt="" width="48" height="48" loading="lazy" className="size-12 shrink-0 rounded-2xl border border-line object-cover" />
+      <img src={`${import.meta.env.BASE_URL}assets/products/${product.id}.svg`} alt="" width="48" height="48" loading="lazy" className="size-12 shrink-0 rounded-2xl border border-line object-cover" />
       <span className="min-w-0">
         <span className="block max-w-72 truncate font-semibold text-ink">{product.name}</span>
         <span className="block text-xs text-muted">{product.brand} — {categoryTitle(product.categoryId)}</span>

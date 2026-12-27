@@ -9,7 +9,7 @@ const Farsi = ({ onToggle }) => {
       }}
     >
       <span>فارسی</span>
-      <img src="/assets/static/iran-flag.png" className="w-6" alt="" />
+      <img src={`${import.meta.env.BASE_URL}assets/static/iran-flag.png`} className="w-6" alt="" />
     </button>
   );
 };

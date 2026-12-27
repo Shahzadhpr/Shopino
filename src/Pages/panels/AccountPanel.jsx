@@ -216,7 +216,7 @@ export const AccountFavorites = () => {
             return (
               <PanelCard key={product.id} className="overflow-hidden">
                 <Link to={`/product/${product.id}`} className="block">
-                  <img src={`/assets/products/${product.id}.svg`} alt={product.name} width="400" height="300" loading="lazy" className="aspect-[4/3] w-full object-cover" />
+                  <img src={`${import.meta.env.BASE_URL}assets/products/${product.id}.svg`} alt={product.name} width="400" height="300" loading="lazy" className="aspect-[4/3] w-full object-cover" />
                 </Link>
                 <div className="p-4">
                   <Link to={`/product/${product.id}`} className="line-clamp-2 min-h-12 text-sm leading-6 font-semibold text-ink hover:text-brand-700">
