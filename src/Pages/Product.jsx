@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, useNavigate, useParams } from "react-router";
-import { toast } from "sonner";
+import { Link, useParams } from "react-router";
 import { ProductPageSkeleton } from "@/Components/Common/Skeleton";
 import ProductComments from "@/Components/Templates/Product/Content/Comments";
 import Description from "@/Components/Templates/Product/Content/Description";
@@ -9,12 +8,12 @@ import RelatedProducts from "@/Components/Templates/Product/Content/RelatedProdu
 import Sidebar from "@/Components/Templates/Product/Sidebar";
 import useComments from "@/lib/Hooks/useComments";
 import useProduct from "@/lib/Hooks/useProduct";
-import { addGuestCartItem, readGuestCart, writeGuestCart } from "@/lib/cartStorage";
+import { useCartContext } from "@/Context/useCartContext";
 
 // Product page: API details, gallery, offers sidebar, comments, related rail.
 const ProductPage = () => {
   const { productID } = useParams();
-  const navigate = useNavigate();
+  const { addItem } = useCartContext();
   const { product, related, isLoading, error, reload } = useProduct(productID);
   const commentsState = useComments(productID);
   const [selectedSellerId, setSelectedSellerId] = useState(null);
@@ -36,26 +35,9 @@ const ProductPage = () => {
     };
   }, [productID, product?.name]);
 
-  // Guest add-to-cart persists locally; the cart phase merges it on login.
+  // Add the selected offer via cart context (guest local / user server).
   const handleAddToCart = (offer) => {
-    if (!product || !offer?.sellerId) return;
-    const items = addGuestCartItem(readGuestCart(), {
-      productId: product.id,
-      sellerId: offer.sellerId,
-      quantity: 1,
-      snapshot: {
-        name: product.name,
-        image: product.image,
-        price: offer.price,
-        discount: product.discount,
-        stock: offer.stock,
-        sellerName: offer.sellerName,
-      },
-    });
-    writeGuestCart(items);
-    toast.success("به سبد خرید اضافه شد", {
-      action: { label: "مشاهده سبد", onClick: () => navigate("/cart") },
-    });
+    if (product && offer) addItem(product, offer, 1);
   };
 
   if (isLoading) return <ProductPageSkeleton />;

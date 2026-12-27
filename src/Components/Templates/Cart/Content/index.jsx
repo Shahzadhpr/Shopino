@@ -1,9 +1,25 @@
-import React from 'react'
+import CartProduct from "./Fragments/CartProduct";
+import CartTitle from "./Fragments/CartTitle";
+import ClearBasket from "./Fragments/ClearBasket";
 
-const CartContent = () => {
-  return (
-    <div>CartContent</div>
-  )
-}
+// Cart items column: heading, clear action, and the item list.
+const CartContent = ({ items, count, onQuantityChange, onRemove, onClear }) => (
+  <div>
+    <div className="flex flex-wrap items-center justify-between gap-3">
+      <CartTitle productsLength={count} />
+      <ClearBasket onClear={onClear} />
+    </div>
+    <div className="mt-4 space-y-4">
+      {items.map((item) => (
+        <CartProduct
+          key={item.key}
+          item={item}
+          onQuantityChange={onQuantityChange}
+          onRemove={onRemove}
+        />
+      ))}
+    </div>
+  </div>
+);
 
-export default CartContent
+export default CartContent;

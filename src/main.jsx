@@ -6,6 +6,7 @@ import { Toaster } from "sonner";
 import "./styles/index.css";
 import router from "./lib/routes.jsx";
 import AuthProvider from "./Context/authProvider.jsx";
+import CartProvider from "./Context/cartProvider.jsx";
 
 // Toaster lives at the root so every route (including auth) can toast.
 createRoot(document.getElementById("root")).render(
@@ -16,7 +17,10 @@ createRoot(document.getElementById("root")).render(
       toastOptions={{ style: { fontFamily: "IRANSansX" } }}
     />
     <AuthProvider>
-      <RouterProvider router={router} />
+      {/* Cart nests inside auth so login can merge the guest cart. */}
+      <CartProvider>
+        <RouterProvider router={router} />
+      </CartProvider>
     </AuthProvider>
   </StrictMode>,
 );

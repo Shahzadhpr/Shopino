@@ -1,11 +1,17 @@
 import { Link } from "react-router";
-import { FaStar } from "react-icons/fa";
+import { FaCartPlus, FaStar } from "react-icons/fa";
+import { useCartContext } from "@/Context/useCartContext";
 import ProductImage from "@/Components/Common/ProductImage";
 import { formatPrice, toFa } from "@/lib/format";
 
 // Reusable product card fed by a normalized API product.
 const ProductCard = ({ product }) => {
+  const { addItem } = useCartContext();
   if (!product) return null;
+  // Cheapest in-stock offer is what the card's add button puts in the cart.
+  const offer = [...product.sellers]
+    .filter((entry) => entry.stock > 0)
+    .sort((a, b) => a.price - b.price)[0];
   const discounted =
     product.discount > 0 ? Math.round(product.price * (1 - product.discount / 100)) : product.price;
 
@@ -42,6 +48,16 @@ const ProductCard = ({ product }) => {
           {product.price > 0 ? <span className="text-xs font-normal text-slate-500">تومان</span> : null}
         </p>
       </footer>
+      <button
+        type="button"
+        disabled={!offer}
+        onClick={() => offer && addItem(product, offer, 1)}
+        aria-label={offer ? `افزودن ${product.name} به سبد خرید` : "ناموجود"}
+        className="relative z-20 flex h-9 w-full items-center justify-center gap-2 rounded-xl bg-blue-600 text-xs font-bold text-white transition hover:bg-blue-700"
+      >
+        <FaCartPlus aria-hidden="true" />
+        {offer ? "افزودن به سبد" : "ناموجود"}
+      </button>
     </article>
   );
 };

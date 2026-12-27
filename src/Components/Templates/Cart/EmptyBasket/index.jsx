@@ -1,33 +1,25 @@
 import { FaShoppingBasket } from "react-icons/fa";
 import { Link } from "react-router";
 
+// Empty-cart state with a path back to shopping.
 export function EmptyBasket() {
   return (
-    <div className="w-full max-w-4xl mx-auto p-6" dir="rtl">
-      <div className="flex items-center justify-between mb-8">
-        <h1 className="text-2xl font-bold">سبد خرید شما</h1>
-        <span className="text-muted-foreground">0 محصول</span>
-      </div>
-
-      <div className="bg-background border border-slate-200 rounded-lg p-12 flex flex-col items-center justify-center min-h-[400px]">
-        <div className="bg-muted rounded-full p-6 mb-6">
-          <FaShoppingBasket className="w-16 h-16 text-muted-foreground" />
-        </div>
-
-        <h2 className="text-xl font-semibold mb-2">سبد خرید شما خالی است</h2>
-        <p className="text-muted-foreground text-center mb-8 max-w-md">
-          می‌توانید برای مشاهده محصولات بیشتر به صفحات زیر بروید
+    <main className="container my-14">
+      <div className="mx-auto flex max-w-2xl flex-col items-center rounded-3xl border border-sky-100 bg-white px-6 py-14 text-center shadow-sm shadow-sky-50">
+        <span className="flex size-24 items-center justify-center rounded-full bg-sky-50 text-blue-600">
+          <FaShoppingBasket className="text-5xl" aria-hidden="true" />
+        </span>
+        <h1 className="mt-6 text-xl font-black text-slate-800">سبد خرید شما خالی است</h1>
+        <p className="mt-2 max-w-md text-sm leading-7 text-slate-500">
+          هنوز محصولی به سبد اضافه نکرده‌اید؛ از صفحه اصلی جدیدترین محصولات را ببینید.
         </p>
-
-        <div className="flex gap-4 *:px-3.5 *:py-1.5 *:rounded-lg">
-          <Link to={"/products"} className="text-white bg-blue-600 hover:bg-blue-700">
-            مشاهده محصولات
-          </Link>
-          <Link to={"/"} >
-            بازگشت به صفحه اصلی
-          </Link>
-        </div>
+        <Link
+          to="/"
+          className="mt-6 rounded-xl bg-blue-600 px-6 py-3 text-sm font-bold text-white shadow-lg shadow-blue-500/25 transition hover:bg-blue-700"
+        >
+          مشاهده محصولات
+        </Link>
       </div>
-    </div>
-  )
+    </main>
+  );
 }
