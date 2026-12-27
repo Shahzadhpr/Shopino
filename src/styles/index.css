@@ -76,7 +76,11 @@
   }
 
   body {
-    @apply font-IRANSansX! min-h-dvh overflow-x-hidden bg-canvas text-ink antialiased;
+    @apply font-IRANSansX! min-h-dvh w-full overflow-x-clip bg-canvas text-ink antialiased;
+  }
+
+  img, video, svg {
+    max-width: 100%;
   }
 
   ::selection {
@@ -179,7 +183,7 @@
 }
 
 @utility container {
-  @apply mx-auto w-full max-w-[1280px] px-4 sm:px-6;
+  @apply mx-auto w-full min-w-0 max-w-[1280px] px-4 sm:px-6;
 }
 
 @utility primary-border {

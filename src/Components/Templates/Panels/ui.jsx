@@ -29,7 +29,7 @@ export const compactToman = (value) => {
 
 // White rounded panel card.
 export const PanelCard = ({ className = "", children }) => (
-  <section className={`rounded-3xl border border-line bg-surface shadow-soft ${className}`}>{children}</section>
+  <section className={`w-full min-w-0 overflow-hidden rounded-3xl border border-line bg-surface shadow-soft ${className}`}>{children}</section>
 );
 
 // Page heading with title, subtitle and optional action slot.

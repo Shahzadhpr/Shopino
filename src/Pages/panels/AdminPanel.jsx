@@ -89,25 +89,25 @@ export const AdminOverview = () => {
         <DonutChart title="وضعیت سفارش‌های نمونه" segments={orderSegments} />
       </div>
 
-      <div className="mt-4 grid gap-4 xl:grid-cols-2">
-        <PanelCard className="p-5">
+      <div className="mt-4 grid min-w-0 gap-4 xl:grid-cols-2">
+        <PanelCard className="min-w-0 p-4 sm:p-5">
           <h2 className="mb-4 font-bold text-ink">پرفروش‌ترین کالاها</h2>
           <ul className="flex flex-col gap-3">
             {topProducts.map((product, index) => (
-              <li key={product.id} className="flex items-center gap-3">
+              <li key={product.id} className="flex min-w-0 items-center gap-2.5 sm:gap-3">
                 <span className={`flex size-8 shrink-0 items-center justify-center rounded-full text-sm font-bold ${index === 0 ? "bg-accent-500 text-white" : "bg-brand-50 text-brand-700"}`}>{toFa(index + 1)}</span>
-                <img src={`${import.meta.env.BASE_URL}assets/products/${product.id}.svg`} alt="" width="44" height="44" loading="lazy" className="size-11 rounded-2xl border border-line object-cover" />
+                <img src={`${import.meta.env.BASE_URL}assets/products/${product.id}.svg`} alt="" width="44" height="44" loading="lazy" className="size-11 shrink-0 rounded-2xl border border-line object-cover" />
                 <Link to={`/product/${product.id}`} className="min-w-0 flex-1 truncate text-sm font-semibold text-ink hover:text-brand-700">{product.name}</Link>
-                <span className="shrink-0 text-xs text-muted">{toFa(product.salesCount)} فروش</span>
+                <span className="shrink-0 text-xs whitespace-nowrap text-muted">{toFa(product.salesCount)} فروش</span>
               </li>
             ))}
           </ul>
         </PanelCard>
-        <PanelCard className="p-5">
+        <PanelCard className="min-w-0 p-4 sm:p-5">
           <h2 className="mb-4 font-bold text-ink">نیازمند توجه</h2>
           <ul className="flex flex-col gap-3">
             {PANEL_NOTIFICATIONS.admin.map((note) => (
-              <li key={note} className="flex items-start gap-2.5 rounded-2xl bg-accent-50/70 px-4 py-3 text-sm text-ink-soft">
+              <li key={note} className="flex min-w-0 items-start gap-2.5 rounded-2xl bg-accent-50/70 px-3.5 py-3 text-sm break-words text-ink-soft sm:px-4">
                 <TbCircleCheck aria-hidden="true" className="mt-0.5 shrink-0 text-lg text-accent-600" />
                 {note}
               </li>
