@@ -93,7 +93,7 @@ const MegaMenu = () => {
             )}
           </ul>
 
-          <div className="max-h-[26rem] flex-1 overflow-y-auto p-5">
+          <div className="flex-1 p-5">
             {active ? (
               <>
                 <Link

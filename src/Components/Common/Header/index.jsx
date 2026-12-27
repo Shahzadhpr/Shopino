@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, useNavigate, useSearchParams } from "react-router";
-import { TbBooks, TbFlame, TbGift, TbHome, TbInfoCircle, TbLayoutGrid, TbMenu2, TbBuildingStore, TbPercentage, TbPhoneCall, TbSearch, TbShoppingCart, TbTruckDelivery, TbUser, TbX } from "react-icons/tb";
+import { TbBooks, TbFlame, TbGift, TbHome, TbInfoCircle, TbLayoutGrid, TbMenu2, TbBuildingStore, TbPercentage, TbPhoneCall, TbSearch, TbShoppingCart, TbUser, TbX } from "react-icons/tb";
 import Logo from "@/Components/Common/Logo";
 import { useCartContext } from "@/Context/useCartContext";
 import { toFa } from "@/lib/format";
@@ -102,7 +102,7 @@ const Header = () => {
 
         <nav
           aria-label="ناوبری اصلی"
-          className="mb-3 hidden items-center gap-1.5 overflow-x-auto whitespace-nowrap rounded-full bg-gradient-to-l from-brand-700 to-brand-600 px-2.5 py-1.5 shadow-soft lg:flex"
+          className="mb-3 hidden items-center gap-1.5 whitespace-nowrap rounded-full bg-gradient-to-l from-brand-700 to-brand-600 px-2.5 py-1.5 shadow-soft lg:flex"
         >
           <MegaMenu />
           {navLinks.map((link) => (
@@ -123,10 +123,6 @@ const Header = () => {
             </NavLink>
           ))}
           <span className="mr-auto flex items-center gap-4">
-            <span className="hidden items-center gap-1.5 text-xs font-medium text-white/80 xl:flex">
-              <TbTruckDelivery aria-hidden="true" className="text-base text-accent-200" />
-              ارسال سریع به سراسر کشور
-            </span>
             <NavLink
               to="/products?sort=discount&discount=1"
               className="flex min-h-11 items-center gap-1.5 rounded-full bg-white/12 px-3.5 py-2 text-xs font-bold text-white transition-colors hover:bg-white/20"
