@@ -11,29 +11,138 @@
   --breakpoint-lg: 992px;
   --breakpoint-xl: 1200px;
 
-  /* Brand palette: blue/sky theme kept across the app. */
-  --color-brand-50: #eff6ff;
-  --color-brand-100: #dbeafe;
-  --color-brand-500: #0ea5e9;
-  --color-brand-600: #2563eb;
-  --color-brand-700: #1d4ed8;
+  /* Shopino identity: deep teal primary, warm coral accent, ink on warm off-white. */
+  --color-brand-50: #effaf7;
+  --color-brand-100: #d7f2ec;
+  --color-brand-200: #b2e4da;
+  --color-brand-300: #80cfc2;
+  --color-brand-400: #4db3a4;
+  --color-brand-500: #269684;
+  --color-brand-600: #0f766e;
+  --color-brand-700: #0b5e57;
+  --color-brand-800: #0a4a45;
+  --color-brand-900: #083b38;
+  --color-brand-950: #052e2b;
+
+  --color-accent-50: #fff3ef;
+  --color-accent-100: #ffe4da;
+  --color-accent-200: #ffc9b8;
+  --color-accent-400: #ff8a6b;
+  --color-accent-500: #ff6b4a;
+  --color-accent-600: #f04e2c;
+  --color-accent-700: #cc3d20;
+
+  --color-ink: #0b1f2a;
+  --color-ink-soft: #33505e;
+  --color-muted: #5c6b68;
+  --color-canvas: #fafaf7;
+  --color-surface: #ffffff;
+  --color-line: #e7e5dd;
+
+  /* Soft radius scale used across the redesigned UI. */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+  --radius-2xl: 1.5rem;
+  --radius-3xl: 2rem;
+
+  /* Subtle elevation tokens: soft resting, card hover, floating panels. */
+  --shadow-soft: 0 1px 2px rgb(11 31 42 / 0.04), 0 4px 16px rgb(11 31 42 / 0.04);
+  --shadow-card: 0 2px 6px rgb(11 31 42 / 0.05), 0 12px 32px rgb(11 31 42 / 0.08);
+  --shadow-pop: 0 8px 24px rgb(11 31 42 / 0.08), 0 24px 48px rgb(11 31 42 / 0.12);
 }
 
-body {
-  @apply font-IRANSansX! min-h-dvh overflow-x-hidden bg-white text-slate-800 antialiased;
+/* Element defaults live in the base layer so utilities can override them. */
+@layer base {
+  body {
+    @apply font-IRANSansX! min-h-dvh overflow-x-hidden bg-canvas text-ink antialiased;
+  }
+
+  ::selection {
+    @apply bg-brand-100 text-brand-900;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand-600;
+  }
+
+  ::placeholder {
+    @apply text-xs text-muted;
+  }
+
+  button {
+    @apply cursor-pointer transition-all duration-150 hover:opacity-90 rounded-md;
+  }
+
+  button:disabled {
+    @apply cursor-not-allowed opacity-50 hover:opacity-50;
+  }
+
+  input {
+    @apply outline-none duration-150 placeholder:text-sm placeholder:text-muted/70 placeholder:font-light focus-within:ring-3 ring-brand-600/30 px-4 text-sm;
+  }
+
+  textarea {
+    @apply outline-none duration-150 placeholder:text-sm pt-2 placeholder:text-muted/70 placeholder:font-light focus-within:ring-3 ring-brand-600/30 px-2 text-sm;
+  }
+
+  label {
+    @apply text-xs select-none cursor-pointer text-zinc-500 relative after:content-[":"];
+  }
+
+  label:hover + input {
+    @apply ring-3 ring-offset-2 ring-brand-600/20;
+  }
+
+  label + input {
+    @apply duration-150 transition-all;
+  }
 }
 
-::selection {
-  @apply bg-sky-200 text-sky-950;
-}
+/* Shared component classes sit below utilities in the cascade. */
+@layer components {
+  /* Visible keyboard focus without restyling every control. */
 
-/* Visible keyboard focus without restyling every control. */
-:focus-visible {
-  @apply outline-2 outline-offset-2 outline-sky-500;
-}
+  .auth-input {
+    @apply text-sm px-4 mt-2 outline-none focus-within:ring-2 ring-brand-600/30 duration-150 h-11 w-full bg-white border border-neutral-200 rounded-xl;
+  }
 
-.auth-input {
-  @apply text-sm px-4 mt-2 outline-none focus-within:ring-2 ring-blue-500/40 duration-150 h-11 w-full bg-white border border-neutral-200 rounded-xl;
+  .contact-input-field {
+    @apply h-10 rounded-md border text-sm border-neutral-200 ring-offset-2 px-4 duration-150 focus-within:ring-4 ring-brand-500/30 focus-within:outline-none;
+  }
+
+  .sidebar-header {
+    @apply h-16 font-bold text-zinc-600 border-b border-zinc-200 flex items-center justify-center;
+  }
+
+  .search-button {
+    @apply absolute text-xs left-1.5 px-4 py-2.5 rounded-md z-10 duration-150 hover:opacity-90 bg-brand-600 text-white flex items-center justify-center gap-1.5 focus:ring-3 ring-brand-600/30;
+  }
+
+  .hide-dropdown {
+    @apply invisible opacity-0;
+  }
+
+  .user-order-card {
+    @apply h-58 w-full rounded-md transition-all duration-150 primary-border overflow-hidden p-2 relative hover:bg-zinc-50 flex items-start gap-10;
+
+    .product-image {
+      @apply size-24 *:duration-500 group-hover:*:scale-90 flex items-center justify-center;
+    }
+
+    .content {
+      @apply grow flex items-center justify-between h-full! p-2;
+    }
+  }
+
+  .language-dropdown {
+    @apply transition-all duration-300 *:px-4 z-0 shadow-lg p-2 primary-border rounded-md *:flex *:items-center *:gap-1.5 *:text-sm font-normal! *:duration-150 *:transition-all *:hover:bg-zinc-100 top-[110%] absolute w-[150px] *:w-full! *:py-2 *:justify-between *:rounded-md bg-white!;
+  }
+
+  .menu-opened {
+    @apply opacity-100 visible;
+  }
 }
 
 @utility flex-ic {
@@ -49,35 +158,7 @@ body {
 }
 
 @utility container {
-  @apply w-[90%] md:w-full mx-auto;
-}
-
-::placeholder {
-  @apply text-xs! text-neutral-400!;
-}
-
-.contact-input-field {
-  @apply h-10 rounded-md border text-sm border-neutral-200 ring-offset-2 px-4 duration-150 focus-within:ring-4 ring-sky-400/40 focus-within:outline-none;
-}
-
-button {
-  @apply cursor-pointer transition-all duration-150 hover:opacity-90 focus-within:ring-2 rounded-md;
-}
-
-button:disabled {
-  @apply cursor-not-allowed opacity-50 hover:opacity-50;
-}
-
-input {
-  @apply outline-none duration-150 placeholder:text-sm placeholder:text-slate-300 placeholder:font-light focus-within:ring-3 ring-blue-500/40 px-4 text-sm;
-}
-
-textarea {
-  @apply outline-none duration-150 placeholder:text-sm pt-2 placeholder:text-slate-300 placeholder:font-light focus-within:ring-3 ring-blue-500/40 px-2 text-sm;
-}
-
-.sidebar-header {
-  @apply h-16 font-bold text-zinc-600 border-b border-zinc-200 flex items-center justify-center;
+  @apply mx-auto w-full max-w-[1280px] px-4 sm:px-6;
 }
 
 @utility primary-border {
@@ -98,44 +179,4 @@ textarea {
 
 @utility primary-border-t {
   @apply border-t border-zinc-200;
-}
-
-.search-button {
-  @apply absolute text-xs left-1.5 px-4 py-2.5 rounded-md z-10 duration-150 hover:opacity-90 bg-blue-500 text-white flex items-center justify-center gap-1.5 focus:ring-3 ring-sky-500/40;
-}
-
-.hide-dropdown {
-  @apply invisible opacity-0;
-}
-
-.user-order-card {
-  @apply h-58 w-full rounded-md transition-all duration-150 primary-border overflow-hidden p-2 relative hover:bg-zinc-50 flex items-start gap-10;
-
-  .product-image {
-    @apply size-24 *:duration-500 group-hover:*:scale-90 flex items-center justify-center;
-  }
-
-  .content {
-    @apply grow flex items-center justify-between h-full! p-2;
-  }
-}
-
-.language-dropdown {
-  @apply transition-all duration-300 *:px-4 z-0 shadow-lg p-2 primary-border rounded-md *:flex *:items-center *:gap-1.5 *:text-sm font-normal! *:duration-150 *:transition-all *:hover:bg-zinc-100 top-[110%] absolute w-[150px] *:w-full! *:py-2 *:justify-between *:rounded-md bg-white!;
-}
-
-.menu-opened {
-  @apply opacity-100 visible;
-}
-
-label {
-  @apply text-xs select-none cursor-pointer text-zinc-500 relative after:content-[":"];
-}
-
-label:hover + input {
-  @apply ring-3 ring-offset-2 ring-blue-500/20;
-}
-
-label + input {
-  @apply duration-150 transition-all;
 }

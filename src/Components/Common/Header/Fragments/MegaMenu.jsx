@@ -18,12 +18,14 @@ const MegaMenu = () => {
       className="relative"
       onMouseEnter={() => setOpen(true)}
       onMouseLeave={() => setOpen(false)}
+      onKeyDown={(event) => event.key === "Escape" && setOpen(false)}
     >
       <button
         type="button"
         aria-expanded={open}
+        aria-haspopup="true"
         onClick={() => setOpen((prev) => !prev)}
-        className="flex items-center gap-1 rounded-lg px-2 py-1 font-medium text-slate-800 hover:text-blue-600"
+        className="flex items-center gap-1.5 rounded-full bg-accent-500 px-4 py-2 text-sm font-bold text-white shadow-soft transition-colors hover:bg-accent-600"
       >
         <TbLayoutGrid aria-hidden="true" />
         <span>دسته‌بندی‌ها</span>
@@ -31,10 +33,10 @@ const MegaMenu = () => {
       </button>
 
       {open ? (
-        <div className="absolute top-full right-0 z-50 mt-2 flex w-[min(720px,90vw)] overflow-hidden rounded-2xl border border-sky-100 bg-white shadow-xl shadow-sky-100">
-          <ul className="w-52 shrink-0 divide-y divide-sky-50 bg-sky-50/60 py-2">
+        <div className="absolute top-full right-0 z-50 mt-3 flex w-[min(720px,90vw)] overflow-hidden rounded-3xl border border-line bg-surface shadow-pop">
+          <ul className="w-52 shrink-0 divide-y divide-line/60 bg-brand-50/60 py-2">
             {isLoading ? (
-              <li className="px-4 py-3 text-sm text-slate-400">در حال بارگذاری…</li>
+              <li className="px-4 py-3 text-sm text-muted">در حال بارگذاری…</li>
             ) : categories.length ? (
               categories.map((category) => (
                 <li key={category.id}>
@@ -43,7 +45,7 @@ const MegaMenu = () => {
                     onMouseEnter={() => setActiveId(category.id)}
                     onFocus={() => setActiveId(category.id)}
                     className={`w-full px-4 py-3 text-right text-sm font-bold ${
-                      active?.id === category.id ? "bg-white text-blue-700" : "text-slate-600"
+                      active?.id === category.id ? "bg-surface text-brand-700" : "text-ink-soft hover:text-brand-700"
                     }`}
                   >
                     {category.title}
@@ -51,7 +53,7 @@ const MegaMenu = () => {
                 </li>
               ))
             ) : (
-              <li className="px-4 py-3 text-sm text-slate-400">دسته‌بندی‌ای ثبت نشده است</li>
+              <li className="px-4 py-3 text-sm text-muted">دسته‌بندی‌ای ثبت نشده است</li>
             )}
           </ul>
 
@@ -62,7 +64,7 @@ const MegaMenu = () => {
                   <Link
                     to={categoryHref(sub)}
                     onClick={() => setOpen(false)}
-                    className="text-sm font-black text-slate-800 hover:text-blue-600"
+                    className="text-sm font-black text-ink transition-colors hover:text-brand-700"
                   >
                     {sub.title}
                   </Link>
@@ -73,7 +75,7 @@ const MegaMenu = () => {
                           <Link
                             to={categoryHref(leaf)}
                             onClick={() => setOpen(false)}
-                            className="text-sm text-slate-500 hover:text-blue-600"
+                            className="text-sm text-muted transition-colors hover:text-brand-700"
                           >
                             {leaf.title}
                           </Link>
@@ -87,7 +89,7 @@ const MegaMenu = () => {
               <Link
                 to={categoryHref(active)}
                 onClick={() => setOpen(false)}
-                className="text-sm font-bold text-blue-600"
+                className="text-sm font-bold text-brand-700"
               >
                 مشاهده محصولات {active.title}
               </Link>
@@ -102,18 +104,18 @@ const MegaMenu = () => {
 // Mobile category list rendered inside the header drawer.
 export const MobileCategories = ({ onNavigate }) => {
   const { categories, isLoading } = useCategories();
-  if (isLoading) return <p className="px-3 py-2 text-sm text-slate-400">در حال بارگذاری دسته‌بندی‌ها…</p>;
+  if (isLoading) return <p className="px-3 py-2 text-sm text-muted">در حال بارگذاری دسته‌بندی‌ها…</p>;
   if (!categories.length) return null;
   return (
     <div className="px-3 py-2">
-      <p className="mb-2 text-xs font-black text-slate-400">دسته‌بندی‌ها</p>
+      <p className="mb-2 text-xs font-black text-muted">دسته‌بندی‌ها</p>
       <ul className="space-y-1">
         {categories.map((category) => (
           <li key={category.id}>
             <Link
               to={categoryHref(category)}
               onClick={onNavigate}
-              className="block rounded-lg px-2 py-2 text-sm font-bold text-slate-700 hover:bg-sky-50"
+              className="block rounded-xl px-3 py-2 text-sm font-bold text-ink transition-colors hover:bg-brand-50 hover:text-brand-700"
             >
               {category.title}
             </Link>
@@ -122,7 +124,7 @@ export const MobileCategories = ({ onNavigate }) => {
                 key={sub.id}
                 to={categoryHref(sub)}
                 onClick={onNavigate}
-                className="block rounded-lg px-5 py-1.5 text-sm text-slate-500 hover:bg-sky-50"
+                className="block rounded-xl px-6 py-1.5 text-sm text-muted transition-colors hover:bg-brand-50 hover:text-brand-700"
               >
                 {sub.title}
               </Link>

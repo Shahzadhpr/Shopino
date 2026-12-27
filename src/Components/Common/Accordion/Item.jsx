@@ -1,31 +1,58 @@
-import { useId, useState } from "react";
-import { BiChevronDown } from "react-icons/bi";
+import { forwardRef, useId } from "react";
+import { TbChevronDown } from "react-icons/tb";
 
-// Accessible accordion row: a real button toggles a labelled region.
-const AccordionItem = ({ label, content, defaultOpen = false }) => {
-  const [isOpen, setIsOpen] = useState(defaultOpen);
-  const regionId = useId();
+// One accordion row: button header, rotating chevron, smooth height region.
+const AccordionItem = forwardRef(({ label, content, isOpen, onToggle, onKeyDown }, ref) => {
+  const uid = useId().replace(/:/g, "");
+  const buttonId = `accordion-button-${uid}`;
+  const regionId = `accordion-region-${uid}`;
   return (
-    <div>
-      <button
-        type="button"
-        aria-expanded={isOpen}
-        aria-controls={regionId}
-        onClick={() => setIsOpen((prev) => !prev)}
-        className={`flex min-h-14 w-full items-center justify-between gap-3 px-4 py-3 text-right text-sm font-bold duration-200 ${
-          isOpen ? "bg-sky-50 text-blue-700" : "text-slate-700 hover:bg-sky-50/60"
+    <div
+      className={`overflow-hidden rounded-xl border bg-surface shadow-soft transition-colors duration-300 ${
+        isOpen ? "border-brand-200" : "border-line"
+      }`}
+    >
+      <h3>
+        <button
+          ref={ref}
+          type="button"
+          id={buttonId}
+          aria-expanded={isOpen}
+          aria-controls={regionId}
+          onClick={onToggle}
+          onKeyDown={onKeyDown}
+          className={`flex min-h-14 w-full items-center rounded-xl justify-between gap-3 px-5 py-3.5 text-right text-sm font-bold transition-colors duration-200 ${
+            isOpen ? "text-brand-700" : "text-ink hover:text-brand-700"
+          }`}
+        >
+          <span>{label}</span>
+          <span
+            aria-hidden="true"
+            className={`flex size-8 shrink-0 items-center justify-center rounded-full transition-all duration-300 ${
+              isOpen ? "rotate-180 bg-brand-600 text-white" : "bg-brand-50 text-brand-700"
+            }`}
+          >
+            <TbChevronDown className="text-lg" />
+          </span>
+        </button>
+      </h3>
+      <div
+        id={regionId}
+        role="region"
+        aria-labelledby={buttonId}
+        aria-hidden={!isOpen}
+        className={`grid transition-[grid-template-rows,opacity,visibility] duration-300 ease-out ${
+          isOpen ? "visible grid-rows-[1fr] opacity-100" : "invisible grid-rows-[0fr] opacity-0"
         }`}
       >
-        <span>{label}</span>
-        <BiChevronDown aria-hidden="true" className={`shrink-0 text-2xl duration-300 ${isOpen ? "rotate-180" : ""}`} />
-      </button>
-      <div id={regionId} role="region" className={`grid transition-all duration-300 ${isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
-        <div className="overflow-hidden">
-          <p className="px-4 py-4 text-sm leading-7 text-slate-500">{content}</p>
+        <div className="min-h-0 overflow-hidden">
+          <div className="px-5 pb-5 text-sm leading-8 text-muted">{content}</div>
         </div>
       </div>
     </div>
   );
-};
+});
+
+AccordionItem.displayName = "AccordionItem";
 
 export default AccordionItem;

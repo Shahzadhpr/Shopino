@@ -1,12 +1,12 @@
-import { HiShoppingCart } from "react-icons/hi2";
+import { TbShoppingCart, TbUser } from "react-icons/tb";
 import { Link, useNavigate } from "react-router";
 import { toast } from "sonner";
 import { useAuthContext } from "@/Context/useAuthContext";
 import { useCartContext } from "@/Context/useCartContext";
 import { toFa } from "@/lib/format";
 
-// Header actions reflect session state: login link vs. user + logout.
-const Buttons = () => {
+// Header actions reflect session state; compact mode keeps only the cart.
+const Buttons = ({ compact = false }) => {
   const { user, isLoading, logout } = useAuthContext();
   const { count } = useCartContext();
   const navigate = useNavigate();
@@ -18,39 +18,44 @@ const Buttons = () => {
   };
 
   return (
-    <div className="flex-ic gap-3 text-sm">
+    <div className="flex items-center gap-2.5 text-sm">
+      {!compact &&
+        (isLoading ? (
+          <span className="h-11 w-32 animate-pulse rounded-full bg-brand-50" aria-hidden="true" />
+        ) : user ? (
+          <>
+            <span className="flex h-11 max-w-36 items-center gap-1.5 truncate rounded-full bg-brand-50 px-4 font-bold text-brand-800">
+              <TbUser aria-hidden="true" className="shrink-0 text-base" />
+              <span className="truncate">{user.name || user.phone || "حساب من"}</span>
+            </span>
+            <button
+              type="button"
+              onClick={handleLogout}
+              className="h-11 rounded-full border border-line bg-surface px-4 font-medium text-ink-soft transition-colors hover:border-accent-200 hover:text-accent-600"
+            >
+              خروج
+            </button>
+          </>
+        ) : (
+          <Link
+            to="/auth"
+            className="flex h-11 items-center gap-1.5 rounded-full border border-line bg-surface px-4 font-bold text-ink transition-colors hover:border-brand-300 hover:text-brand-700"
+          >
+            <TbUser aria-hidden="true" className="text-base" />
+            ورود | ثبت‌نام
+          </Link>
+        ))}
       <Link
         to="/cart"
-        aria-label="سبد خرید"
-        className="relative flex size-10 items-center justify-center rounded-lg border border-slate-200">
-        <HiShoppingCart className="text-xl text-slate-700" />
+        aria-label={count > 0 ? `سبد خرید، ${toFa(count)} کالا` : "سبد خرید"}
+        className="relative flex size-11 items-center justify-center rounded-full border border-line bg-surface text-ink transition-colors hover:border-brand-300 hover:text-brand-700"
+      >
+        <TbShoppingCart aria-hidden="true" className="text-xl" />
         {count > 0 ? (
-          <span className="absolute -top-1.5 -left-1.5 flex size-5 items-center justify-center rounded-full bg-blue-600 text-[11px] font-bold text-white">
+          <span className="absolute -top-1 -left-1 flex size-5 items-center justify-center rounded-full bg-accent-500 text-[11px] font-bold text-white">
             {toFa(count)}
           </span>
         ) : null}
-      </Link>
-      {isLoading ? (
-        <span className="h-10 w-28 animate-pulse rounded-md bg-sky-100" aria-hidden="true" />
-      ) : user ? (
-        <>
-          <span className="max-w-32 truncate rounded-md bg-sky-50 px-3 py-2 font-bold text-slate-700">
-            {user.name || user.phone || "حساب من"}
-          </span>
-          <button
-            type="button"
-            onClick={handleLogout}
-            className="rounded-md bg-[#2A2D53] px-4 py-2 text-white">
-            خروج
-          </button>
-        </>
-      ) : (
-        <Link to="/auth" className="rounded-md bg-[#2A2D53] px-4 py-2 text-white">
-          ورود | ثبت نام
-        </Link>
-      )}
-      <Link to="/contact-us" className="rounded-md bg-[#FF5F55] px-4 py-2 text-white">
-        تماس با ما
       </Link>
     </div>
   );
