@@ -3,6 +3,7 @@
 // demo, data is fictional sample data, and mutations stay in local state.
 import { Link, NavLink, Outlet, useNavigate } from "react-router";
 import {
+  TbArticle,
   TbBuildingStore,
   TbCategory,
   TbChartBar,
@@ -34,6 +35,7 @@ export const PANEL_NAV = {
     { to: "/admin/sellers", label: "فروشندگان", icon: TbBuildingStore },
     { to: "/admin/users", label: "کاربران", icon: TbUsers },
     { to: "/admin/orders", label: "سفارش‌ها", icon: TbClipboardList },
+    { to: "/admin/articles", label: "مقاله‌های مجله", icon: TbArticle },
   ],
   seller: [
     { to: "/seller", label: "داشبورد فروشگاه", icon: TbLayoutDashboard, end: true },

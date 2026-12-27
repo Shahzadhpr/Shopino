@@ -31,6 +31,7 @@ const AdminCategoriesPage = adminPage("AdminCategories");
 const AdminSellersPage = adminPage("AdminSellers");
 const AdminUsersPage = adminPage("AdminUsers");
 const AdminOrdersPage = adminPage("AdminOrders");
+const AdminArticlesPage = adminPage("AdminArticles");
 
 // Seller panel pages share one lazy chunk.
 const sellerPage = (name) =>
@@ -88,6 +89,7 @@ const router = createBrowserRouter([
     { path: "sellers", element: withSuspense(<AdminSellersPage />) },
     { path: "users", element: withSuspense(<AdminUsersPage />) },
     { path: "orders", element: withSuspense(<AdminOrdersPage />) },
+    { path: "articles", element: withSuspense(<AdminArticlesPage />) },
   ]),
   // Seller onboarding stands alone before the seller panel shell.
   { path: "/seller/register", element: withSuspense(<SellerRegisterPage />) },

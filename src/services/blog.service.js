@@ -1,6 +1,7 @@
-import articles, { BLOG_CATEGORIES } from "@/Components/Templates/Blog/data";
+import { BLOG_CATEGORIES } from "@/Components/Templates/Blog/data";
+import { loadArticles } from "./articleStore";
 
-// Local article source (no blog API exists yet); async shape mirrors a future API.
+// Articles come from the admin-managed store (seeded with samples).
 export const getBlogCategories = () => BLOG_CATEGORIES;
 
 // Filter articles by category and a free-text search over title/excerpt/tags.
@@ -18,15 +19,17 @@ export const filterArticles = (list, { category = "همه", search = "" } = {}) 
   });
 };
 
-export const getBlogPosts = async (filters = {}) => filterArticles(articles, filters);
+export const getBlogPosts = async (filters = {}) => filterArticles(loadArticles(), filters);
 
-export const getBlogPost = async (id) => articles.find((article) => article.id === id) || null;
+export const getBlogPost = async (id) => loadArticles().find((article) => article.id === id) || null;
 
-// Same-category articles first, then the rest, excluding the current one.
+// Related: admin-chosen first, then same category, then the rest.
 export const getRelatedPosts = async (id, count = 3) => {
+  const articles = loadArticles();
   const current = articles.find((article) => article.id === id);
   if (!current) return articles.slice(0, count);
-  const same = articles.filter((a) => a.id !== id && a.category === current.category);
-  const rest = articles.filter((a) => a.id !== id && a.category !== current.category);
-  return [...same, ...rest].slice(0, count);
+  const chosen = (current.relatedIds ?? []).map((rid) => articles.find((a) => a.id === rid)).filter(Boolean);
+  const same = articles.filter((a) => a.id !== id && a.category === current.category && !chosen.includes(a));
+  const rest = articles.filter((a) => a.id !== id && a.category !== current.category && !chosen.includes(a));
+  return [...chosen, ...same, ...rest].slice(0, count);
 };

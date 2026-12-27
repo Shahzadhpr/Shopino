@@ -42,6 +42,8 @@ import {
   btnSoft,
   compactToman,
 } from "@/Components/Templates/Panels/ui";
+import { BLOG_CATEGORIES } from "@/Components/Templates/Blog/data";
+import { deleteArticle, loadArticles, newArticleId, saveArticle } from "@/services/articleStore";
 import { OrderItems, OrderStatusBadge, faDate } from "@/Components/Templates/Panels/OrderBits";
 
 // Seller display name lookup for order rows.
@@ -526,6 +528,127 @@ export const AdminOrders = () => {
                 <span className="text-sm font-bold text-ink">{formatPrice(order.total)} تومان</span>
                 {advanceBtn(order)}
               </p>
+            </div>
+          )}
+        />
+      </PanelCard>
+    </>
+  );
+};
+
+// Admin magazine articles: add/edit/delete + admin-chosen related articles.
+// Saved through the article store, so the shop magazine, blog pages and
+// related-articles sections all read the same admin-managed content.
+const ARTICLE_IMAGES = ["multi-seller", "secure-payment", "airfryer-guide", "product-photo", "order-tracking", "battery-care"];
+const emptyArticle = () => ({ id: "", title: "", category: "راهنمای خرید", excerpt: "", image: `${import.meta.env.BASE_URL}assets/blog/multi-seller.svg`, imageAlt: "", author: "تیم شاپینو", date: "", readMinutes: 3, tags: [], content: [""], relatedIds: [] });
+
+export const AdminArticles = () => {
+  const [articles, setArticles] = useState(() => loadArticles());
+  const [form, setForm] = useState(null);
+  const [query, setQuery] = useState("");
+  const rows = filterRows(articles, query, ["title", "category"]);
+  const set = (key, value) => setForm((prev) => ({ ...prev, [key]: value }));
+
+  const submit = (event) => {
+    event.preventDefault();
+    const article = {
+      ...form,
+      id: form.id || newArticleId(form.title, articles),
+      imageAlt: form.imageAlt || form.title,
+      date: form.date || new Intl.DateTimeFormat("fa-IR").format(new Date()),
+      tags: Array.isArray(form.tags) ? form.tags : form.tags.split("،").map((t) => t.trim()).filter(Boolean),
+      content: (Array.isArray(form.content) ? form.content : form.content.split("\n")).map((p) => p.trim()).filter(Boolean),
+    };
+    setArticles(saveArticle(article));
+    setForm(null);
+    toast.success(form.id ? "مقاله ویرایش و در مجله منتشر شد" : "مقاله جدید به مجله اضافه شد");
+  };
+  const remove = (article) => {
+    if (!window.confirm(`مقاله «${article.title}» حذف شود؟`)) return;
+    setArticles(deleteArticle(article.id));
+    toast.success("مقاله از مجله حذف شد");
+  };
+  const field = "w-full rounded-2xl border border-line bg-surface px-4 py-2.5 text-sm text-ink";
+
+  return (
+    <>
+      <PageHead title="مقاله‌های مجله" subtitle={`${toFa(articles.length)} مقاله — منبع مجله، وبلاگ و مقاله‌های مرتبط`} />
+      <div className="mb-4 flex flex-wrap items-center gap-3">
+        <div className="min-w-56 flex-1"><SearchBox value={query} onChange={setQuery} placeholder="جست‌وجوی عنوان یا دسته مقاله…" /></div>
+        <button type="button" className={btnCoral} onClick={() => setForm(emptyArticle())}>+ مقاله جدید</button>
+      </div>
+
+      {form ? (
+        <PanelCard className="mb-4 p-5">
+          <form onSubmit={submit} className="grid gap-3 sm:grid-cols-2">
+            <label className="sm:col-span-2">عنوان مقاله<input required value={form.title} onChange={(e) => set("title", e.target.value)} className={field} /></label>
+            <label>دسته‌بندی
+              <select value={form.category} onChange={(e) => set("category", e.target.value)} className={field}>
+                {BLOG_CATEGORIES.filter((c) => c !== "همه").map((c) => <option key={c}>{c}</option>)}
+              </select>
+            </label>
+            <label>تصویر مقاله
+              <select value={form.image} onChange={(e) => set("image", e.target.value)} className={field}>
+                {ARTICLE_IMAGES.map((name) => <option key={name} value={`${import.meta.env.BASE_URL}assets/blog/${name}.svg`}>{name}</option>)}
+              </select>
+            </label>
+            <label className="sm:col-span-2">خلاصه<textarea required rows={2} value={form.excerpt} onChange={(e) => set("excerpt", e.target.value)} className={field} /></label>
+            <label className="sm:col-span-2">متن مقاله (هر پاراگراف یک خط)
+              <textarea required rows={6} value={Array.isArray(form.content) ? form.content.join("\n") : form.content} onChange={(e) => set("content", e.target.value)} className={field} />
+            </label>
+            <label>برچسب‌ها (با ، جدا کنید)<input value={Array.isArray(form.tags) ? form.tags.join("، ") : form.tags} onChange={(e) => set("tags", e.target.value)} className={field} /></label>
+            <label>زمان مطالعه (دقیقه)<input type="number" min="1" max="30" value={form.readMinutes} onChange={(e) => set("readMinutes", Number(e.target.value))} className={field} /></label>
+            <fieldset className="sm:col-span-2">
+              <legend className="mb-2 text-xs font-bold text-muted">مقاله‌های مرتبط (در صفحه مقاله نمایش داده می‌شوند)</legend>
+              <div className="flex flex-wrap gap-2">
+                {articles.filter((a) => a.id !== form.id).map((a) => {
+                  const checked = (form.relatedIds ?? []).includes(a.id);
+                  return (
+                    <label key={a.id} className={`flex min-h-11 cursor-pointer items-center gap-2 rounded-full border px-3.5 py-2 text-xs font-semibold ${checked ? "border-brand-600 bg-brand-50 text-brand-700" : "border-line text-ink-soft"}`}>
+                      <input type="checkbox" checked={checked} onChange={() => set("relatedIds", checked ? form.relatedIds.filter((id) => id !== a.id) : [...(form.relatedIds ?? []), a.id])} />
+                      {a.title}
+                    </label>
+                  );
+                })}
+              </div>
+            </fieldset>
+            <div className="flex gap-2 sm:col-span-2">
+              <button type="submit" className={btnPrimary}>{form.id ? "ذخیره ویرایش" : "انتشار مقاله"}</button>
+              <button type="button" className={btnSoft} onClick={() => setForm(null)}>انصراف</button>
+            </div>
+          </form>
+        </PanelCard>
+      ) : null}
+
+      <PanelCard className="overflow-hidden">
+        <ResponsiveTable
+          rows={rows}
+          rowKey={(a) => a.id}
+          columns={[
+            { key: "title", label: "مقاله", render: (a) => (
+              <span className="flex items-center gap-3">
+                <img src={a.image} alt="" width="56" height="40" loading="lazy" className="h-10 w-14 shrink-0 rounded-xl border border-line object-cover" />
+                <span className="min-w-0"><span className="block max-w-80 truncate font-semibold text-ink">{a.title}</span>
+                <span className="block text-xs text-muted">{a.category} — {a.date}</span></span>
+              </span>) },
+            { key: "related", label: "مرتبط‌ها", render: (a) => toFa((a.relatedIds ?? []).length) },
+            { key: "actions", label: "عملیات", render: (a) => (
+              <span className="flex flex-wrap gap-1.5">
+                <Link to={`/blog/${a.id}`} className="rounded-full bg-brand-50 px-3 py-1.5 text-xs font-bold text-brand-700">مشاهده</Link>
+                <button type="button" onClick={() => setForm({ ...a })} className="rounded-full bg-amber-50 px-3 py-1.5 text-xs font-bold text-amber-700">ویرایش</button>
+                <button type="button" onClick={() => remove(a)} className="rounded-full bg-rose-50 px-3 py-1.5 text-xs font-bold text-rose-700">حذف</button>
+              </span>) },
+          ]}
+          renderCard={(a) => (
+            <div className="flex flex-col gap-2">
+              <img src={a.image} alt="" width="400" height="180" loading="lazy" className="h-32 w-full rounded-2xl object-cover" />
+              <p className="font-semibold text-ink">{a.title}</p>
+              <p className="text-xs text-muted">{a.category} — {a.date} — مرتبط: {toFa((a.relatedIds ?? []).length)}</p>
+              <span className="flex flex-wrap gap-1.5">
+                <Link to={`/blog/${a.id}`} className="rounded-full bg-brand-50 px-3 py-1.5 text-xs font-bold text-brand-700">مشاهده</Link>
+                <button type="button" onClick={() => setForm({ ...a })} className="rounded-full bg-amber-50 px-3 py-1.5 text-xs font-bold text-amber-700">ویرایش</button>
+                <button type="button" onClick={() => remove(a)} className="rounded-full bg-rose-50 px-3 py-1.5 text-xs font-bold text-rose-700">حذف</button>
+              </span>
             </div>
           )}
         />
