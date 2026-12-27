@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-label="اسکوتر برقی کاسپین X2 برد ۴۰ کیلومتر تاشو">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8eef0"/><stop offset="0.55" stop-color="#9db8c0"/><stop offset="1" stop-color="#9db8c0"/></linearGradient>
+<linearGradient id="main" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1f2a"/><stop offset="1" stop-color="#0b1f2a"/></linearGradient>
+<linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6b4a"/><stop offset="1" stop-color="#0b1f2a"/></linearGradient>
+<linearGradient id="screen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0.95"/><stop offset="0.45" stop-color="#9db8c0"/><stop offset="1" stop-color="#0b1f2a"/></linearGradient>
+<linearGradient id="metal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8fa5ad"/><stop offset="0.35" stop-color="#eef3f4"/><stop offset="0.65" stop-color="#b9c8cc"/><stop offset="1" stop-color="#7d949c"/></linearGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0.85"/><stop offset="1" stop-color="#ffffff" stop-opacity="0.08"/></linearGradient>
+<filter id="soft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="16"/></filter>
+</defs>
+<rect width="1200" height="900" fill="url(#bg)"/>
+<circle cx="1070" cy="110" r="230" fill="#ffffff" opacity="0.30"/>
+<circle cx="1070" cy="110" r="230" fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="2"/>
+<circle cx="1070" cy="110" r="168" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="2"/>
+<circle cx="110" cy="810" r="180" fill="#ffffff" opacity="0.22"/>
+<path d="M744.0 900 V306.0 a360.0 360.0 0 0 1 720.0 0 V900" fill="none" stroke="#ffffff" stroke-opacity="0.28" stroke-width="34"/>
+<circle cx="90" cy="80" r="5" fill="#0b1f2a" opacity="0.10"/><circle cx="90" cy="122" r="5" fill="#0b1f2a" opacity="0.10"/><circle cx="90" cy="164" r="5" fill="#0b1f2a" opacity="0.10"/><circle cx="90" cy="206" r="5" fill="#0b1f2a" opacity="0.10"/><circle cx="132" cy="80" r="5" fill="#0b1f2a" opacity="0.10"/><circle cx="132" cy="122" r="5" fill="#0b1f2a" opacity="0.10"/><circle cx="132" cy="164" r="5" fill="#0b1f2a" opacity="0.10"/><circle cx="132" cy="206" r="5" fill="#0b1f2a" opacity="0.10"/><circle cx="174" cy="80" r="5" fill="#0b1f2a" opacity="0.10"/><circle cx="174" cy="122" r="5" fill="#0b1f2a" opacity="0.10"/><circle cx="174" cy="164" r="5" fill="#0b1f2a" opacity="0.10"/><circle cx="174" cy="206" r="5" fill="#0b1f2a" opacity="0.10"/><circle cx="216" cy="80" r="5" fill="#0b1f2a" opacity="0.10"/><circle cx="216" cy="122" r="5" fill="#0b1f2a" opacity="0.10"/><circle cx="216" cy="164" r="5" fill="#0b1f2a" opacity="0.10"/><circle cx="216" cy="206" r="5" fill="#0b1f2a" opacity="0.10"/><circle cx="258" cy="80" r="5" fill="#0b1f2a" opacity="0.10"/><circle cx="258" cy="122" r="5" fill="#0b1f2a" opacity="0.10"/><circle cx="258" cy="164" r="5" fill="#0b1f2a" opacity="0.10"/><circle cx="258" cy="206" r="5" fill="#0b1f2a" opacity="0.10"/>
+<ellipse cx="600.0" cy="782" rx="360.0" ry="34" fill="#0b1f2a" opacity="0.18" filter="url(#soft)"/>
+<rect x="300.0" y="750" width="600" height="46" rx="23" fill="#ffffff" opacity="0.55"/>
+<rect x="300.0" y="750" width="600" height="14" rx="7" fill="#ffffff" opacity="0.75"/>
+<circle cx="360" cy="680" r="86" fill="#0b1f2a"/><circle cx="360" cy="680" r="40" fill="url(#metal)"/><circle cx="850" cy="680" r="86" fill="#0b1f2a"/><circle cx="850" cy="680" r="40" fill="url(#metal)"/>
+<rect x="400" y="640" width="410" height="52" rx="26" fill="url(#main)"/><path d="M810 655 L735 300" stroke="#0b1f2a" stroke-width="34" stroke-linecap="round"/><path d="M735 300 L640 255 M735 300 L825 250" stroke="#0b1f2a" stroke-width="26" stroke-linecap="round"/><rect x="690" y="315" width="96" height="58" rx="20" fill="#0b1f2a"/><rect x="706" y="330" width="64" height="16" rx="8" fill="#ff6b4a"/><path d="M455 615 h250" stroke="#ff6b4a" stroke-width="15" stroke-linecap="round"/><circle cx="855" cy="600" r="24" fill="#ffe9a8" stroke="#0b1f2a" stroke-width="7"/>
+<g opacity="0.9"><circle cx="995" cy="645" r="34" fill="url(#accent)"/><path d="M980 645 h30 M995 630 v30" stroke="#fff" stroke-width="7" stroke-linecap="round"/></g>
+<g opacity="0.85"><circle cx="185" cy="600" r="24" fill="#ffffff"/><path d="M185 586 l4.5 9.5 10.5 1.2 -7.8 7 2.2 10.3 -9.4-5.4 -9.4 5.4 2.2-10.3 -7.8-7 10.5-1.2z" fill="#ff6b4a"/></g>
+</svg>

@@ -7,11 +7,14 @@ const RelatedBlogCard = ({ article }) => {
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-sky-100 bg-white shadow-sm duration-200 hover:-translate-y-1 hover:shadow-md hover:shadow-sky-100">
       <Link to={`/blog/${article.id}`} className="block" aria-label={article.title}>
-        <div className="relative h-44 overflow-hidden">
+        <div className="relative aspect-[3/2] overflow-hidden">
           <img
             src={article.image}
             alt={article.imageAlt || article.title}
+            width={1200}
+            height={800}
             loading="lazy"
+            decoding="async"
             className="size-full object-cover duration-300 group-hover:scale-105"
           />
           <span className="absolute top-3 right-3 rounded-full bg-blue-600/90 px-3 py-1 text-xs font-bold text-white">
@@ -20,7 +23,7 @@ const RelatedBlogCard = ({ article }) => {
         </div>
       </Link>
       <div className="flex grow flex-col gap-2 p-5">
-        <Link to={`/blog/${article.id}`} className="font-extrabold leading-7 text-slate-800 hover:text-blue-700">
+        <Link to={`/blog/${article.id}`} className="font-bold leading-7 text-slate-800 hover:text-blue-700">
           {article.title}
         </Link>
         <p className="line-clamp-2 text-sm leading-6 text-slate-500">{article.excerpt}</p>

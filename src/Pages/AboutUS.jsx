@@ -73,7 +73,7 @@ const AboutUSPage = () => (
         </div>
       </div>
       <img
-        src="/assets/static/about-us.png"
+        src="/assets/static/about-shopino.svg"
         alt="تیم شاپینو در کنار مشتریان"
         loading="lazy"
         className="mx-auto w-full max-w-md object-contain drop-shadow-xl"

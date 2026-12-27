@@ -164,7 +164,7 @@ const ContactUSPage = () => {
 
         <div className="lg:col-span-2">
           <img
-            src="/assets/static/contact-us.png"
+            src="/assets/static/contact-shopino.svg"
             alt="پشتیبانی شاپینو پاسخ‌گوی پیام شماست"
             loading="lazy"
             className="mx-auto w-full max-w-md object-contain"

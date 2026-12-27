@@ -17,7 +17,7 @@ const TrustBar = () => (
             <Icon aria-hidden="true" />
           </span>
           <span>
-            <span className="block font-black text-ink">{title}</span>
+            <span className="block font-bold text-ink">{title}</span>
             <span className="mt-1 block text-xs leading-6 text-muted">{text}</span>
           </span>
         </li>

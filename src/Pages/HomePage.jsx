@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { Suspense, lazy, useMemo } from "react";
 import { useSearchParams } from "react-router";
 import BestSelling from "@/Components/Templates/Home/Best-Selling";
 import BrandsStrip from "@/Components/Templates/Home/BrandsStrip";
@@ -12,6 +12,10 @@ import TrustBar from "@/Components/Templates/Home/TrustBar";
 import useCategories from "@/lib/Hooks/useCategories";
 import useProducts from "@/lib/Hooks/useProducts";
 
+// Below-the-fold sections load lazily to keep the first paint light.
+const PromoBanners = lazy(() => import("@/Components/Templates/Home/PromoBanners"));
+const MagazineSection = lazy(() => import("@/Components/Templates/Home/MagazineSection"));
+
 // Titles for the sorted listing views linked from rail "view all" pills.
 const SORT_TITLES = {
   newest: "جدیدترین محصولات",
@@ -19,17 +23,17 @@ const SORT_TITLES = {
   bestselling: "پرفروش‌ترین‌ها",
 };
 
-// Find a category or sub-category node by id in the loaded tree.
+// Find a category node by id at any tree level (root, sub or leaf).
 const findCategory = (categories, id) => {
   for (const category of categories) {
     if (category.id === id) return category;
-    const sub = category.subCategories?.find((entry) => entry.id === id);
-    if (sub) return sub;
+    const found = findCategory(category.subCategories ?? [], id);
+    if (found) return found;
   }
   return null;
 };
 
-// Home: hero, categories, rails, trust, brands, FAQ; ?category/?q filters it.
+// Home: hero, categories, promo rail, best sellers, brands, magazine, FAQ.
 const HomePage = () => {
   const [searchParams] = useSearchParams();
   const categoryId = searchParams.get("category") ?? searchParams.get("subCategory");
@@ -38,10 +42,10 @@ const HomePage = () => {
   const isFiltered = Boolean(categoryId || query || sort);
 
   const { categories } = useCategories();
-  const catalog = useProducts({ limit: 50 });
+  const catalog = useProducts({ limit: 100 });
   const filtered = useProducts(
     {
-      limit: 50,
+      limit: 100,
       ...(categoryId ? { category: categoryId } : {}),
       ...(query ? { q: query } : {}),
       ...(sort ? { sort } : {}),
@@ -58,7 +62,7 @@ const HomePage = () => {
       newest: [...catalog.products]
         .sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)))
         .slice(0, 10),
-      best: [...catalog.products].sort((a, b) => b.salesCount - a.salesCount).slice(0, 10),
+      best: [...catalog.products].sort((a, b) => b.salesCount - a.salesCount).slice(0, 6),
     };
   }, [catalog.products]);
 
@@ -74,7 +78,7 @@ const HomePage = () => {
     <main className="pb-4">
       {isFiltered ? (
         <>
-          <CategoryTiles categories={categories} activeId={categoryId} />
+          <CategoryTiles categories={categories} products={catalog.products} activeId={categoryId} />
           <FilteredResults
             title={filterTitle}
             products={filtered.products}
@@ -86,13 +90,19 @@ const HomePage = () => {
       ) : (
         <>
           <HeroSection amazingProducts={rails.amazing} isLoading={catalog.isLoading} />
-          <CategoryTiles categories={categories} />
+          <CategoryTiles categories={categories} products={catalog.products} />
           <OfferProducts products={rails.offers} {...railState} />
           <TrustBar />
-          <LatestProducts products={rails.newest} {...railState} />
-          <PopularCategories categories={categories} products={catalog.products} />
           <BestSelling products={rails.best} {...railState} />
-          <BrandsStrip />
+          <PopularCategories categories={categories} products={catalog.products} />
+          <LatestProducts products={rails.newest} {...railState} />
+          <Suspense fallback={null}>
+            <PromoBanners />
+          </Suspense>
+          <BrandsStrip products={catalog.products} />
+          <Suspense fallback={null}>
+            <MagazineSection />
+          </Suspense>
         </>
       )}
       <FaqSection />

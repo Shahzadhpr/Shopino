@@ -13,7 +13,7 @@ const FaqSection = () => (
         </div>
       </div>
       <div className="rounded-[28px] bg-linear-to-b from-brand-700 to-brand-800 p-7 text-white shadow-card lg:col-span-2">
-        <h3 className="text-xl font-black">فروشگاه اینترنتی شاپینو</h3>
+        <h3 className="text-xl font-bold">فروشگاه اینترنتی شاپینو</h3>
         <p className="mt-4 text-sm leading-8 text-brand-50/90">
           شاپینو بازار اینترنتی چندفروشنده‌ای است؛ از گوشی موبایل و لپ‌تاپ تا لوازم خانه و
           گیمینگ، هر کالا با قیمت چند فروشنده، مشخصات کامل و دیدگاه واقعی خریداران عرضه

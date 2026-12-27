@@ -57,6 +57,9 @@ export const normalizeProduct = (raw) => {
     categoryTitle: raw.categoryTitle ?? null,
     subCategoryId: typeof sub === "string" ? sub : sub?._id ?? sub?.id ?? raw.subCategoryId ?? null,
     subCategoryTitle: typeof sub === "object" ? sub?.title ?? null : raw.subCategoryTitle ?? null,
+    midCategoryId: raw.midCategoryId ?? null,
+    midCategoryTitle: raw.midCategoryTitle ?? null,
+    categoryPathIds: Array.isArray(raw.categoryPathIds) ? raw.categoryPathIds : [],
     customFields: raw.customFields && typeof raw.customFields === "object" ? raw.customFields : {},
     filterValues: raw.filterValues && typeof raw.filterValues === "object" ? raw.filterValues : {},
     commentSummary:
@@ -80,7 +83,7 @@ export const normalizeCategory = (raw) => {
     iconKey: raw.iconKey ?? null,
     gradient: Array.isArray(raw.gradient) ? raw.gradient : null,
     icon: raw.icon ? resolveImageUrl(raw.icon) : null,
-    image: raw.slug ? `/assets/categories/${raw.slug}.svg` : null,
+    image: raw.image ?? (raw.iconKey && raw.slug ? `/assets/categories/${raw.slug}.svg` : null),
     parent: typeof raw.parent === "string" ? raw.parent : raw.parent?._id ?? null,
     filters: Array.isArray(raw.filters) ? raw.filters : [],
     subCategories: Array.isArray(children) ? children.map(normalizeCategory).filter(Boolean) : [],
@@ -92,11 +95,20 @@ export const normalizeCategory = (raw) => {
 const sellerById = (sellerId) =>
   SAMPLE_SELLERS.find((seller) => seller.id === sellerId) ?? SAMPLE_SELLERS[0];
 
-// Category/sub-category titles for a sample product, for cards and search.
+// Full category path (root -> sub -> leaf) titles and ids for a sample product.
 const categoryTitles = (product) => {
   const category = SAMPLE_CATEGORIES.find((entry) => entry.id === product.categoryId);
-  const sub = category?.subCategories.find((entry) => entry.id === product.subCategoryId);
-  return { categoryTitle: category?.title ?? null, subCategoryTitle: sub?.title ?? null };
+  const mid = category?.subCategories.find((entry) =>
+    entry.subCategories?.some((leaf) => leaf.id === product.subCategoryId),
+  );
+  const leaf = mid?.subCategories.find((entry) => entry.id === product.subCategoryId);
+  return {
+    categoryTitle: category?.title ?? null,
+    midCategoryId: mid?.id ?? null,
+    midCategoryTitle: mid?.title ?? null,
+    subCategoryTitle: leaf?.title ?? null,
+    categoryPathIds: [category?.id, mid?.id, leaf?.id].filter(Boolean),
+  };
 };
 
 // Shape one sample product like a raw payload, then normalize it.
@@ -122,12 +134,14 @@ export const getCategories = async () => {
   return SAMPLE_CATEGORIES.map(normalizeCategory).filter(Boolean);
 };
 
-// Fetch flat sub-categories (leaf level used by products).
+// Fetch flat leaf categories (the level products attach to), with parents.
 export const getSubCategories = async () => {
   await delay();
   return SAMPLE_CATEGORIES.flatMap((category) =>
-    (category.subCategories ?? []).map((sub) =>
-      normalizeCategory({ ...sub, parent: category.id }),
+    (category.subCategories ?? []).flatMap((sub) =>
+      (sub.subCategories ?? []).map((leaf) =>
+        normalizeCategory({ ...leaf, parent: sub.id }),
+      ),
     ),
   ).filter(Boolean);
 };
@@ -141,9 +155,11 @@ const normalizeText = (value) =>
     .trim()
     .toLowerCase();
 
-// Does a product belong to the given category or sub-category id?
+// Does a product belong to a category id at any tree level (root/sub/leaf)?
 const inCategory = (product, categoryId) =>
-  product.categoryId === categoryId || product.subCategoryId === categoryId;
+  product.categoryPathIds.includes(categoryId) ||
+  product.categoryId === categoryId ||
+  product.subCategoryId === categoryId;
 
 // Sort comparators keyed by the `sort` query param.
 const SORTERS = {
@@ -170,7 +186,7 @@ export const getProducts = async (params = {}) => {
     const term = normalizeText(q);
     list = list.filter((product) =>
       normalizeText(
-        `${product.name} ${product.brand} ${product.categoryTitle ?? ""} ${product.subCategoryTitle ?? ""} ${product.tags.join(" ")}`,
+        `${product.name} ${product.brand} ${product.categoryTitle ?? ""} ${product.midCategoryTitle ?? ""} ${product.subCategoryTitle ?? ""} ${product.tags.join(" ")}`,
       ).includes(term),
     );
   }

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, useNavigate, useSearchParams } from "react-router";
-import { TbBooks, TbHome, TbInfoCircle, TbLayoutGrid, TbMenu2, TbPhoneCall, TbSearch, TbShoppingCart, TbTruckDelivery, TbUser, TbX } from "react-icons/tb";
+import { TbBooks, TbFlame, TbGift, TbHome, TbInfoCircle, TbLayoutGrid, TbMenu2, TbPercentage, TbPhoneCall, TbSearch, TbShoppingCart, TbTruckDelivery, TbUser, TbX } from "react-icons/tb";
 import Logo from "@/Components/Common/Logo";
 import { useCartContext } from "@/Context/useCartContext";
 import { toFa } from "@/lib/format";
@@ -47,8 +47,10 @@ const Header = () => {
   const [scrolled, setScrolled] = useState(false);
   const { count } = useCartContext();
   const navLinks = [
-    { to: "/", icon: <TbHome aria-hidden="true" />, label: "خانه" },
-    { to: "/blog", icon: <TbBooks aria-hidden="true" />, label: "مقالات" },
+    { to: "/", icon: <TbHome aria-hidden="true" />, label: "فروشگاه" },
+    { to: "/?sort=discount#products", icon: <TbFlame aria-hidden="true" />, label: "شگفت‌انگیز" },
+    { to: "/?sort=bestselling#products", icon: <TbGift aria-hidden="true" />, label: "پرفروش‌ترین‌ها" },
+    { to: "/blog", icon: <TbBooks aria-hidden="true" />, label: "وبلاگ" },
     { to: "/about-us", icon: <TbInfoCircle aria-hidden="true" />, label: "درباره ما" },
     { to: "/contact-us", icon: <TbPhoneCall aria-hidden="true" />, label: "تماس با ما" },
   ];
@@ -106,9 +108,9 @@ const Header = () => {
               to={link.to}
               end={link.to === "/"}
               className={({ isActive }) =>
-                `flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm transition-colors ${
+                `flex min-h-11 items-center gap-1.5 rounded-full px-3.5 py-2 text-sm transition-colors ${
                   isActive
-                    ? "bg-white/15 font-black text-white"
+                    ? "bg-white/15 font-bold text-white"
                     : "font-semibold text-white/85 hover:bg-white/10 hover:text-white"
                 }`
               }
@@ -117,9 +119,18 @@ const Header = () => {
               <span>{link.label}</span>
             </NavLink>
           ))}
-          <span className="mr-auto flex items-center gap-1.5 px-3 text-xs font-medium text-white/80">
-            <TbTruckDelivery aria-hidden="true" className="text-base text-accent-200" />
-            ارسال سریع به سراسر کشور
+          <span className="mr-auto flex items-center gap-4">
+            <span className="hidden items-center gap-1.5 text-xs font-medium text-white/80 xl:flex">
+              <TbTruckDelivery aria-hidden="true" className="text-base text-accent-200" />
+              ارسال سریع به سراسر کشور
+            </span>
+            <NavLink
+              to="/?sort=discount#products"
+              className="flex min-h-11 items-center gap-1.5 rounded-full bg-white/12 px-3.5 py-2 text-xs font-bold text-white transition-colors hover:bg-white/20"
+            >
+              <TbPercentage aria-hidden="true" />
+              پیشنهادهای امروز
+            </NavLink>
           </span>
         </nav>
       </div>

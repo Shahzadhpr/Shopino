@@ -1,5 +1,5 @@
 // Local fallback shown whenever an API image cannot be loaded.
-export const FALLBACK_IMAGE = "/assets/static/banner/banner1.png";
+export const FALLBACK_IMAGE = "/assets/static/shopino-fallback.svg";
 
 // Resolve an API image value (absolute URL or bare file name) to a safe URL.
 export const resolveImageUrl = (image) => {

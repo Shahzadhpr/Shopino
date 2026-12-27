@@ -11,6 +11,7 @@ import {
   TbTruckDelivery,
 } from "react-icons/tb";
 import Logo from "@/Components/Common/Logo";
+import { SAMPLE_CATEGORIES } from "@/data/sampleCatalog";
 
 // Footer link columns keep the existing destinations.
 const COLUMNS = [
@@ -56,7 +57,7 @@ export default function Footer() {
     <footer dir="rtl" className="pt-4">
       <div className="container">
         <div className="rounded-t-[2rem] bg-ink px-6 pt-12 text-white sm:px-10">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-[1.35fr_0.9fr_0.9fr_1fr_1.15fr]">
           <div className="space-y-4">
             <Link to="/" aria-label="شاپینو — صفحه اصلی" className="inline-block">
               <Logo tone="light" />
@@ -83,7 +84,7 @@ export default function Footer() {
 
           {COLUMNS.map((column) => (
             <nav key={column.title} aria-label={column.title} className="space-y-4">
-              <h3 className="text-sm font-black text-white">{column.title}</h3>
+              <h3 className="text-sm font-bold text-white">{column.title}</h3>
               <ul className="space-y-2.5 text-sm">
                 {column.links.map((link) => (
                   <li key={link.label}>
@@ -96,8 +97,25 @@ export default function Footer() {
             </nav>
           ))}
 
+          <nav aria-label="دسته‌بندی‌ها" className="space-y-4">
+            <h3 className="text-sm font-bold text-white">دسته‌بندی‌ها</h3>
+            <ul className="grid grid-cols-2 gap-x-3 gap-y-1 text-sm lg:grid-cols-1 xl:grid-cols-2">
+              {SAMPLE_CATEGORIES.map((category) => (
+                <li key={category.id}>
+                  <Link
+                    to={`/?category=${encodeURIComponent(category.id)}#products`}
+                    className="flex min-h-11 items-center gap-1.5 rounded-lg px-1 text-white/65 transition-colors hover:bg-white/5 hover:text-white"
+                  >
+                    <span className="size-1.5 rounded-full bg-accent-400" aria-hidden="true" />
+                    {category.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
           <div className="space-y-4">
-            <h3 className="text-sm font-black text-white">اطلاعات تماس</h3>
+            <h3 className="text-sm font-bold text-white">اطلاعات تماس</h3>
             <ul className="space-y-3 text-sm text-white/65">
               <li className="flex items-center gap-2.5">
                 <TbPhone aria-hidden="true" className="shrink-0 text-lg text-accent-400" />
@@ -122,7 +140,7 @@ export default function Footer() {
                 <Icon aria-hidden="true" />
               </span>
               <span>
-                <span className="block text-sm font-black text-white">{title}</span>
+                <span className="block text-sm font-bold text-white">{title}</span>
                 <span className="block text-xs text-white/60">{text}</span>
               </span>
             </div>

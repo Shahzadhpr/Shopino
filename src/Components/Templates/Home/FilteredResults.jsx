@@ -48,7 +48,7 @@ const FilteredResults = ({ title, products = [], isLoading, error, onRetry }) =>
           <span className="flex size-16 items-center justify-center rounded-full bg-brand-50 text-3xl text-brand-600">
             <TbSearchOff aria-hidden="true" />
           </span>
-          <p className="font-black text-ink">محصولی پیدا نشد</p>
+          <p className="font-bold text-ink">محصولی پیدا نشد</p>
           <p className="max-w-sm text-sm leading-7 text-muted">
             برای این جستجو کالایی ثبت نشده است؛ عبارت دیگری را امتحان کنید یا دسته‌بندی‌ها را ببینید.
           </p>

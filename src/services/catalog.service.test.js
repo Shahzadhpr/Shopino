@@ -55,12 +55,12 @@ describe("sample catalog service", () => {
     expect(categories.every((c) => c.subCategories.length >= 3)).toBe(true);
     expect(categories[0].image).toBe("/assets/categories/mobile.svg");
     const subs = await getSubCategories();
-    expect(subs.length).toBeGreaterThanOrEqual(24);
+    expect(subs.length).toBeGreaterThanOrEqual(48);
     expect(subs.every((s) => s.parent)).toBe(true);
   });
 
-  it("lists ~24 rich products with sellers, ratings and local images", async () => {
-    const { products, pagination } = await getProducts({ limit: 50 });
+  it("lists 50+ rich products with sellers, ratings and local images", async () => {
+    const { products, pagination } = await getProducts({ limit: 100 });
     expect(products).toHaveLength(SAMPLE_PRODUCTS.length);
     expect(pagination.totalProducts).toBe(SAMPLE_PRODUCTS.length);
     for (const product of products) {
@@ -74,12 +74,12 @@ describe("sample catalog service", () => {
 
   it("filters by root category, sub-category and search term", async () => {
     const byCategory = await getProducts({ category: "cat-mobile", limit: 50 });
-    expect(byCategory.products).toHaveLength(4);
+    expect(byCategory.products).toHaveLength(8);
     expect(byCategory.products.every((p) => p.categoryId === "cat-mobile")).toBe(true);
     // Mega-menu links pass any level id through subCategory.
     const bySub = await getProducts({ subCategory: "cat-audio", limit: 50 });
-    expect(bySub.products).toHaveLength(3);
-    const byLeaf = await getProducts({ subCategory: "sub-headphone", limit: 50 });
+    expect(bySub.products).toHaveLength(7);
+    const byLeaf = await getProducts({ subCategory: "leaf-anc-headphone", limit: 50 });
     expect(byLeaf.products.map((p) => p.id)).toEqual(["p-sonica-pro"]);
     const bySearch = await getProducts({ q: "هدفون", limit: 50 });
     expect(bySearch.products.some((p) => p.id === "p-sonica-pro")).toBe(true);
@@ -93,18 +93,28 @@ describe("sample catalog service", () => {
     expect(discounts).toEqual([...discounts].sort((a, b) => b - a));
     const page2 = await getProducts({ page: 2, limit: 10 });
     expect(page2.products).toHaveLength(10);
-    expect(page2.pagination.totalPages).toBe(3);
+    expect(page2.pagination.totalPages).toBe(6);
   });
 
-  it("has at least one product in every sub-category (no empty categories)", async () => {
+  it("has products in every root, sub and leaf (no empty categories)", async () => {
     const categories = await getCategories();
     const { products } = await getProducts({ limit: 100 });
+    expect(products.length).toBeGreaterThanOrEqual(48);
     for (const category of categories) {
-      expect(products.some((p) => p.categoryId === category.id)).toBe(true);
+      expect(category.subCategories.length).toBeGreaterThanOrEqual(3);
+      expect(products.some((p) => p.categoryPathIds.includes(category.id))).toBe(true);
       for (const sub of category.subCategories) {
-        expect(products.some((p) => p.subCategoryId === sub.id)).toBe(true);
+        expect(sub.subCategories.length).toBeGreaterThanOrEqual(2);
+        expect(products.some((p) => p.categoryPathIds.includes(sub.id))).toBe(true);
+        for (const leaf of sub.subCategories) {
+          expect(products.some((p) => p.subCategoryId === leaf.id)).toBe(true);
+        }
       }
     }
+    // Filtering by a mid-level sub returns its leaf products too.
+    const byMid = await getProducts({ subCategory: "sub-headphone", limit: 50 });
+    expect(byMid.products.length).toBeGreaterThanOrEqual(2);
+    expect(byMid.products.every((p) => p.midCategoryId === "sub-headphone")).toBe(true);
   });
 
   it("fetches one product and rejects unknown ids with 404", async () => {

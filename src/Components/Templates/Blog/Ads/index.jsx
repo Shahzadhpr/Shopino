@@ -4,9 +4,12 @@ const AdsCard = () => {
   return (
     <article>
       <img
-        src="/assets/static/reactjs.png"
-        alt="Ads Title"
-        className="rounded-md  h-[148px] w-full"
+        src="/assets/static/shopino-promo.svg"
+        alt="پیشنهادهای شگفت‌انگیز شاپینو"
+        width={1200}
+        height={630}
+        loading="lazy"
+        className="h-[148px] w-full rounded-2xl object-cover"
       />
     </article>
   );

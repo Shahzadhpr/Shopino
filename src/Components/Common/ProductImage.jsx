@@ -1,8 +1,16 @@
 import { useEffect, useState } from "react";
 import { FALLBACK_IMAGE } from "@/lib/images";
 
-// Product image: lazy by default, local fallback when the file is missing.
-const ProductImage = ({ src, alt = "", className = "", loading = "lazy", width, height }) => {
+// Product image: lazy by default, sized to avoid layout shift, local fallback.
+const ProductImage = ({
+  src,
+  alt = "",
+  className = "",
+  loading = "lazy",
+  width = 1200,
+  height = 900,
+  fetchPriority,
+}) => {
   const [current, setCurrent] = useState(src || FALLBACK_IMAGE);
 
   useEffect(() => {
@@ -15,6 +23,7 @@ const ProductImage = ({ src, alt = "", className = "", loading = "lazy", width, 
       alt={alt}
       loading={loading}
       decoding="async"
+      fetchPriority={fetchPriority}
       width={width}
       height={height}
       className={className}
