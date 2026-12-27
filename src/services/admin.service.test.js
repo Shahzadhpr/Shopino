@@ -42,3 +42,14 @@ describe("normalizeSellerOption", () => {
     expect(normalizeSellerOption({ name: "بدون شناسه" })).toBeNull();
   });
 });
+
+import { normalizeAdminUser } from "./admin.service";
+
+describe("normalizeAdminUser", () => {
+  it("maps user shapes and ban state", () => {
+    expect(normalizeAdminUser({ _id: "u1", name: "الف", phone: "0912", role: "SELLER" }).role).toBe("seller");
+    expect(normalizeAdminUser({ _id: "u2", status: "banned" }).isBanned).toBe(true);
+    expect(normalizeAdminUser({ _id: "u3", isAdmin: true }).role).toBe("admin");
+    expect(normalizeAdminUser(null)).toBeNull();
+  });
+});

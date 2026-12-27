@@ -1,5 +1,5 @@
 import { Link, useNavigate } from "react-router";
-import { TbCategory, TbLayoutDashboard, TbLogout, TbPackage, TbShieldCheck, TbBuildingStore } from "react-icons/tb";
+import { TbCategory, TbLayoutDashboard, TbUsers, TbLogout, TbPackage, TbShieldCheck, TbBuildingStore } from "react-icons/tb";
 import { useAuthContext } from "@/Context/useAuthContext";
 import NavItem from "@/Components/Templates/Dashboard/common/Sidebar/fragments/NavLinks/item";
 
@@ -8,6 +8,7 @@ const ADMIN_LINKS = [
   { label: "نمای کلی", href: "/admin", icon: <TbLayoutDashboard />, end: true },
   { label: "محصولات", href: "/admin/products", icon: <TbPackage /> },
   { label: "دسته‌بندی‌ها", href: "/admin/categories", icon: <TbCategory /> },
+  { label: "کاربران", href: "/admin/users", icon: <TbUsers /> },
 ];
 
 // Mask the middle of the admin phone so screenshots never leak it.

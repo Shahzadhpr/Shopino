@@ -125,3 +125,33 @@ export const deleteSubCategory = async (id) => {
   const { data } = await http.delete(`/v1/category/sub/${encodeURIComponent(id)}`);
   return unwrap(data);
 };
+
+// Normalize one admin user row; contact phone is shown to admins only.
+export const normalizeAdminUser = (raw) => {
+  if (!raw || typeof raw !== "object") return null;
+  return {
+    id: raw._id ?? raw.id ?? null,
+    name: raw.name || raw.fullName || raw.username || "بدون نام",
+    phone: raw.phone || raw.mobile || "",
+    role: String(raw.role ?? raw.type ?? (raw.isAdmin ? "admin" : "user")).toLowerCase(),
+    isBanned: Boolean(raw.isBanned ?? raw.banned ?? raw.status === "banned"),
+    createdAt: raw.createdAt ?? null,
+  };
+};
+
+// Fetch a page of users (GET /v1/users, admin token required).
+export const getUsers = async ({ page = 1, limit = 10 } = {}) => {
+  const { data } = await http.get("/v1/users", { params: { page, limit } });
+  const payload = unwrap(data);
+  const list = payload.users ?? (Array.isArray(payload) ? payload : []);
+  return {
+    users: (Array.isArray(list) ? list : []).map(normalizeAdminUser).filter(Boolean),
+    pagination: payload.pagination ?? null,
+  };
+};
+
+// Ban a user (POST /v1/users/ban/{userId}); the API has no unban endpoint.
+export const banUser = async (id) => {
+  const { data } = await http.post(`/v1/users/ban/${encodeURIComponent(id)}`);
+  return unwrap(data);
+};
