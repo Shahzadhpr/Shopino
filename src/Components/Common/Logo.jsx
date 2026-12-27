@@ -1,13 +1,19 @@
+import { useId } from "react";
+
 // Shopino logo: teal tile, white shopping bag, coral S curve and shine dot.
-export const LogoMark = ({ className = "size-10" }) => (
+// Unique gradient id per instance: a shared id breaks when the first copy
+// sits inside a display:none subtree (mobile panel header vs sidebar).
+export const LogoMark = ({ className = "size-10" }) => {
+  const gradientId = useId().replace(/[^a-zA-Z0-9]/g, "");
+  return (
   <svg viewBox="0 0 48 48" className={className} role="img" aria-label="شاپینو">
     <defs>
-      <linearGradient id="shopino-tile" x1="0" y1="0" x2="1" y2="1">
+      <linearGradient id={gradientId} x1="0" y1="0" x2="1" y2="1">
         <stop offset="0%" stopColor="#12836f" />
         <stop offset="100%" stopColor="#0a5c54" />
       </linearGradient>
     </defs>
-    <rect x="2" y="2" width="44" height="44" rx="13" fill="url(#shopino-tile)" />
+    <rect x="2" y="2" width="44" height="44" rx="13" fill={`url(#${gradientId})`} />
     <path
       d="M19.5 20v-2.6a4.5 4.5 0 0 1 9 0V20"
       fill="none"
@@ -29,7 +35,8 @@ export const LogoMark = ({ className = "size-10" }) => (
     <circle cx="35.5" cy="12.5" r="2.3" fill="#ff6b4a" />
     <circle cx="39.5" cy="17.5" r="1.2" fill="#ffc9b8" />
   </svg>
-);
+  );
+};
 
 // Logo with wordmark; tone="light" is for dark surfaces such as the footer band.
 const Logo = ({ tone = "dark", markClassName = "size-10", showTagline = true }) => (

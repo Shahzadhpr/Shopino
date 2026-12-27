@@ -18,7 +18,9 @@ const COLUMNS = [
   {
     title: "خدمات مشتریان",
     links: [
-      { label: "پیگیری سفارش", href: "#" },
+      { label: "پیگیری سفارش", href: "/account/orders" },
+      { label: "حساب کاربری من", href: "/account" },
+      { label: "علاقه‌مندی‌ها", href: "/account/favorites" },
       { label: "رویه‌های بازگرداندن کالا", href: "#" },
       { label: "شیوه‌های پرداخت", href: "#" },
       { label: "راهنمای خرید", href: "#" },
@@ -30,7 +32,9 @@ const COLUMNS = [
     links: [
       { label: "درباره ما", href: "/about-us" },
       { label: "تماس با ما", href: "/contact-us" },
-      { label: "فرصت‌های شغلی", href: "/" },
+      { label: "فروشنده شوید", href: "/seller/register" },
+      { label: "پنل فروشنده", href: "/seller" },
+      { label: "پنل مدیریت (نمایشی)", href: "/admin" },
       { label: "قوانین و مقررات", href: "/" },
       { label: "حریم خصوصی", href: "#" },
     ],

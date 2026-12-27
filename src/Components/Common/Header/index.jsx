@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, useNavigate, useSearchParams } from "react-router";
-import { TbBooks, TbFlame, TbGift, TbHome, TbInfoCircle, TbLayoutGrid, TbMenu2, TbPercentage, TbPhoneCall, TbSearch, TbShoppingCart, TbTruckDelivery, TbUser, TbX } from "react-icons/tb";
+import { TbBooks, TbFlame, TbGift, TbHome, TbInfoCircle, TbLayoutGrid, TbMenu2, TbBuildingStore, TbPercentage, TbPhoneCall, TbSearch, TbShoppingCart, TbTruckDelivery, TbUser, TbX } from "react-icons/tb";
 import Logo from "@/Components/Common/Logo";
 import { useCartContext } from "@/Context/useCartContext";
 import { toFa } from "@/lib/format";
@@ -53,6 +53,7 @@ const Header = () => {
     { to: "/blog", icon: <TbBooks aria-hidden="true" />, label: "وبلاگ" },
     { to: "/about-us", icon: <TbInfoCircle aria-hidden="true" />, label: "درباره ما" },
     { to: "/contact-us", icon: <TbPhoneCall aria-hidden="true" />, label: "تماس با ما" },
+    { to: "/seller/register", icon: <TbBuildingStore aria-hidden="true" />, label: "فروشنده شوید" },
   ];
 
   // A soft shadow appears once the page scrolls under the sticky header.
@@ -183,7 +184,7 @@ const Header = () => {
             </span>
           ) : null}
         </NavLink>
-        <NavLink to="/auth" className={({ isActive }) => `flex flex-col items-center gap-0.5 rounded-full px-3 py-1 text-[11px] font-semibold ${isActive ? "text-accent-400" : "text-white/85"}`}>
+        <NavLink to="/account" className={({ isActive }) => `flex flex-col items-center gap-0.5 rounded-full px-3 py-1 text-[11px] font-semibold ${isActive ? "text-accent-400" : "text-white/85"}`}>
           <TbUser aria-hidden="true" className="text-xl" />
           حساب من
         </NavLink>

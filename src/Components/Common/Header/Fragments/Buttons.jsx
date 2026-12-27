@@ -24,10 +24,10 @@ const Buttons = ({ compact = false }) => {
           <span className="h-11 w-32 animate-pulse rounded-full bg-brand-50" aria-hidden="true" />
         ) : user ? (
           <>
-            <span className="flex h-11 max-w-36 items-center gap-1.5 truncate rounded-full bg-brand-50 px-4 font-bold text-brand-800">
+            <Link to="/account" className="flex h-11 max-w-36 items-center gap-1.5 truncate rounded-full bg-brand-50 px-4 font-bold text-brand-800 transition-colors hover:bg-brand-100">
               <TbUser aria-hidden="true" className="shrink-0 text-base" />
               <span className="truncate">{user.name || user.phone || "حساب من"}</span>
-            </span>
+            </Link>
             <button
               type="button"
               onClick={handleLogout}
