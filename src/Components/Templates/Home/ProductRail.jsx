@@ -76,7 +76,8 @@ const ProductRail = ({ title, description, href, products = [], isLoading, error
           <Swiper
             onSwiper={onSwiper}
             modules={autoplay ? [Autoplay] : []}
-            loop={autoplay && products.length > 5}
+            loop={autoplay && products.length > 4}
+            slidesPerGroup={1}
             speed={650}
             autoplay={
               autoplay

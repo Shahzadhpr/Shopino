@@ -49,12 +49,12 @@ const MegaMenu = () => {
         }`}
       >
         <TbLayoutGrid aria-hidden="true" />
-        <span>دسته‌بندی محصولات</span>
+        <span className="whitespace-nowrap">دسته‌بندی محصولات</span>
         <TbChevronDown aria-hidden="true" className={`duration-200 ${open ? "rotate-180" : ""}`} />
       </button>
 
       {open ? (
-        <div className="absolute top-full right-0 z-50 mt-3 flex w-[min(780px,92vw)] overflow-hidden rounded-3xl border border-line bg-surface shadow-pop">
+        <div className="absolute top-full right-0 z-50 mt-3 flex w-[min(880px,94vw)] overflow-hidden rounded-3xl border border-line bg-surface shadow-pop">
           <ul className="w-56 shrink-0 divide-y divide-line/60 bg-brand-50/60 py-2">
             {isLoading ? (
               <li className="px-4 py-3 text-sm text-muted">در حال بارگذاری…</li>
@@ -82,7 +82,7 @@ const MegaMenu = () => {
                       >
                         {Icon ? <Icon aria-hidden="true" /> : null}
                       </span>
-                      <span className="flex-1">{category.title}</span>
+                      <span className="flex-1 whitespace-nowrap">{category.title}</span>
                       <TbChevronLeft aria-hidden="true" className={isActive ? "text-brand-600" : "text-muted/50"} />
                     </button>
                   </li>
@@ -99,7 +99,7 @@ const MegaMenu = () => {
                 <Link
                   to={categoryHref(active)}
                   onClick={() => setOpen(false)}
-                  className="flex min-h-11 items-center gap-1.5 rounded-xl px-2 text-sm font-bold text-brand-700 transition-colors hover:bg-brand-50 hover:text-brand-800"
+                  className="flex min-h-11 items-center gap-1.5 rounded-xl px-2 text-sm font-bold whitespace-nowrap text-brand-700 transition-colors hover:bg-brand-50 hover:text-brand-800"
                 >
                   همه محصولات {active.title}
                   <TbChevronLeft aria-hidden="true" />
@@ -110,7 +110,7 @@ const MegaMenu = () => {
                       <Link
                         to={categoryHref(sub)}
                         onClick={() => setOpen(false)}
-                        className="flex min-h-11 items-center gap-1.5 rounded-xl px-2 text-sm font-bold text-ink transition-colors hover:bg-brand-50 hover:text-brand-700"
+                        className="flex min-h-11 items-center gap-1.5 rounded-xl px-2 text-sm font-bold whitespace-nowrap text-ink transition-colors hover:bg-brand-50 hover:text-brand-700"
                       >
                         <span className="h-4 w-1 rounded-full bg-accent-500" aria-hidden="true" />
                         {sub.title}
@@ -122,7 +122,7 @@ const MegaMenu = () => {
                               <Link
                                 to={categoryHref(leaf)}
                                 onClick={() => setOpen(false)}
-                                className="flex min-h-11 items-center rounded-xl px-2 text-sm text-muted transition-colors hover:bg-brand-50 hover:text-brand-700"
+                                className="flex min-h-11 items-center rounded-xl px-2 text-sm whitespace-nowrap text-muted transition-colors hover:bg-brand-50 hover:text-brand-700"
                               >
                                 {leaf.title}
                               </Link>
@@ -165,7 +165,7 @@ export const MobileCategories = ({ onNavigate }) => {
                   >
                     {Icon ? <Icon aria-hidden="true" /> : null}
                   </span>
-                  <span className="flex-1">{category.title}</span>
+                  <span className="flex-1 whitespace-nowrap">{category.title}</span>
                   <TbChevronDown aria-hidden="true" className="text-muted transition-transform duration-200 group-open:rotate-180" />
                 </summary>
                 <div className="pr-11 pb-2">

@@ -5,6 +5,7 @@ const OfferProducts = ({ products = [], isLoading, ...rest }) => {
   if (!isLoading && !products.length) return null;
   return (
     <ProductRail
+      autoplay
       id="offers"
       variant="promo"
       title="منتخب فروشگاه؛ پیشنهادهای شگفت‌انگیز"
