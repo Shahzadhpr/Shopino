@@ -29,3 +29,16 @@ describe("normalizeStatistics", () => {
     expect(normalizeStatistics({}).topProducts).toEqual([]);
   });
 });
+
+import { normalizeSellerOption } from "./admin.service";
+
+describe("normalizeSellerOption", () => {
+  it("maps seller shapes to select options", () => {
+    expect(normalizeSellerOption({ _id: "s1", name: "فروشگاه", contactDetails: { phone: "0912" } })).toEqual({
+      value: "s1",
+      label: "فروشگاه — 0912",
+    });
+    expect(normalizeSellerOption({ seller: { _id: "s2", name: "دوم" } }).value).toBe("s2");
+    expect(normalizeSellerOption({ name: "بدون شناسه" })).toBeNull();
+  });
+});

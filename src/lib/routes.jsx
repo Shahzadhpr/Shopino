@@ -18,6 +18,7 @@ const AuthPage = lazy(() => import("@/Pages/Auth.jsx"));
 const AdminLayout = lazy(() => import("@/Pages/Admin.jsx"));
 const AdminOverviewPage = lazy(() => import("@/Pages/AdminOverview.jsx"));
 const AdminProductsPage = lazy(() => import("@/Pages/AdminProducts.jsx"));
+const AdminProductFormPage = lazy(() => import("@/Pages/AdminProductForm.jsx"));
 const ForbiddenPage = lazy(() => import("@/Pages/Forbidden.jsx"));
 const NotFoundPage = lazy(() => import("@/Pages/NotFound.jsx"));
 
@@ -47,6 +48,8 @@ const router = createBrowserRouter([
     children: [
       { index: true, element: withSuspense(<AdminOverviewPage />) },
       { path: "products", element: withSuspense(<AdminProductsPage />) },
+      { path: "products/new", element: withSuspense(<AdminProductFormPage />) },
+      { path: "products/:productId/edit", element: withSuspense(<AdminProductFormPage />) },
       { path: "*", element: withSuspense(<NotFoundPage />) },
     ],
   },

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { getCategories } from "@/services/catalog.service";
 
 // Load the category tree once; a cleanup flag prevents setState after unmount.
@@ -7,15 +7,19 @@ const useCategories = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
 
+  const requestRef = useRef(0);
+
   const reload = useCallback(async () => {
+    const requestId = ++requestRef.current;
     setIsLoading(true);
     setError(null);
     try {
-      setCategories(await getCategories());
+      const data = await getCategories();
+      if (requestRef.current === requestId) setCategories(data);
     } catch (err) {
-      setError(err);
+      if (requestRef.current === requestId) setError(err);
     } finally {
-      setIsLoading(false);
+      if (requestRef.current === requestId) setIsLoading(false);
     }
   }, []);
 
