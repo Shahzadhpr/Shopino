@@ -1,4 +1,6 @@
-// Reusable loading indicator: spinner for waits, skeleton for content placeholders.
+import { LogoMark } from "./Logo.jsx";
+
+// Modern branded loading: pulsing logo, animated progress bar, skeleton variant.
 const Loading = ({ variant = "spinner", label = "در حال بارگذاری…", className = "" }) => {
   if (variant === "skeleton") {
     return (
@@ -10,16 +12,14 @@ const Loading = ({ variant = "spinner", label = "در حال بارگذاری…
       </div>
     );
   }
-
   return (
-    <div
-      role="status"
-      aria-label={label}
-      className={`flex flex-col items-center justify-center gap-3 py-10 ${className}`}>
-      <span className="size-10 animate-spin rounded-full border-4 border-brand-200 border-t-brand-600" />
-      <span className="text-sm text-muted">{label}</span>
+    <div role="status" aria-label={label} className={`flex flex-col items-center justify-center gap-4 py-14 ${className}`}>
+      <span className="animate-bounce"><LogoMark className="size-14 drop-shadow-lg" /></span>
+      <span className="text-sm font-semibold text-brand-800">{label}</span>
+      <span className="h-1.5 w-44 overflow-hidden rounded-full bg-brand-100" aria-hidden="true">
+        <span className="block h-full w-1/2 rounded-full bg-gradient-to-l from-brand-600 to-accent-500 animate-[loading-slide_1.1s_ease-in-out_infinite]" />
+      </span>
     </div>
   );
 };
-
 export default Loading;

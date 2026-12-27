@@ -8,6 +8,7 @@ import HeroSection from "@/Components/Templates/Home/Hero-Section";
 import LatestProducts from "@/Components/Templates/Home/Latest-Products";
 import OfferProducts from "@/Components/Templates/Home/Offer-Product";
 import TrustBar from "@/Components/Templates/Home/TrustBar";
+import { BlockSkeleton } from "@/Components/Common/Skeleton";
 import useCategories from "@/lib/Hooks/useCategories";
 import useProducts from "@/lib/Hooks/useProducts";
 import { filtersToParams, parseFilters } from "@/lib/productFilters";
@@ -54,11 +55,11 @@ const HomePage = () => {
       <BestSelling products={rails.best} {...railState} />
       <PopularCategories categories={categories} products={catalog.products} />
       <LatestProducts products={rails.newest} {...railState} />
-      <Suspense fallback={null}>
+      <Suspense fallback={<div className="container py-6"><BlockSkeleton className="h-56" /></div>}>
         <PromoBanners />
       </Suspense>
       <BrandsStrip products={catalog.products} />
-      <Suspense fallback={null}>
+      <Suspense fallback={<div className="container py-6"><BlockSkeleton className="h-56" /></div>}>
         <MagazineSection />
       </Suspense>
       <FaqSection />

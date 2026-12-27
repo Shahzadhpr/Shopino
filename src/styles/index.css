@@ -55,6 +55,10 @@
   /* Gentle entrance for rotating hero/banner content. */
   --animate-fade-up: fade-up 0.55s ease both;
 
+  @keyframes loading-slide {
+    0% { transform: translateX(110%); }
+    100% { transform: translateX(-220%); }
+  }
   @keyframes fade-up {
     from {
       opacity: 0;
